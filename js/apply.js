@@ -105,7 +105,7 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
     );
 
     if (sent) {
-      sheet.append(el('div', { class: 'paper-done', role: 'status' }, el('div', { class: 'stamp' }, lang === 'mn' ? 'ХҮЛЭЭН АВСАН' : 'RECEIVED'), el('h2', {}, t.thanksT), el('p', {}, t.thanks),
+      sheet.append(el('div', { class: 'paper-done', role: 'status' }, el('div', { class: 'stamp' }, '✓ ' + (lang === 'mn' ? 'ХҮЛЭЭН АВЛАА' : 'RECEIVED')), el('h2', {}, t.thanksT), el('p', {}, t.thanks),
         el('button', { type: 'button', class: 'paper-btn ghost', onclick: () => { for (const k in state) delete state[k]; for (const k in images) delete images[k]; draw(false); } }, t.again)));
       host.append(back, sheet); return;
     }
