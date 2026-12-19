@@ -1,14 +1,14 @@
 {
   "games": [
     {
-      "title": "[Анхны тоглоомын нэр]",
-      "title_en": "[First game title]",
+      "title": "MISHEEL",
+      "title_en": "MISHEEL",
       "description": "Манай студийн анхны тоглоом. Одоогоор демо хувилбар нь гарсан бөгөөд itch.io дээр үнэгүй тоглож болно.\n\n[Тоглоомын товч тайлбар: төрөл, түүх, онцлог.]",
       "description_en": "Our studio’s first game. The demo is out now and free to play on itch.io.\n\n[Short game description: genre, story, key features.]",
       "platforms": "PC · itch.io",
       "status": "demo",
-      "trailer": "",
-      "cover": "",
+      "trailer": "/assets/games/misheel-trailer.mp4",
+      "cover": "/assets/games/misheel-poster.jpg",
       "link": ""
     }
   ]
