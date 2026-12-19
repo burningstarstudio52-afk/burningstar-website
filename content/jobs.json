@@ -1,7 +1,3 @@
 {
-  "jobs": [
-    { "title": "Unity хөгжүүлэгч", "title_en": "Unity Developer", "description": "C# болон Unity-д 2+ жилийн туршлагатай, тоглоомын механик хөгжүүлэх.", "description_en": "2+ years with C# and Unity, building gameplay systems.", "type": "Бүтэн цаг", "type_en": "Full-time" },
-    { "title": "2D/3D зураач", "title_en": "2D/3D Artist", "description": "Дүр, орчин, UI-ийн зураг бүтээх; портфолио шаардлагатай.", "description_en": "Create characters, environments and UI art; portfolio required.", "type": "Бүтэн цаг", "type_en": "Full-time" },
-    { "title": "Тоглоомын дизайнер", "title_en": "Game Designer", "description": "Түвшин, систем, тоглоомын тэнцвэрийг төлөвлөх.", "description_en": "Design levels, systems and game balance.", "type": "Дадлага / Цагийн", "type_en": "Intern / Part-time" }
-  ]
+  "jobs": []
 }

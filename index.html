@@ -224,9 +224,9 @@ const TEXT = {
     heroSub:'Burning Star Studio бол Монгол Улсад төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг бүтээлч баг юм.',
     heroCta1:'Тоглоомууд үзэх', heroCta2:'Манай багт нэгдэх',
     gamesKicker:'Бидний бүтээл', gamesTitle:'Манай тоглоомууд', released:'Гарсан', soon:'Удахгүй', demo:'Демо', more:'Дэлгэрэнгүй', play:'itch.io дээр тоглох', trailer:'Трэйлер удахгүй',
-    tileGames:'Манай гаргасан болон хөгжүүлж буй тоглоомуудтай танилцаарай.', tileAbout:'Студийн түүх, баг болон бидний үнэт зүйлс.', tileJobs:'Нээлттэй ажлын байрууд болон анкет илгээх.',
+    tileGames:'Манай гаргасан болон хөгжүүлж буй тоглоомуудтай танилцаарай.', tileAbout:'Студийн түүх, баг болон бидний үнэт зүйлс.', tileJobs:'Манай багт нэгдэх хүсэлтэй бол өөрийгөө танилцуулаарай.',
     aboutKicker:'Бидний тухай', jobsKicker:'Ажлын байр', jobsTitle:'Манай багт нэгдээрэй',
-    jobsSub:'Бид тоглоомд дуртай, авьяаслаг хүмүүсийг хайж байна. Нээлттэй ажлын байрнуудтай танилцана уу.',
+    jobsSub:'Бид тоглоомд дуртай, авьяаслаг хүмүүстэй хамтран ажиллахыг үргэлж хүсдэг.', noJobs:'Одоогоор нээлттэй ажлын байр байхгүй байна. Гэхдээ та доорх маягтаар өөрийгөө танилцуулж болно — шинэ ажлын байр нээгдэхэд бид тантай холбогдоно.',
     location:'Улаанбаатар', applyBtn:'Анкет илгээх', formTitle:'Өөрийгөө танилцуулаарай',
     formSub:'Зарлагдсан ажлын байр байхгүй байсан ч та өөрийн танилцуулга, портфолиогоо илгээж болно. Бид бүх анкетыг уншдаг.',
     formMail:'Эсвэл и-мэйлээр:', fName:'Овог нэр', fEmail:'И-мэйл', fPhone:'Утас', fRole:'Сонирхож буй ажлын байр',
@@ -241,9 +241,9 @@ const TEXT = {
     heroSub:'Burning Star Studio is a creative team based in Mongolia, building games for PC and mobile.',
     heroCta1:'See our games', heroCta2:'Join the team',
     gamesKicker:'Our work', gamesTitle:'Our games', released:'Released', soon:'Coming soon', demo:'Demo', more:'Learn more', play:'Play on itch.io', trailer:'Trailer coming soon',
-    tileGames:'Explore the games we have released and are building now.', tileAbout:'Our story, our team and what we value.', tileJobs:'Open positions and a place to send your application.',
+    tileGames:'Explore the games we have released and are building now.', tileAbout:'Our story, our team and what we value.', tileJobs:'Want to join the team? Introduce yourself.',
     aboutKicker:'About us', jobsKicker:'Careers', jobsTitle:'Join our team',
-    jobsSub:'We are looking for talented people who love games. Take a look at our open positions.',
+    jobsSub:'We are always glad to meet talented people who love games.', noJobs:'There are no open positions right now. You can still introduce yourself with the form below — we will reach out when a role opens up.',
     location:'Ulaanbaatar', applyBtn:'Apply', formTitle:'Introduce yourself',
     formSub:'Even if there is no open role for you, send us your introduction and portfolio. We read every application.',
     formMail:'Or by email:', fName:'Full name', fEmail:'Email', fPhone:'Phone', fRole:'Position of interest',
@@ -301,6 +301,7 @@ function renderAbout() {
 function renderJobs() {
   const box = document.getElementById('jobs-list'); box.replaceChildren();
   const sel = document.getElementById('role-select'); const cur = sel.value; sel.replaceChildren();
+  if (!data.jobs.length) { const n = el('div', 'job'); const p = el('p', null, TEXT[lang].noJobs); p.style.cssText = 'margin:0;color:var(--muted);font-size:16px'; n.append(p); box.append(n); }
   data.jobs.forEach((j, i) => {
     const row = el('div', 'job'); const info = el('div', 'job-info');
     const tags = el('div', 'row'); tags.style.gap = '8px'; tags.style.marginTop = '6px';
