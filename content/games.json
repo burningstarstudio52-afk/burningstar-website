@@ -1,32 +1,13 @@
 {
   "games": [
     {
-      "title": "[Тоглоом 1]",
-      "title_en": "[Game 1]",
-      "description": "[Тоглоомын товч тайлбар: төрөл, түүх, онцлог.]",
-      "description_en": "[Short game description: genre, story, key features.]",
-      "platforms": "PC · Steam",
-      "status": "released",
-      "cover": "",
-      "link": ""
-    },
-    {
-      "title": "[Тоглоом 2]",
-      "title_en": "[Game 2]",
-      "description": "[Тоглоомын товч тайлбар: төрөл, түүх, онцлог.]",
-      "description_en": "[Short game description: genre, story, key features.]",
-      "platforms": "iOS · Android",
-      "status": "released",
-      "cover": "",
-      "link": ""
-    },
-    {
-      "title": "[Тоглоом 3]",
-      "title_en": "[Game 3]",
-      "description": "[Тоглоомын товч тайлбар: төрөл, түүх, онцлог.]",
-      "description_en": "[Short game description: genre, story, key features.]",
-      "platforms": "PC · Console",
-      "status": "soon",
+      "title": "[Анхны тоглоомын нэр]",
+      "title_en": "[First game title]",
+      "description": "Манай студийн анхны тоглоом. Одоогоор демо хувилбар нь гарсан бөгөөд itch.io дээр үнэгүй тоглож болно.\n\n[Тоглоомын товч тайлбар: төрөл, түүх, онцлог.]",
+      "description_en": "Our studio’s first game. The demo is out now and free to play on itch.io.\n\n[Short game description: genre, story, key features.]",
+      "platforms": "PC · itch.io",
+      "status": "demo",
+      "trailer": "",
       "cover": "",
       "link": ""
     }

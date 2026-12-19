@@ -38,9 +38,11 @@ collections:
                 default: released
                 options:
                   - { label: "Гарсан / Released", value: released }
+                  - { label: "Демо / Demo", value: demo }
                   - { label: "Удахгүй / Coming soon", value: soon }
-              - { name: cover, label: "Нүүр зураг (16:10)", widget: image, required: false }
-              - { name: link, label: "Холбоос (Steam, App Store гэх мэт)", widget: string, required: false }
+              - { name: trailer, label: "Трэйлер (YouTube холбоос эсвэл .mp4)", widget: string, required: false }
+              - { name: cover, label: "Нүүр зураг (трэйлер байхгүй үед харагдана)", widget: image, required: false }
+              - { name: link, label: "Холбоос (itch.io, Steam гэх мэт)", widget: string, required: false }
 
       - name: about
         label: "Бидний тухай / About"

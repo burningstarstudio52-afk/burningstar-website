@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burning Star Studio — Монголын тоглоом хөгжүүлэгч студи</title>
-<meta name="description" content="Burning Star Studio — Улаанбаатарт төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг студи. Our games, our story and open positions.">
+<meta name="description" content="Burning Star Studio — Монгол Улсад төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг студи. Our games, our story and open positions.">
 <meta property="og:title" content="Burning Star Studio">
 <meta property="og:description" content="Монголын тоглоом хөгжүүлэгч студи · Independent game studio from Mongolia">
 <meta property="og:image" content="/assets/logo.png">
@@ -59,7 +59,17 @@ main{flex:1}
 .game{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .cover{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#10203A}
 .cover-empty{display:flex;align-items:center;justify-content:center}
+.cover-empty{flex-direction:column;gap:10px;color:#9DB8D6;font-size:14px}
 .cover-empty img{width:64px;opacity:.35}
+.media{position:relative;width:100%;aspect-ratio:16/9;background:#10203A}
+.media iframe,.media video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.tag.demo{background:#1B2E22;color:#9FE0B4}
+.play{align-self:flex-start;margin-top:6px}
+#games-list.single{grid-template-columns:1fr}
+#games-list.single .game{flex-direction:row;flex-wrap:wrap}
+#games-list.single .game>.media,#games-list.single .game>.cover{flex:3 1 520px;width:auto;min-width:0}
+#games-list.single .game-body{flex:2 1 320px;min-width:0;padding:36px;justify-content:center;gap:14px}
+#games-list.single .game h3{font-size:30px}
 .game-body{padding:24px;display:flex;flex-direction:column;gap:10px}
 .game h3{font-family:Unbounded,sans-serif;font-weight:700;font-size:22px;color:#fff;margin:0}
 .game p{margin:0;color:var(--muted);white-space:pre-line}
@@ -209,9 +219,9 @@ const TEXT = {
   mn: {
     navGames:'Тоглоомууд', navAbout:'Бидний тухай', navCareers:'Ажлын байр', open:'Нээх',
     heroKicker:'Монголын тоглоом хөгжүүлэгч студи', heroTitle:'Бид дэлхийд гэрэлтэх тоглоомуудыг бүтээдэг',
-    heroSub:'Burning Star Studio бол Улаанбаатарт төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг бүтээлч баг юм.',
+    heroSub:'Burning Star Studio бол Монгол Улсад төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг бүтээлч баг юм.',
     heroCta1:'Тоглоомууд үзэх', heroCta2:'Манай багт нэгдэх',
-    gamesKicker:'Бидний бүтээл', gamesTitle:'Манай тоглоомууд', released:'Гарсан', soon:'Удахгүй', more:'Дэлгэрэнгүй',
+    gamesKicker:'Бидний бүтээл', gamesTitle:'Манай тоглоомууд', released:'Гарсан', soon:'Удахгүй', demo:'Демо', more:'Дэлгэрэнгүй', play:'itch.io дээр тоглох', trailer:'Трэйлер удахгүй',
     tileGames:'Манай гаргасан болон хөгжүүлж буй тоглоомуудтай танилцаарай.', tileAbout:'Студийн түүх, баг болон бидний үнэт зүйлс.', tileJobs:'Нээлттэй ажлын байрууд болон анкет илгээх.',
     aboutKicker:'Бидний тухай', jobsKicker:'Ажлын байр', jobsTitle:'Манай багт нэгдээрэй',
     jobsSub:'Бид тоглоомд дуртай, авьяаслаг хүмүүсийг хайж байна. Нээлттэй ажлын байрнуудтай танилцана уу.',
@@ -226,9 +236,9 @@ const TEXT = {
   en: {
     navGames:'Games', navAbout:'About', navCareers:'Careers', open:'Open',
     heroKicker:'Independent game studio from Mongolia', heroTitle:'We make games that shine across the world',
-    heroSub:'Burning Star Studio is a creative team based in Ulaanbaatar, building games for PC and mobile.',
+    heroSub:'Burning Star Studio is a creative team based in Mongolia, building games for PC and mobile.',
     heroCta1:'See our games', heroCta2:'Join the team',
-    gamesKicker:'Our work', gamesTitle:'Our games', released:'Released', soon:'Coming soon', more:'Learn more',
+    gamesKicker:'Our work', gamesTitle:'Our games', released:'Released', soon:'Coming soon', demo:'Demo', more:'Learn more', play:'Play on itch.io', trailer:'Trailer coming soon',
     tileGames:'Explore the games we have released and are building now.', tileAbout:'Our story, our team and what we value.', tileJobs:'Open positions and a place to send your application.',
     aboutKicker:'About us', jobsKicker:'Careers', jobsTitle:'Join our team',
     jobsSub:'We are looking for talented people who love games. Take a look at our open positions.',
@@ -248,18 +258,34 @@ const data = { games: [], about: null, jobs: [] };
 const pick = (o, k) => (lang === 'en' && o[k + '_en']) ? o[k + '_en'] : (o[k] || '');
 const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 
+function ytId(u) { const m = String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/); return m ? m[1] : null; }
+function renderMedia(g) {
+  const t = g.trailer || '';
+  const id = t && ytId(t);
+  if (id) { const w = el('div', 'media'); const f = el('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + id; f.title = pick(g, 'title') + ' trailer'; f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.loading = 'lazy'; w.append(f); return w; }
+  if (t && /\.(mp4|webm)(\?|$)/i.test(t)) { const w = el('div', 'media'); const v = el('video'); v.src = t; v.controls = true; v.preload = 'metadata'; if (g.cover) v.poster = g.cover; w.append(v); return w; }
+  if (g.cover) { const img = el('img', 'cover'); img.src = g.cover; img.alt = pick(g, 'title'); img.loading = 'lazy'; return img; }
+  const ph = el('div', 'cover cover-empty'); const i = el('img'); i.src = '/assets/logo.png'; i.alt = ''; ph.append(i, el('span', null, TEXT[lang].trailer)); return ph;
+}
 function renderGames() {
   const box = document.getElementById('games-list'); box.replaceChildren();
+  box.classList.toggle('single', data.games.length === 1);
   data.games.forEach((g) => {
     const card = el('article', 'game');
-    if (g.cover) { const img = el('img', 'cover'); img.src = g.cover; img.alt = pick(g, 'title'); img.loading = 'lazy'; card.append(img); }
-    else { const ph = el('div', 'cover cover-empty'); const i = el('img'); i.src = '/assets/logo.png'; i.alt = ''; ph.append(i); card.append(ph); }
+    card.append(renderMedia(g));
     const body = el('div', 'game-body');
     const tags = el('div', 'row'); tags.style.gap = '8px';
     if (g.platforms) tags.append(el('span', 'tag', g.platforms));
-    tags.append(el('span', 'tag ' + (g.status === 'soon' ? 'soon' : 'rel'), TEXT[lang][g.status === 'soon' ? 'soon' : 'released']));
+    const st = ['soon', 'demo'].includes(g.status) ? g.status : 'released';
+    tags.append(el('span', 'tag ' + (st === 'released' ? 'rel' : st), TEXT[lang][st]));
     body.append(tags, el('h3', null, pick(g, 'title')), el('p', null, pick(g, 'description')));
-    if (g.link) { const a = el('a', null, TEXT[lang].more + ' →'); a.href = g.link; a.target = '_blank'; a.rel = 'noopener'; a.style.fontWeight = '600'; a.style.textDecoration = 'none'; body.append(a); }
+    if (g.link) {
+      const itch = /itch\.io/i.test(g.link);
+      const a = el('a', itch ? 'btn btn-primary play' : null, itch ? TEXT[lang].play : TEXT[lang].more + ' →');
+      a.href = g.link; a.target = '_blank'; a.rel = 'noopener';
+      if (!itch) { a.style.fontWeight = '600'; a.style.textDecoration = 'none'; }
+      body.append(a);
+    }
     card.append(body); box.append(card);
   });
 }
