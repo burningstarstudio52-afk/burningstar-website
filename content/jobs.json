@@ -2,7 +2,7 @@
   "jobs": [
     {
       "id": "digital-2d-artist",
-      "open": false,
+      "open": true,
       "title": "Digital 2D Artist",
       "title_en": "Digital 2D Artist",
       "type": "Бүтэн цаг",
