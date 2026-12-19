@@ -86,12 +86,22 @@ collections:
             widget: list
             summary: "{{fields.title}}"
             fields:
+              - { name: open, label: "Нээлттэй (асаавал сайт дээр гарна)", widget: boolean, default: false }
               - { name: title, label: "Албан тушаал (монгол)", widget: string }
               - { name: title_en, label: "Position (English)", widget: string, required: false }
-              - { name: description, label: "Тайлбар (монгол)", widget: text }
-              - { name: description_en, label: "Description (English)", widget: text, required: false }
+              - { name: description, label: "Товч тайлбар (монгол)", widget: text }
+              - { name: description_en, label: "Short description (English)", widget: text, required: false }
               - { name: type, label: "Цагийн төрөл (жишээ: Бүтэн цаг)", widget: string, required: false }
               - { name: type_en, label: "Type (e.g. Full-time)", widget: string, required: false }
+              - { name: location, label: "Байршил (жишээ: Улаанбаатар / Зайнаас)", widget: string, required: false }
+              - { name: location_en, label: "Location (English)", widget: string, required: false }
+              - { name: deadline, label: "Анкет хүлээн авах эцсийн хугацаа", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+              - { name: duties, label: "Гүйцэтгэх үүрэг (мөр бүрт нэг)", widget: text, required: false }
+              - { name: duties_en, label: "Responsibilities (one per line)", widget: text, required: false }
+              - { name: requirements, label: "Тавигдах шаардлага (мөр бүрт нэг)", widget: text, required: false }
+              - { name: requirements_en, label: "Requirements (one per line)", widget: text, required: false }
+              - { name: questions, label: "Анкетын нэмэлт асуулт (мөр бүрт нэг)", widget: text, required: false }
+              - { name: questions_en, label: "Extra application questions (one per line)", widget: text, required: false }
 
   - name: members
     label: "Гишүүдийн булан / Members"

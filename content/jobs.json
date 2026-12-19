@@ -1,3 +1,76 @@
 {
-  "jobs": []
+  "jobs": [
+    {
+      "open": false,
+      "title": "Unity хөгжүүлэгч",
+      "title_en": "Unity Developer",
+      "type": "Бүтэн цаг",
+      "type_en": "Full-time",
+      "location": "Улаанбаатар / Зайнаас",
+      "location_en": "Ulaanbaatar / Remote",
+      "deadline": "",
+      "description": "MISHEEL болон дараагийн тоглоомуудын тоглоомын механик, системийг хөгжүүлэх.",
+      "description_en": "Build gameplay mechanics and systems for MISHEEL and our next games.",
+      "duties": "Тоглоомын механик, UI, дүрийн удирдлагыг Unity дээр хөгжүүлэх\nЗураач, дизайнертай хамтран шинэ санааг туршиж хэрэгжүүлэх\nАлдаа засах, гүйцэтгэлийг сайжруулах",
+      "duties_en": "Build gameplay mechanics, UI and character controls in Unity\nPrototype new ideas with artists and designers\nFix bugs and improve performance",
+      "requirements": "C# болон Unity-д ажиллаж байсан туршлага\nGit ашиглаж чаддаг\nБиеэ даан болон багаар ажиллах чадвар",
+      "requirements_en": "Experience with C# and Unity\nComfortable with Git\nAble to work independently and in a team",
+      "questions": "Unity дээр хийсэн төсөл эсвэл тоглоомынхоо холбоосыг хуваалцана уу.\nТа C#-ээр хэдэн жил ажиллаж байна вэ?",
+      "questions_en": "Share a link to a project or game you made in Unity.\nHow many years have you worked with C#?"
+    },
+    {
+      "open": false,
+      "title": "2D зураач",
+      "title_en": "2D Artist",
+      "type": "Бүтэн цаг / Цагийн",
+      "type_en": "Full-time / Part-time",
+      "location": "Улаанбаатар / Зайнаас",
+      "location_en": "Ulaanbaatar / Remote",
+      "deadline": "",
+      "description": "Монгол соёлоос санаа авсан дүр, орчин, UI-ийн зургийг бүтээх.",
+      "description_en": "Create characters, environments and UI art inspired by Mongolian culture.",
+      "duties": "Дүр, гэр, байгалийн орчны зураг зурах\nТоглоомын UI, дүрс тэмдэг бэлтгэх\nАнимацид зориулсан зураг бэлтгэх",
+      "duties_en": "Draw characters, gers and landscapes\nDesign game UI and icons\nPrepare art for animation",
+      "requirements": "Портфолио заавал шаардлагатай\nPhotoshop, Krita, Clip Studio зэрэг программд чөлөөтэй\nМонгол уламжлалт хэв маягийг сонирхдог",
+      "requirements_en": "Portfolio required\nFluent in Photoshop, Krita, Clip Studio or similar\nInterest in traditional Mongolian style",
+      "questions": "Портфолиогийнхоо холбоосыг оруулна уу.\nТаны хамгийн дуртай зургийн хэв маяг юу вэ?",
+      "questions_en": "Link to your portfolio.\nWhat art style do you enjoy most?"
+    },
+    {
+      "open": false,
+      "title": "Тоглоомын дизайнер",
+      "title_en": "Game Designer",
+      "type": "Дадлага / Цагийн",
+      "type_en": "Intern / Part-time",
+      "location": "Улаанбаатар",
+      "location_en": "Ulaanbaatar",
+      "deadline": "",
+      "description": "Тоглоомын түвшин, даалгавар, түүхийг төлөвлөж, тоглогчийн туршлагыг сайжруулах.",
+      "description_en": "Plan levels, quests and story, and shape the player experience.",
+      "duties": "Түвшин, даалгаврын бүтэц төлөвлөх\nТоглоомын түүх, харилцан ярианы бичвэр бичих\nТоглогчдын санал хүсэлтийг цуглуулж сайжруулалт санал болгох",
+      "duties_en": "Design level and quest structure\nWrite story and dialogue\nGather player feedback and suggest improvements",
+      "requirements": "Тоглоом тоглох, задлан шинжлэх сонирхолтой\nСанаагаа бичгээр тодорхой илэрхийлж чаддаг\nМонгол, англи хэлний мэдлэг",
+      "requirements_en": "Passion for playing and analysing games\nClear written communication\nMongolian and English",
+      "questions": "Танд хамгийн их таалагддаг тоглоом аль вэ, яагаад?\nMISHEEL-ийн демог тоглосон бол юуг сайжруулах вэ?",
+      "questions_en": "What is your favourite game and why?\nIf you played the MISHEEL demo, what would you improve?"
+    },
+    {
+      "open": false,
+      "title": "Дуу, хөгжмийн зохиолч",
+      "title_en": "Sound & Music Composer",
+      "type": "Гэрээт",
+      "type_en": "Contract",
+      "location": "Зайнаас",
+      "location_en": "Remote",
+      "deadline": "",
+      "description": "Тоглоомын хөгжим, дууны эффектийг бүтээх. Морин хуур, хөөмий зэрэг монгол аялгуу давуу тал болно.",
+      "description_en": "Create music and sound effects for our games. Mongolian instruments and throat singing are a plus.",
+      "duties": "Тоглоомын арын хөгжим зохиох\nДууны эффект бичлэг хийх, боловсруулах",
+      "duties_en": "Compose background music\nRecord and edit sound effects",
+      "requirements": "Өмнөх бүтээлийн жишээ\nDAW программд (FL Studio, Ableton, Reaper гэх мэт) ажилладаг",
+      "requirements_en": "Examples of previous work\nWorks in a DAW (FL Studio, Ableton, Reaper, etc.)",
+      "questions": "Бүтээлийнхээ жишээг (SoundCloud, YouTube гэх мэт) хуваалцана уу.",
+      "questions_en": "Share samples of your work (SoundCloud, YouTube, etc.)."
+    }
+  ]
 }

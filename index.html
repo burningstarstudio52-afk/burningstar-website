@@ -130,6 +130,10 @@ main{flex:1}
 .cta p{margin:0;font-size:18px;color:#fff;font-weight:500;flex:1 1 320px}
 .value h3{margin:0;font-size:17px;font-weight:600;color:#fff}.value p{margin:0;font-size:14px;color:var(--dim);line-height:1.5}
 .job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.job-more{background:none;border:none;color:var(--accent-2);font-weight:600;cursor:pointer;padding:0;min-height:36px;align-self:flex-start;font-size:15px}
+.job-detail{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;border-top:1px solid var(--line);padding-top:18px}
+.job-detail h4{margin:0 0 8px;font-size:15px;color:#fff}.job-detail ul{margin:0;padding-left:20px;color:var(--dim);font-size:15px;display:flex;flex-direction:column;gap:4px}
+.job .tag.deadline{background:#2E2416;color:#F2D08A}
 .job-info{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:6px}
 .job h3{margin:0;font-size:20px;font-weight:600;color:#fff}.job p{margin:0;color:var(--dim);font-size:15px}
 .job .tag{background:#22202B;color:#C9C5D3}
@@ -274,6 +278,8 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <label><span data-i18n="fPhone"></span><input type="tel" name="phone" autocomplete="tel"></label>
 <label><span data-i18n="fRole"></span><select name="role" id="role-select"></select></label>
 <label class="full"><span data-i18n="fPortfolio"></span><input type="url" name="portfolio" placeholder="https://"></label>
+<div class="full" id="job-questions" style="display:flex;flex-direction:column;gap:18px"></div>
+<input type="hidden" name="answers" id="answers-field">
 <label class="full"><span data-i18n="fAbout"></span><textarea name="about" rows="5"></textarea></label>
 <div class="form-foot"><p data-i18n="fNote"></p><button class="btn btn-primary" type="submit" data-i18n="send"></button></div>
 </form>
@@ -310,7 +316,7 @@ const TEXT = {
     tileGames:'Манай гаргасан болон хөгжүүлж буй тоглоомуудтай танилцаарай.', tileAbout:'Студийн түүх, баг болон бидний үнэт зүйлс.', tileJobs:'Манай багт нэгдэх хүсэлтэй бол өөрийгөө танилцуулаарай.',
     aboutKicker:'Бидний тухай', jobsKicker:'Ажлын байр', jobsTitle:'Манай багт нэгдээрэй',
     jobsSub:'Бид тоглоомд дуртай, авьяаслаг хүмүүстэй хамтран ажиллахыг үргэлж хүсдэг.', noJobs:'Одоогоор нээлттэй ажлын байр байхгүй байна. Гэхдээ та доорх маягтаар өөрийгөө танилцуулж болно — шинэ ажлын байр нээгдэхэд бид тантай холбогдоно.',
-    location:'Улаанбаатар', applyBtn:'Анкет илгээх', formTitle:'Өөрийгөө танилцуулаарай',
+    location:'Улаанбаатар', applyBtn:'Анкет илгээх', details:'Дэлгэрэнгүй', less:'Хураах', duties:'Гүйцэтгэх үүрэг', reqs:'Тавигдах шаардлага', deadline:'Хүлээн авах эцсийн хугацаа', extraQ:'Энэ ажлын байрны нэмэлт асуулт', formTitle:'Өөрийгөө танилцуулаарай',
     formSub:'Зарлагдсан ажлын байр байхгүй байсан ч та өөрийн танилцуулга, портфолиогоо илгээж болно. Бид бүх анкетыг уншдаг.',
     formMail:'Эсвэл и-мэйлээр:', fName:'Овог нэр', fEmail:'И-мэйл', fPhone:'Утас', fRole:'Сонирхож буй ажлын байр',
     fPortfolio:'Портфолио / CV холбоос', fAbout:'Өөрийн тухай товч', openRole:'Бусад / Ерөнхий анкет',
@@ -331,7 +337,7 @@ const TEXT = {
     tileGames:'Explore the games we have released and are building now.', tileAbout:'Our story, our team and what we value.', tileJobs:'Want to join the team? Introduce yourself.',
     aboutKicker:'About us', jobsKicker:'Careers', jobsTitle:'Join our team',
     jobsSub:'We are always glad to meet talented people who love games.', noJobs:'There are no open positions right now. You can still introduce yourself with the form below — we will reach out when a role opens up.',
-    location:'Ulaanbaatar', applyBtn:'Apply', formTitle:'Introduce yourself',
+    location:'Ulaanbaatar', applyBtn:'Apply', details:'Details', less:'Show less', duties:'Responsibilities', reqs:'Requirements', deadline:'Apply by', extraQ:'Questions for this role', formTitle:'Introduce yourself',
     formSub:'Even if there is no open role for you, send us your introduction and portfolio. We read every application.',
     formMail:'Or by email:', fName:'Full name', fEmail:'Email', fPhone:'Phone', fRole:'Position of interest',
     fPortfolio:'Portfolio / CV link', fAbout:'A short note about you', openRole:'Other / General application',
@@ -387,24 +393,58 @@ function renderAbout() {
   (a.stats || []).forEach((x) => { const d = el('div', 'stat'); d.append(el('strong', null, pick(x, 'value')), el('span', null, pick(x, 'label'))); sb.append(d); });
   (a.values || []).forEach((v) => { const d = el('div', 'value'); d.append(el('h3', null, pick(v, 'title')), el('p', null, pick(v, 'text'))); box.append(d); });
 }
+const openJobs = () => data.jobs.filter((j) => j.open !== false);
+const lines = (v) => String(v || '').split('\n').map((x) => x.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
+const openDetails = new Set();
 function renderJobs() {
   const box = document.getElementById('jobs-list'); box.replaceChildren();
   const sel = document.getElementById('role-select'); const cur = sel.value; sel.replaceChildren();
-  if (!data.jobs.length) { const n = el('div', 'job'); const p = el('p', null, TEXT[lang].noJobs); p.style.cssText = 'margin:0;color:var(--muted);font-size:16px'; n.append(p); box.append(n); }
-  data.jobs.forEach((j, i) => {
+  const jobs = openJobs();
+  if (!jobs.length) { const n = el('div', 'job'); const p = el('p', null, TEXT[lang].noJobs); p.style.cssText = 'margin:0;color:var(--muted);font-size:16px'; n.append(p); box.append(n); }
+  jobs.forEach((j, i) => {
+    const id = 'job-' + i;
     const row = el('div', 'job'); const info = el('div', 'job-info');
     const tags = el('div', 'row'); tags.style.gap = '8px'; tags.style.marginTop = '6px';
     if (pick(j, 'type')) tags.append(el('span', 'tag', pick(j, 'type')));
-    tags.append(el('span', 'tag', TEXT[lang].location));
+    tags.append(el('span', 'tag', pick(j, 'location') || TEXT[lang].location));
+    if (j.deadline) tags.append(el('span', 'tag deadline', TEXT[lang].deadline + ': ' + fmtDate(j.deadline)));
     info.append(el('h3', null, pick(j, 'title')), el('p', null, pick(j, 'description')), tags);
+    const duties = lines(pick(j, 'duties')), reqs = lines(pick(j, 'requirements'));
+    if (duties.length || reqs.length) {
+      const more = el('button', 'job-more', (openDetails.has(id) ? TEXT[lang].less : TEXT[lang].details) + (openDetails.has(id) ? ' ▴' : ' ▾'));
+      more.type = 'button'; more.setAttribute('aria-expanded', String(openDetails.has(id)));
+      more.onclick = () => { openDetails.has(id) ? openDetails.delete(id) : openDetails.add(id); renderJobs(); };
+      info.append(more);
+    }
     const b = el('button', 'btn-outline', TEXT[lang].applyBtn); b.type = 'button';
-    b.onclick = () => { sel.value = 'job-' + i; showForm(); document.getElementById('apply').scrollIntoView(); };
-    row.append(info, b); box.append(row);
-    const o = el('option', null, pick(j, 'title')); o.value = 'job-' + i; sel.append(o);
+    b.onclick = () => { sel.value = id; renderQuestions(); showForm(); document.getElementById('apply').scrollIntoView(); };
+    row.append(info, b);
+    if (openDetails.has(id)) {
+      const d = el('div', 'job-detail');
+      [[TEXT[lang].duties, duties], [TEXT[lang].reqs, reqs]].forEach(([h, arr]) => {
+        if (!arr.length) return; const c = el('div'); const ul = el('ul'); arr.forEach((x) => ul.append(el('li', null, x))); c.append(el('h4', null, h), ul); d.append(c);
+      });
+      row.append(d);
+    }
+    box.append(row);
+    const o = el('option', null, pick(j, 'title')); o.value = id; sel.append(o);
   });
   const o = el('option', null, TEXT[lang].openRole); o.value = 'open'; sel.append(o);
-  if (cur) sel.value = cur;
+  if (cur && [...sel.options].some((x) => x.value === cur)) sel.value = cur;
+  renderQuestions();
 }
+function renderQuestions() {
+  const host = document.getElementById('job-questions'); if (!host) return;
+  const prev = {}; host.querySelectorAll('textarea').forEach((t) => { prev[t.dataset.q] = t.value; });
+  host.replaceChildren();
+  const v = document.getElementById('role-select').value; const m = /^job-(\d+)$/.exec(v);
+  const j = m ? openJobs()[+m[1]] : null; const qs = j ? lines(pick(j, 'questions')) : [];
+  if (!qs.length) { host.classList.add('hidden'); return; }
+  host.classList.remove('hidden');
+  host.append(el('p', 'kicker', TEXT[lang].extraQ));
+  qs.forEach((q) => { const l = el('label'); const t = el('textarea'); t.rows = 3; t.dataset.q = q; t.value = prev[q] || ''; l.append(el('span', null, q), t); host.append(l); });
+}
+document.getElementById('role-select').addEventListener('change', renderQuestions);
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = TEXT[lang][n.dataset.i18n]; });
@@ -427,6 +467,7 @@ document.getElementById('apply-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target; const err = document.getElementById('form-error'); err.classList.add('hidden');
   const sel = f.elements.role; const roleText = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+  document.getElementById('answers-field').value = [...document.querySelectorAll('#job-questions textarea')].map((t) => t.dataset.q + '\n' + (t.value.trim() || '—')).join('\n\n');
   const body = new URLSearchParams(new FormData(f)); body.set('role', roleText);
   try {
     const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
@@ -470,7 +511,7 @@ async function loadComments(slug) {
   catch (e) { commentCache[slug] = []; }
   renderComments();
 }
-function fmtDate(iso) { try { return new Date(iso).toLocaleDateString(lang === 'mn' ? 'mn-MN' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
+function fmtDate(iso) { try { const d = new Date(iso); if (isNaN(d)) return ''; if (lang === 'mn') return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
 function renderComments() {
   const host = document.getElementById('games-comments'); if (!host) return; host.replaceChildren();
   data.games.filter((g) => g.slug).forEach((g) => {
