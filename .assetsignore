@@ -5,3 +5,4 @@ firestore.rules
 wrangler.jsonc
 .assetsignore
 node_modules
+.wrangler

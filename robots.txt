@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://burningstar.pages.dev/sitemap.xml
+Sitemap: https://burningstar.burningstarstudio52.workers.dev/sitemap.xml
