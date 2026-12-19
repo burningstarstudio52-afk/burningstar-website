@@ -39,6 +39,21 @@ const L = (o, k, lang) => (lang === 'en' && o[k + '_en']) ? o[k + '_en'] : (o[k]
 const opts = (f) => String(f.options || '').split('\n').map((s) => s.trim()).filter(Boolean).map((s) => { const [mn, en] = s.split('|').map((x) => x.trim()); return { mn, en: en || mn }; });
 const lines = (v) => String(v || '').split('\n').map((x) => x.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
 
+// Every job application asks "Та" (student / other), placed after name/age in the personal section.
+const STATUS_FIELDS = [
+  { id: 'status', type: 'radio', label: 'Та', label_en: 'You are', required: true, options: 'ЕБС-ийн ахлах ангийн сурагч | High school student\nОюутан | University student\nБусад | Other' },
+  { id: 'status_other', type: 'text', label: 'Тодруулна уу', label_en: 'Please specify', dependsOn: 'status', dependsValue: 'Бусад' },
+];
+function withStatus(list) {
+  if (list.some((f) => f.id === 'status')) return list;
+  const out = [...list];
+  let at = -1;
+  ['age', 'name'].some((k) => { at = out.findIndex((f) => f.id === k); return at >= 0; });
+  if (at < 0) at = out.findIndex((f) => f.type !== 'section') - 1;
+  out.splice(at + 1, 0, ...STATUS_FIELDS);
+  return out;
+}
+
 export function defaultForm(job) {
   const f = [
     { id: 's1', type: 'section', label: T.mn.personal, label_en: T.en.personal },
@@ -70,7 +85,7 @@ async function compress(file) {
 export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBack, custom }) {
   let lang = siteLang === 'en' ? 'en' : 'mn';
   const C = custom || null;
-  const fields = C ? C.fields : (job && Array.isArray(job.form) && job.form.length) ? job.form : defaultForm(job);
+  const fields = C ? C.fields : withStatus((job && Array.isArray(job.form) && job.form.length) ? job.form : defaultForm(job));
   const state = {}; // id -> value (string | string[] | {list, other})
   const images = {}; // id -> [{name, url}]
   if (user) { state.name = user.displayName || ''; state.email = user.email || ''; }
@@ -99,8 +114,8 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
         el('div', { class: 'paper-org' }, el('strong', {}, 'BURNING STAR STUDIO'), el('span', {}, lang === 'mn' ? 'Монгол Улс · burningstarstudio52@gmail.com' : 'Mongolia · burningstarstudio52@gmail.com')),
         el('div', { class: 'paper-meta' }, el('span', {}, t.no + ' ', el('b', {}, formNo)), el('span', {}, t.date + ' ', el('b', {}, dateStr)))),
       el('h1', { class: 'paper-title' }, C ? C.title[lang] : t.doc),
-      C ? (C.intro ? el('p', { class: 'paper-intro' }, C.intro[lang]) : null) : el('div', { class: 'paper-pos' }, el('span', {}, t.position + ':'), el('b', {}, job ? L(job, 'title', lang) : t.general)),
-      C && C.before ? C.before(lang) : null,
+      C ? (C.intro ? el('p', { class: 'paper-intro' }, C.intro[lang]) : '') : el('div', { class: 'paper-pos' }, el('span', {}, t.position + ':'), el('b', {}, job ? L(job, 'title', lang) : t.general)),
+      C && C.before ? C.before(lang) : '',
       el('div', { class: 'paper-lang', role: 'group', 'aria-label': t.lang },
         el('span', {}, t.lang + ':'),
         ...['mn', 'en'].map((k) => el('button', { type: 'button', class: 'paper-tick', 'aria-pressed': String(lang === k), onclick: () => { lang = k; draw(false); } }, el('i', { 'aria-hidden': 'true' }, lang === k ? '✓' : ''), k === 'mn' ? 'Монгол' : 'English')))
