@@ -67,7 +67,7 @@ textarea{min-height:80px;resize:vertical}
 #viewer .vbar{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff;font-size:14px}
 #viewer .vbar .vn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #viewer .vstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 64px 16px;touch-action:pan-y}
-#viewer .vstage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;user-select:none}
+#viewer .vstage{overflow:hidden}#viewer .vstage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;user-select:none;-webkit-user-drag:none;transform-origin:0 0;will-change:transform}#viewer .vstage img.zoomed{cursor:grab}#viewer .vstage img.grab{cursor:grabbing}#viewer .vzoom{font-variant-numeric:tabular-nums;min-width:44px;text-align:center;opacity:.8}#viewer .vprev,#viewer .vnext{z-index:2}
 #viewer .vbtn{width:44px;height:44px;border-radius:50%;border:1px solid #3A3645;background:#16151C;color:#fff;font-size:22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 #viewer .vbtn:hover{border-color:#3B82F6}
 #viewer .vprev,#viewer .vnext{position:absolute;top:50%;transform:translateY(-50%)}
@@ -205,8 +205,22 @@ $('menu-btn').onclick = () => setMenu(!document.body.classList.contains('menu-op
 $('menu-backdrop').onclick = () => setMenu(false);
 // Image viewer
 const V = { list: [], i: 0, base: '' , last: null };
+const Z = { s: 1, x: 0, y: 0 };
+function applyZ() {
+  const img = $('v-img'); img.style.transform = Z.s === 1 ? '' : `translate(${Z.x}px,${Z.y}px) scale(${Z.s})`;
+  img.classList.toggle('zoomed', Z.s > 1); $('v-zoom').textContent = Math.round(Z.s * 100) + '%';
+}
+function resetZ() { Z.s = 1; Z.x = 0; Z.y = 0; applyZ(); }
+function zoomAt(ns, cx, cy) {
+  ns = Math.min(8, Math.max(1, ns));
+  const r = $('v-img').getBoundingClientRect(); // current transformed box
+  const ox = r.left - Z.x, oy = r.top - Z.y;    // untransformed origin
+  const px = (cx - r.left) / Z.s, py = (cy - r.top) / Z.s; // point in image space
+  if (ns === 1) { resetZ(); return; }
+  Z.x = cx - ox - px * ns; Z.y = cy - oy - py * ns; Z.s = ns; applyZ();
+}
 function showV() {
-  const f = V.list[V.i]; if (!f) return;
+  const f = V.list[V.i]; if (!f) return; resetZ();
   $('v-img').src = f.data; $('v-img').alt = f.name; $('v-name').textContent = V.base + ' — ' + f.name;
   $('v-count').textContent = (V.i + 1) + ' / ' + V.list.length;
   $('v-dl').href = f.data; $('v-dl').download = V.base + '-' + f.name.replace(/\.[^.]+$/, '') + '.jpg';
@@ -221,13 +235,33 @@ function openViewer(list, i, base) {
 function closeViewer() { $('viewer').classList.remove('open'); document.body.style.overflow = ''; if (V.last) V.last.focus(); }
 function stepV(d) { if (V.list.length < 2) return; V.i = (V.i + d + V.list.length) % V.list.length; showV(); }
 $('v-close').onclick = closeViewer; $('v-prev').onclick = () => stepV(-1); $('v-next').onclick = () => stepV(1);
-$('v-stage').addEventListener('click', (e) => { if (e.target.id === 'v-stage') closeViewer(); });
+$('v-stage').addEventListener('click', (e) => { if (e.target.id === 'v-stage' && Z.s === 1) closeViewer(); });
+$('v-stage').addEventListener('wheel', (e) => {
+  if (!e.ctrlKey && !e.metaKey && Z.s === 1) return;
+  e.preventDefault();
+  if (e.ctrlKey || e.metaKey) zoomAt(Z.s * Math.exp(-e.deltaY * 0.0025), e.clientX, e.clientY);
+  else { Z.x -= e.deltaX; Z.y -= e.deltaY; applyZ(); }
+}, { passive: false });
+$('v-img').addEventListener('dblclick', (e) => { if (Z.s > 1) resetZ(); else zoomAt(2.5, e.clientX, e.clientY); });
+let drag = null;
+$('v-img').addEventListener('pointerdown', (e) => { if (Z.s === 1 || e.pointerType === 'touch') return; e.preventDefault(); drag = { x: e.clientX - Z.x, y: e.clientY - Z.y }; $('v-img').classList.add('grab'); $('v-img').setPointerCapture(e.pointerId); });
+$('v-img').addEventListener('pointermove', (e) => { if (!drag) return; Z.x = e.clientX - drag.x; Z.y = e.clientY - drag.y; applyZ(); });
+$('v-img').addEventListener('pointerup', () => { drag = null; $('v-img').classList.remove('grab'); });
+// pinch zoom on phones
+let pinch = null;
+$('v-stage').addEventListener('touchstart', (e) => { if (e.touches.length === 2) { const [a, b] = e.touches; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), s: Z.s }; } else if (e.touches.length === 1 && Z.s > 1) { pinch = { px: e.touches[0].clientX - Z.x, py: e.touches[0].clientY - Z.y }; } }, { passive: true });
+$('v-stage').addEventListener('touchmove', (e) => {
+  if (!pinch) return; e.preventDefault();
+  if (e.touches.length === 2 && pinch.d) { const [a, b] = e.touches; zoomAt(pinch.s * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2); }
+  else if (e.touches.length === 1 && pinch.px !== undefined) { Z.x = e.touches[0].clientX - pinch.px; Z.y = e.touches[0].clientY - pinch.py; applyZ(); }
+}, { passive: false });
+$('v-stage').addEventListener('touchend', (e) => { if (e.touches.length === 0) setTimeout(() => { pinch = null; }, 0); });
 let vx = null;
-$('v-stage').addEventListener('touchstart', (e) => { vx = e.touches[0].clientX; }, { passive: true });
+$('v-stage').addEventListener('touchstart', (e) => { vx = (e.touches.length === 1 && Z.s === 1) ? e.touches[0].clientX : null; }, { passive: true });
 $('v-stage').addEventListener('touchend', (e) => { if (vx === null) return; const dx = e.changedTouches[0].clientX - vx; vx = null; if (Math.abs(dx) > 40) stepV(dx < 0 ? 1 : -1); });
 document.addEventListener('keydown', (e) => {
   if (!$('viewer').classList.contains('open')) return;
-  if (e.key === 'Escape') { e.stopImmediatePropagation(); closeViewer(); } else if (e.key === 'ArrowRight') stepV(1); else if (e.key === 'ArrowLeft') stepV(-1);
+  if (e.key === 'Escape') { e.stopImmediatePropagation(); closeViewer(); } else if (e.key === '0') resetZ(); else if (e.key === '+' || e.key === '=') { const r = $('v-img').getBoundingClientRect(); zoomAt(Z.s * 1.25, r.left + r.width / 2, r.top + r.height / 2); } else if (e.key === '-') { const r = $('v-img').getBoundingClientRect(); zoomAt(Z.s / 1.25, r.left + r.width / 2, r.top + r.height / 2); } else if (e.key === 'ArrowRight') stepV(1); else if (e.key === 'ArrowLeft') stepV(-1);
 }, true);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); $('menu-btn').focus(); } });
 function drawTabs() {
@@ -443,7 +477,7 @@ else {
 }
 </script>
 <div id="viewer" role="dialog" aria-modal="true" aria-label="Зураг харах">
-  <div class="vbar"><span class="vn" id="v-name"></span><span id="v-count"></span>
+  <div class="vbar"><span class="vn" id="v-name"></span><span class="vzoom" id="v-zoom" title="Ctrl + scroll: томруулах / жижигрүүлэх. Давхар дарж буцаах.">100%</span><span id="v-count"></span>
     <a class="vbtn" id="v-dl" title="Татах" aria-label="Татах">⤓</a>
     <button class="vbtn" id="v-close" type="button" title="Хаах (Esc)" aria-label="Хаах">✕</button></div>
   <div class="vstage" id="v-stage">
