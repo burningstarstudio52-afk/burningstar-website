@@ -47,10 +47,23 @@ service cloud.firestore {
 
     // Job applications — anyone can send, only admin reads
     match /applications/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'phone', 'role', 'portfolio', 'about', 'answers', 'uid', 'at'])
+      allow create: if request.resource.data.keys().hasOnly(['job', 'jobId', 'lang', 'formNo', 'name', 'email', 'answers', 'files', 'uid', 'at'])
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
         && request.resource.data.email is string && request.resource.data.email.size() <= 200
-        && request.resource.data.about.size() <= 5000 && request.resource.data.answers.size() <= 8000
+        && request.resource.data.job is string && request.resource.data.job.size() <= 200
+        && request.resource.data.answers is list && request.resource.data.answers.size() <= 80
+        && request.resource.data.files is int && request.resource.data.files <= 10
+        && request.resource.data.at == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // Images attached to applications — anyone can attach, only admin reads
+    match /applicationFiles/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['app', 'name', 'data', 'at'])
+        && request.resource.data.app is string && request.resource.data.app.size() <= 40
+        && request.resource.data.name is string && request.resource.data.name.size() <= 200
+        && request.resource.data.data is string && request.resource.data.data.size() <= 1000000
         && request.resource.data.at == request.time;
       allow read, delete: if isAdmin();
       allow update: if false;

@@ -28,7 +28,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0B0A0F;--card:#15131B;--line:#26232F;--text:#EDEAF2;--muted:#B9B4C4;--dim:#A9A4B4;--accent:#3B9EFF;--accent-2:#7CC0FF;--on-accent:#06101C}
 *{box-sizing:border-box}
@@ -52,6 +52,72 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .lang button{min-height:36px;min-width:44px;border:none;border-radius:999px;background:transparent;color:#C9C5D3;font-weight:700;font-size:13px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 main{flex:1}
+/* ---------- paper application form ---------- */
+.paper-back{display:inline-flex;min-height:44px;align-items:center;color:var(--accent-2);text-decoration:none;font-weight:600;margin-bottom:16px}
+.paper{--ink:#1E2A44;--ink-2:#4A5570;--rule:#B9C2D6;--paper:#FBF8F1;position:relative;max-width:860px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:4px;padding:56px clamp(20px,6vw,72px) 64px;
+  box-shadow:0 1px 0 #e9e3d4,0 2px 0 #f4efe3,0 3px 0 #e6dfcf,0 30px 60px rgba(0,0,0,.45);
+  background-image:linear-gradient(90deg,transparent 0,transparent calc(clamp(20px,6vw,72px) - 18px),rgba(214,92,92,.35) calc(clamp(20px,6vw,72px) - 18px),rgba(214,92,92,.35) calc(clamp(20px,6vw,72px) - 17px),transparent calc(clamp(20px,6vw,72px) - 17px)),radial-gradient(rgba(120,100,60,.05) 1px,transparent 1px);background-size:100% 100%,6px 6px;
+  font-family:'PT Serif',Georgia,serif;font-size:16px;line-height:1.5}
+.paper::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:120px;height:26px;background:rgba(222,215,190,.75);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.paper-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.paper-logo{width:48px;height:56px;object-fit:contain;filter:invert(1) brightness(.25) sepia(.3) hue-rotate(190deg)}
+.paper-org{flex:1 1 220px;display:flex;flex-direction:column}
+.paper-org strong{font-family:Inter,sans-serif;letter-spacing:.12em;font-size:15px}
+.paper-org span{font-size:13px;color:var(--ink-2)}
+.paper-meta{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:var(--ink-2);gap:2px}
+.paper-meta b{color:var(--ink);font-family:'Courier New',monospace}
+.paper-title{margin:28px 0 6px;text-align:center;font-size:clamp(22px,3vw,30px);letter-spacing:.18em;font-weight:700}
+.paper-pos{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;align-items:baseline;font-size:17px;text-align:center}
+.paper-pos b{font-family:Caveat,cursive;font-size:28px;font-weight:600;color:#1B3F8F;border-bottom:1px solid var(--rule);padding:0 10px}
+.paper-lang{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin:14px 0 8px;font-size:14px;color:var(--ink-2)}
+.paper-tick{display:inline-flex;align-items:center;gap:10px;background:none;border:none;color:var(--ink);font:inherit;cursor:pointer;min-height:40px;padding:2px 4px;text-align:left}
+.paper-tick i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1.6px solid var(--ink);border-radius:3px;font-style:normal;font-family:Caveat,cursive;font-size:24px;line-height:1;color:#1B3F8F;background:#fff}
+.paper-tick.rd i{border-radius:50%;font-size:14px}
+.paper-tick[aria-pressed="true"]{font-weight:700}
+.paper-sec{display:flex;gap:10px;align-items:baseline;margin:34px 0 10px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.paper-sec span{font-family:'PT Serif',serif}
+.paper-form{display:block!important;flex:none!important}
+.paper-grid{display:flex;flex-wrap:wrap;column-gap:28px;row-gap:6px}
+.pf{flex:1 1 100%;display:flex;flex-direction:column;padding:8px 0;min-width:0}
+.pf.half{flex:1 1 calc(50% - 14px);min-width:220px}
+.pf.small{flex:0 1 140px}
+.pf label,.pf legend,.pf .lbl{display:block;font-size:14px;color:var(--ink-2);margin:0;padding:0}
+.pf fieldset{border:none;margin:0;padding:0}
+.pf input[type=text],.pf input[type=email],.pf input[type=tel],.pf input[type=number],.pf textarea{border:none;border-bottom:1.5px dotted var(--rule);background:transparent;border-radius:0;padding:2px 4px;min-height:44px;color:#1B3F8F;font-family:Caveat,cursive;font-size:26px;font-weight:600;line-height:1.2;width:100%}
+.pf textarea{min-height:110px;line-height:36px;background-image:repeating-linear-gradient(transparent 0,transparent 35px,var(--rule) 35px,var(--rule) 36px);border-bottom:none;resize:vertical;padding-top:0}
+.pf input::placeholder,.pf textarea::placeholder{color:#A5ADBE;font-family:'PT Serif',serif;font-size:15px;font-weight:400;font-style:italic}
+.pf input:focus,.pf textarea:focus{outline:none;border-bottom-color:#1B3F8F;background-color:rgba(27,63,143,.04)}
+.pf input:focus-visible,.pf textarea:focus-visible,.paper-tick:focus-visible i,.paper-drop:focus-within{outline:2px solid #1B3F8F;outline-offset:2px}
+.ticks{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:4px}
+.other{display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--ink-2)}
+.other input{flex:1;border:none;border-bottom:1.5px dotted var(--rule);background:transparent;color:#1B3F8F;font-family:Caveat,cursive;font-size:22px;min-height:36px}
+.req{color:#B3261E;text-decoration:none;margin-left:3px;font-weight:700}
+.pf.invalid label,.pf.invalid legend,.pf.invalid .lbl,.paper-tick.invalid{color:#B3261E}
+.pf.invalid input,.pf.invalid textarea{border-bottom-color:#B3261E}
+.paper-drop{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px;padding:22px;border:2px dashed var(--rule);border-radius:6px;cursor:pointer;text-align:center;background:rgba(255,255,255,.5)}
+.paper-drop.over{border-color:#1B3F8F;background:rgba(27,63,143,.06)}
+.paper-drop .clip{font-size:26px}.paper-drop b{font-weight:700}.paper-drop small{color:var(--ink-2)}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.thumbs{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.thumbs figure{margin:0;background:#fff;padding:6px 6px 4px;box-shadow:0 2px 6px rgba(0,0,0,.18);transform:rotate(-1.2deg);display:flex;flex-direction:column;gap:4px}
+.thumbs figure:nth-child(2n){transform:rotate(1.4deg)}
+.thumbs img{width:120px;height:90px;object-fit:cover;display:block}
+.thumbs button{background:none;border:none;color:#B3261E;font-size:13px;cursor:pointer;min-height:28px}
+.paper-sign{margin-top:36px;padding-top:16px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end}
+.paper-sign .paper-tick{flex:1 1 100%}
+.pf.sig{flex:0 1 360px}
+.pf.sig input{font-size:30px}
+.paper-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:16px;margin-top:32px}
+.paper-err{color:#B3261E;margin:0;font-size:14px}.paper-err.big{flex:1 1 240px;font-size:15px}
+.paper-btn{min-height:52px;padding:0 30px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:#FBF8F1;font-family:Inter,sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em;cursor:pointer}
+.paper-btn.ghost{background:transparent;color:var(--ink)}
+.paper-btn:disabled{opacity:.6;cursor:default}
+.paper-done{text-align:center;padding:40px 0 10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.paper-done h2{margin:0;font-size:28px}.paper-done p{margin:0;color:var(--ink-2)}
+.stamp{border:3px solid #B3261E;color:#B3261E;font-family:Inter,sans-serif;font-weight:800;letter-spacing:.2em;padding:8px 18px;transform:rotate(-8deg);border-radius:6px;opacity:.85;margin-bottom:8px}
+.paper-note{text-align:center;margin:40px 0}
+@media (max-width:640px){.paper{padding:40px 20px 48px}.paper-meta{align-items:flex-start}}
+
 dialog#auth-dlg{width:min(420px,calc(100vw - 32px));background:#15131B;color:var(--text);border:1px solid #2A2633;border-radius:20px;padding:28px}
 dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
 .auth-close-row{display:flex;justify-content:flex-end;margin:-12px -12px 0 0}
@@ -272,33 +338,17 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <p data-i18n="jobsSub" style="margin:0 0 40px;color:var(--muted);font-size:17px;max-width:640px"></p>
 <div id="jobs-list" style="display:flex;flex-direction:column;gap:16px"></div>
 </div>
-<div class="wrap" style="padding-bottom:112px" id="apply">
-<div class="apply">
-<div class="apply-intro">
-<h2 class="display" data-i18n="formTitle"></h2>
-<p data-i18n="formSub"></p>
-<p><span data-i18n="formMail"></span> <a href="mailto:burningstarstudio52@gmail.com">burningstarstudio52@gmail.com</a></p>
-</div>
-<form name="apply" id="apply-form">
-<p class="hidden"><label>Don’t fill this out: <input name="bot-field"></label></p>
-<label><span data-i18n="fName"></span><input required name="name" autocomplete="name"></label>
-<label><span data-i18n="fEmail"></span><input required type="email" name="email" autocomplete="email"></label>
-<label><span data-i18n="fPhone"></span><input type="tel" name="phone" autocomplete="tel"></label>
-<label><span data-i18n="fRole"></span><select name="role" id="role-select"></select></label>
-<label class="full"><span data-i18n="fPortfolio"></span><input type="url" name="portfolio" placeholder="https://"></label>
-<div class="full" id="job-questions" style="display:flex;flex-direction:column;gap:18px"></div>
-<input type="hidden" name="answers" id="answers-field">
-<label class="full"><span data-i18n="fAbout"></span><textarea name="about" rows="5"></textarea></label>
-<div class="form-foot"><p data-i18n="fNote"></p><button class="btn btn-primary" type="submit" data-i18n="send"></button></div>
-</form>
-<div class="thanks hidden" id="thanks" role="status">
-<h3 data-i18n="thanksTitle"></h3>
-<p data-i18n="thanksText"></p>
-<button type="button" class="btn btn-ghost" id="again" style="align-self:flex-start;min-height:44px" data-i18n="again"></button>
-</div>
-<p class="hidden" id="form-error" role="alert" style="color:#FFB4B4" data-i18n="formError"></p>
+<div class="wrap" style="padding-bottom:112px">
+<div class="cta">
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:6px"><p style="font-size:20px" data-i18n="formTitle"></p><p class="muted" style="font-size:15px;font-weight:400" data-i18n="formSub"></p></div>
+<a class="btn btn-primary" href="#/apply/general" data-i18n="generalBtn"></a>
 </div>
 </div>
+</section>
+
+<!-- APPLY (paper form) -->
+<section class="page" id="page-apply">
+<div class="wrap" style="padding-top:48px;padding-bottom:96px" id="apply-host"></div>
 </section>
 </main>
 
@@ -328,6 +378,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <script type="module">
 import { firebaseConfig, ADMIN_EMAILS } from '/js/firebase-config.js';
 import { initFirebase } from '/js/fb.js';
+import { renderApplication } from '/js/apply.js';
 const TEXT = {
   mn: {
     navGames:'Тоглоомууд', navMembers:'Гишүүд', google:'Google-ээр нэвтрэх', or:'эсвэл', password:'Нууц үг', forgot:'Нууц үгээ мартсан', toSignup:'Шинээр бүртгүүлэх', toLogin:'Бүртгэлтэй юу? Нэвтрэх', loginSub:'Сэтгэгдэл үлдээх, мэдээ авахын тулд нэвтэрнэ үү.', signupSub:'Үнэгүй бүртгүүлээрэй.', resetSent:'Нууц үг сэргээх холбоосыг и-мэйлээр илгээлээ.', authErr:'И-мэйл эсвэл нууц үг буруу байна.', authErrUsed:'Энэ и-мэйлээр бүртгэл аль хэдийн байна. Нэвтэрнэ үү.', authErrWeak:'Нууц үг дор хаяж 6 тэмдэгт байх ёстой.', authErrEmail:'И-мэйлээ зөв оруулна уу.', authOff:'Нэвтрэх систем удахгүй нээгдэнэ.', login:'Нэвтрэх', signup:'Бүртгүүлэх', logout:'Гарах', admin:'Админ',
@@ -342,7 +393,7 @@ const TEXT = {
     tileGames:'Манай гаргасан болон хөгжүүлж буй тоглоомуудтай танилцаарай.', tileAbout:'Студийн түүх, баг болон бидний үнэт зүйлс.', tileJobs:'Манай багт нэгдэх хүсэлтэй бол өөрийгөө танилцуулаарай.',
     aboutKicker:'Бидний тухай', jobsKicker:'Ажлын байр', jobsTitle:'Манай багт нэгдээрэй',
     jobsSub:'Бид тоглоомд дуртай, авьяаслаг хүмүүстэй хамтран ажиллахыг үргэлж хүсдэг.', noJobs:'Одоогоор нээлттэй ажлын байр байхгүй байна. Гэхдээ та доорх маягтаар өөрийгөө танилцуулж болно — шинэ ажлын байр нээгдэхэд бид тантай холбогдоно.',
-    location:'Улаанбаатар', applyBtn:'Анкет илгээх', details:'Дэлгэрэнгүй', less:'Хураах', duties:'Гүйцэтгэх үүрэг', reqs:'Тавигдах шаардлага', deadline:'Хүлээн авах эцсийн хугацаа', extraQ:'Энэ ажлын байрны нэмэлт асуулт', formTitle:'Өөрийгөө танилцуулаарай',
+    location:'Улаанбаатар', applyBtn:'Анкет бөглөх', generalBtn:'Ерөнхий анкет бөглөх', details:'Дэлгэрэнгүй', less:'Хураах', duties:'Гүйцэтгэх үүрэг', reqs:'Тавигдах шаардлага', deadline:'Хүлээн авах эцсийн хугацаа', extraQ:'Энэ ажлын байрны нэмэлт асуулт', formTitle:'Өөрийгөө танилцуулаарай',
     formSub:'Зарлагдсан ажлын байр байхгүй байсан ч та өөрийн танилцуулга, портфолиогоо илгээж болно. Бид бүх анкетыг уншдаг.',
     formMail:'Эсвэл и-мэйлээр:', fName:'Овог нэр', fEmail:'И-мэйл', fPhone:'Утас', fRole:'Сонирхож буй ажлын байр',
     fPortfolio:'Портфолио / CV холбоос', fAbout:'Өөрийн тухай товч', openRole:'Бусад / Ерөнхий анкет',
@@ -363,7 +414,7 @@ const TEXT = {
     tileGames:'Explore the games we have released and are building now.', tileAbout:'Our story, our team and what we value.', tileJobs:'Want to join the team? Introduce yourself.',
     aboutKicker:'About us', jobsKicker:'Careers', jobsTitle:'Join our team',
     jobsSub:'We are always glad to meet talented people who love games.', noJobs:'There are no open positions right now. You can still introduce yourself with the form below — we will reach out when a role opens up.',
-    location:'Ulaanbaatar', applyBtn:'Apply', details:'Details', less:'Show less', duties:'Responsibilities', reqs:'Requirements', deadline:'Apply by', extraQ:'Questions for this role', formTitle:'Introduce yourself',
+    location:'Ulaanbaatar', applyBtn:'Apply', generalBtn:'Fill in a general application', details:'Details', less:'Show less', duties:'Responsibilities', reqs:'Requirements', deadline:'Apply by', extraQ:'Questions for this role', formTitle:'Introduce yourself',
     formSub:'Even if there is no open role for you, send us your introduction and portfolio. We read every application.',
     formMail:'Or by email:', fName:'Full name', fEmail:'Email', fPhone:'Phone', fRole:'Position of interest',
     fPortfolio:'Portfolio / CV link', fAbout:'A short note about you', openRole:'Other / General application',
@@ -424,11 +475,10 @@ const lines = (v) => String(v || '').split('\n').map((x) => x.replace(/^[-•*]\
 const openDetails = new Set();
 function renderJobs() {
   const box = document.getElementById('jobs-list'); box.replaceChildren();
-  const sel = document.getElementById('role-select'); const cur = sel.value; sel.replaceChildren();
   const jobs = openJobs();
   if (!jobs.length) { const n = el('div', 'job'); const p = el('p', null, TEXT[lang].noJobs); p.style.cssText = 'margin:0;color:var(--muted);font-size:16px'; n.append(p); box.append(n); }
   jobs.forEach((j, i) => {
-    const id = 'job-' + i;
+    const id = j.id || 'job-' + i;
     const row = el('div', 'job'); const info = el('div', 'job-info');
     const tags = el('div', 'row'); tags.style.gap = '8px'; tags.style.marginTop = '6px';
     if (pick(j, 'type')) tags.append(el('span', 'tag', pick(j, 'type')));
@@ -442,8 +492,7 @@ function renderJobs() {
       more.onclick = () => { openDetails.has(id) ? openDetails.delete(id) : openDetails.add(id); renderJobs(); };
       info.append(more);
     }
-    const b = el('button', 'btn-outline', TEXT[lang].applyBtn); b.type = 'button';
-    b.onclick = () => { sel.value = id; renderQuestions(); showForm(); document.getElementById('apply').scrollIntoView(); };
+    const b = el('a', 'btn-outline', TEXT[lang].applyBtn); b.href = '#/apply/' + encodeURIComponent(id); b.style.cssText = 'display:inline-flex;align-items:center;text-decoration:none';
     row.append(info, b);
     if (openDetails.has(id)) {
       const d = el('div', 'job-detail');
@@ -453,24 +502,8 @@ function renderJobs() {
       row.append(d);
     }
     box.append(row);
-    const o = el('option', null, pick(j, 'title')); o.value = id; sel.append(o);
   });
-  const o = el('option', null, TEXT[lang].openRole); o.value = 'open'; sel.append(o);
-  if (cur && [...sel.options].some((x) => x.value === cur)) sel.value = cur;
-  renderQuestions();
 }
-function renderQuestions() {
-  const host = document.getElementById('job-questions'); if (!host) return;
-  const prev = {}; host.querySelectorAll('textarea').forEach((t) => { prev[t.dataset.q] = t.value; });
-  host.replaceChildren();
-  const v = document.getElementById('role-select').value; const m = /^job-(\d+)$/.exec(v);
-  const j = m ? openJobs()[+m[1]] : null; const qs = j ? lines(pick(j, 'questions')) : [];
-  if (!qs.length) { host.classList.add('hidden'); return; }
-  host.classList.remove('hidden');
-  host.append(el('p', 'kicker', TEXT[lang].extraQ));
-  qs.forEach((q) => { const l = el('label'); const t = el('textarea'); t.rows = 3; t.dataset.q = q; t.value = prev[q] || ''; l.append(el('span', null, q), t); host.append(l); });
-}
-document.getElementById('role-select').addEventListener('change', renderQuestions);
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = TEXT[lang][n.dataset.i18n]; });
@@ -478,33 +511,25 @@ function applyLang() {
   renderGames(); renderAbout(); renderJobs(); renderAccount(); renderComments(); renderMembers();
 }
 function route() {
-  const p = (location.hash.replace(/^#\/?/, '') || 'home').split('/')[0];
-  const page = ['home', 'games', 'about', 'careers', 'members'].includes(p) ? p : 'home';
+  const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
+  const p = parts[0];
+  const page = ['home', 'games', 'about', 'careers', 'members', 'apply'].includes(p) ? p : 'home';
+  if (page === 'apply') renderApply(decodeURIComponent(parts[1] || 'general'));
   document.querySelectorAll('.page').forEach((s) => s.classList.toggle('active', s.id === 'page-' + page));
-  document.querySelectorAll('.menu a[data-page]').forEach((a) => { if (a.dataset.page === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('.menu a[data-page]').forEach((a) => { if (a.dataset.page === (page === 'apply' ? 'careers' : page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
 }
-function showForm() { document.getElementById('apply-form').classList.remove('hidden'); document.getElementById('thanks').classList.add('hidden'); }
+let applyKey = null;
+function renderApply(key) {
+  applyKey = key;
+  const jobs = openJobs();
+  const job = key === 'general' ? undefined : (jobs.find((j, i) => (j.id || 'job-' + i) === key) || (dataReady ? null : undefined));
+  renderApplication(document.getElementById('apply-host'), { job, jobKey: key, siteLang: lang, FB, user, onBack: () => {} });
+}
+let dataReady = false;
 
 document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} applyLang(); }));
 window.addEventListener('hashchange', route);
-document.getElementById('again').addEventListener('click', showForm);
-document.getElementById('apply-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const f = e.target; const err = document.getElementById('form-error'); err.classList.add('hidden');
-  if (f.elements['bot-field'] && f.elements['bot-field'].value) return;
-  if (!f.reportValidity()) return;
-  const sel = f.elements.role; const roleText = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
-  const answers = [...document.querySelectorAll('#job-questions textarea')].map((t) => t.dataset.q + '\n' + (t.value.trim() || '—')).join('\n\n');
-  const a = { name: f.elements.name.value, email: f.elements.email.value, phone: f.elements.phone.value, role: roleText, portfolio: f.elements.portfolio.value, about: f.elements.about.value, answers };
-  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
-  try {
-    if (!FB) throw new Error('offline');
-    await FB.addApplication(a);
-    f.reset(); f.classList.add('hidden'); document.getElementById('thanks').classList.remove('hidden');
-  } catch (x) { err.classList.remove('hidden'); }
-  btn.disabled = false;
-});
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // ---------- Accounts (Firebase) ----------
@@ -578,8 +603,6 @@ function renderAccount() {
   if (isAdmin()) { const a = el('a', 'admin-link', TEXT[lang].admin); a.href = '/admin/'; box.append(a); }
   const n = el('span', 'acct-name', displayName()); n.title = user.email || ''; box.append(n);
   const o = el('button', 'acct-btn', TEXT[lang].logout); o.type = 'button'; o.onclick = () => FB.signOut(); box.append(o);
-  const f = document.getElementById('apply-form');
-  if (f && !f.elements.name.value) { f.elements.name.value = displayName(); f.elements.email.value = user.email || ''; }
 }
 
 // ---------- Comments ----------
@@ -669,7 +692,7 @@ function onUser(u) {
 const load = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
 applyLang(); route();
 Promise.all([load('/content/games.json'), load('/content/about.json'), load('/content/jobs.json')]).then(([g, a, j]) => {
-  if (!data.fromDb) { data.games = (g && g.games) || []; data.about = a; data.jobs = (j && j.jobs) || []; applyLang(); }
+  if (!data.fromDb) { data.games = (g && g.games) || []; data.about = a; data.jobs = (j && j.jobs) || []; dataReady = true; applyLang(); if (applyKey) route(); }
 });
 initFirebase(firebaseConfig, ADMIN_EMAILS).then(async (fb) => {
   if (!fb) return;
@@ -677,9 +700,9 @@ initFirebase(firebaseConfig, ADMIN_EMAILS).then(async (fb) => {
   FB.onUser(onUser);
   try {
     const c = await FB.getContent();
-    if (c) { data.fromDb = true; data.games = c.games || []; data.about = c.about || null; data.jobs = c.jobs || []; Object.keys(commentCache).forEach((k) => delete commentCache[k]); applyLang(); }
+    if (c) { data.fromDb = true; dataReady = true; data.games = c.games || []; data.about = c.about || null; data.jobs = c.jobs || []; Object.keys(commentCache).forEach((k) => delete commentCache[k]); applyLang(); }
   } catch (e) {}
-  renderAccount(); renderComments();
+  renderAccount(); renderComments(); if (applyKey && location.hash.startsWith('#/apply')) route();
 }).catch(() => {});
 
 </script>

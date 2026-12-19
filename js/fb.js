@@ -64,19 +64,29 @@ export async function initFirebase(config, adminEmails) {
     },
     async listSubs() { const s = await F.getDocs(F.collection(db, 'subscribers')); return s.docs.map((d) => ({ id: d.id, ...d.data(), since: ts(d.data().since) })); },
 
-    // job applications
-    addApplication(a) {
-      const clip = (v, n) => String(v || '').slice(0, n);
-      return F.addDoc(F.collection(db, 'applications'), {
-        name: clip(a.name, 120), email: clip(a.email, 200), phone: clip(a.phone, 60), role: clip(a.role, 200),
-        portfolio: clip(a.portfolio, 500), about: clip(a.about, 5000), answers: clip(a.answers, 8000),
-        uid: current ? current.uid : null, at: F.serverTimestamp(),
+    // job applications (+ attached images stored as separate small documents)
+    async submitApplication(app, files) {
+      const ref = await F.addDoc(F.collection(db, 'applications'), {
+        job: app.job, jobId: app.jobId, lang: app.lang, formNo: app.formNo, name: app.name, email: app.email,
+        answers: app.answers, files: files.length, uid: current ? current.uid : null, at: F.serverTimestamp(),
       });
+      for (const f of files) {
+        await F.addDoc(F.collection(db, 'applicationFiles'), { app: ref.id, name: f.name, data: f.url, at: F.serverTimestamp() });
+      }
+      return ref.id;
     },
     async listApplications() {
       const s = await F.getDocs(F.collection(db, 'applications'));
       return s.docs.map((d) => ({ id: d.id, ...d.data(), at: ts(d.data().at) })).sort((a, b) => String(b.at).localeCompare(String(a.at)));
     },
-    deleteApplication(id) { return F.deleteDoc(F.doc(db, 'applications', id)); },
+    async listAppFiles(appId) {
+      const s = await F.getDocs(F.query(F.collection(db, 'applicationFiles'), F.where('app', '==', appId), F.limit(20)));
+      return s.docs.map((d) => ({ id: d.id, ...d.data() }));
+    },
+    async deleteApplication(id) {
+      const s = await F.getDocs(F.query(F.collection(db, 'applicationFiles'), F.where('app', '==', id), F.limit(20)));
+      for (const d of s.docs) await F.deleteDoc(d.ref);
+      await F.deleteDoc(F.doc(db, 'applications', id));
+    },
   };
 }

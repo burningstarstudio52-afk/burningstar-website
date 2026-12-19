@@ -1,0 +1,240 @@
+// Paper-style application form. Renders a job's `form` field list (or a default form) and submits to Firestore.
+
+const T = {
+  mn: {
+    doc: 'АЖИЛД ОРОХ ӨРГӨДӨЛ', general: 'Ерөнхий анкет', position: 'Албан тушаал', date: 'Огноо', no: 'Маягт №',
+    lang: 'Анкетын хэл', req: 'заавал бөглөнө', other: 'Бусад', otherPh: 'бичнэ үү…',
+    attach: 'Зураг сонгох эсвэл энд чирж оруулах', attachHint: 'JPG, PNG · нэг зураг 15MB хүртэл', remove: 'Хасах',
+    confirm: 'Дээрх мэдээлэл үнэн зөв болохыг баталж байна.', sign: 'Гарын үсэг (нэрээ бичнэ үү)',
+    send: 'Анкет илгээх', sending: 'Илгээж байна…', back: '← Ажлын байр руу буцах',
+    missing: 'Тэмдэглэсэн талбаруудыг бөглөнө үү.', tooMany: 'Хамгийн ихдээ {n} зураг.', fail: 'Илгээж чадсангүй. Дахин оролдоно уу.', offline: 'Анкет хүлээн авах систем түр ажиллахгүй байна. И-мэйлээр илгээнэ үү.',
+    thanksT: 'Баярлалаа!', thanks: 'Таны анкетыг хүлээн авлаа. Бид удахгүй тантай холбогдоно.', again: 'Шинэ анкет бөглөх',
+    name: 'Овог, нэр', email: 'И-мэйл', phone: 'Утас', portfolio: 'Портфолио / CV холбоос', about: 'Өөрийнхөө тухай товч бичнэ үү',
+    personal: 'Хувийн мэдээлэл', aboutYou: 'Таны тухай', extra: 'Нэмэлт асуулт', notFound: 'Энэ ажлын байр хаагдсан байна.',
+  },
+  en: {
+    doc: 'JOB APPLICATION FORM', general: 'General application', position: 'Position', date: 'Date', no: 'Form No.',
+    lang: 'Form language', req: 'required', other: 'Other', otherPh: 'please specify…',
+    attach: 'Choose images or drop them here', attachHint: 'JPG, PNG · up to 15MB each', remove: 'Remove',
+    confirm: 'I confirm that the information above is true and correct.', sign: 'Signature (type your name)',
+    send: 'Submit application', sending: 'Sending…', back: '← Back to careers',
+    missing: 'Please fill in the highlighted fields.', tooMany: 'Up to {n} images.', fail: 'Could not send. Please try again.', offline: 'Applications are temporarily unavailable. Please apply by email.',
+    thanksT: 'Thank you!', thanks: 'We received your application and will get back to you soon.', again: 'Fill in another form',
+    name: 'Full name', email: 'Email', phone: 'Phone', portfolio: 'Portfolio / CV link', about: 'Tell us briefly about yourself',
+    personal: 'Personal information', aboutYou: 'About you', extra: 'Extra questions', notFound: 'This position is closed.',
+  },
+};
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'class') n.className = v; else if (k.startsWith('on')) n[k] = v; else n.setAttribute(k, v === true ? '' : v);
+  }
+  n.append(...kids.filter((x) => x != null && x !== false));
+  return n;
+};
+const L = (o, k, lang) => (lang === 'en' && o[k + '_en']) ? o[k + '_en'] : (o[k] || '');
+const opts = (f) => String(f.options || '').split('\n').map((s) => s.trim()).filter(Boolean).map((s) => { const [mn, en] = s.split('|').map((x) => x.trim()); return { mn, en: en || mn }; });
+const lines = (v) => String(v || '').split('\n').map((x) => x.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
+
+export function defaultForm(job) {
+  const f = [
+    { id: 's1', type: 'section', label: T.mn.personal, label_en: T.en.personal },
+    { id: 'name', type: 'text', label: T.mn.name, label_en: T.en.name, required: true },
+    { id: 'email', type: 'email', label: T.mn.email, label_en: T.en.email, required: true, half: true },
+    { id: 'phone', type: 'tel', label: T.mn.phone, label_en: T.en.phone, half: true },
+    { id: 's2', type: 'section', label: T.mn.aboutYou, label_en: T.en.aboutYou },
+    { id: 'portfolio', type: 'text', label: T.mn.portfolio, label_en: T.en.portfolio, placeholder: 'https://' },
+    { id: 'about', type: 'textarea', label: T.mn.about, label_en: T.en.about, required: true },
+  ];
+  const qm = lines(job && job.questions), qe = lines(job && job.questions_en);
+  if (qm.length) {
+    f.push({ id: 's3', type: 'section', label: T.mn.extra, label_en: T.en.extra });
+    qm.forEach((q, i) => f.push({ id: 'q' + i, type: 'textarea', label: q, label_en: qe[i] || q }));
+  }
+  return f;
+}
+
+async function compress(file) {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+  let q = 0.85, url = c.toDataURL('image/jpeg', q);
+  while (url.length > 900000 && q > 0.4) { q -= 0.1; url = c.toDataURL('image/jpeg', q); }
+  return url;
+}
+
+export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBack }) {
+  let lang = siteLang === 'en' ? 'en' : 'mn';
+  const fields = (job && Array.isArray(job.form) && job.form.length) ? job.form : defaultForm(job);
+  const state = {}; // id -> value (string | string[] | {list, other})
+  const images = {}; // id -> [{name, url}]
+  if (user) { state.name = user.displayName || ''; state.email = user.email || ''; }
+  const today = new Date();
+  const formNo = 'BS-' + String(today.getFullYear()).slice(2) + String(today.getMonth() + 1).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+  const visible = (f) => {
+    if (!f.dependsOn) return true;
+    const v = state[f.dependsOn];
+    const want = String(f.dependsValue || '').trim();
+    if (Array.isArray(v)) return v.includes(want);
+    return v === want;
+  };
+
+  function draw(sent) {
+    const t = T[lang];
+    host.replaceChildren();
+    const back = el('a', { href: '#/careers', class: 'paper-back' }, t.back);
+    const sheet = el('div', { class: 'paper', lang });
+
+    // header
+    const dateStr = today.getFullYear() + '.' + String(today.getMonth() + 1).padStart(2, '0') + '.' + String(today.getDate()).padStart(2, '0');
+    sheet.append(
+      el('div', { class: 'paper-head' },
+        el('img', { src: '/assets/logo.png', alt: '', class: 'paper-logo' }),
+        el('div', { class: 'paper-org' }, el('strong', {}, 'BURNING STAR STUDIO'), el('span', {}, lang === 'mn' ? 'Монгол Улс · burningstarstudio52@gmail.com' : 'Mongolia · burningstarstudio52@gmail.com')),
+        el('div', { class: 'paper-meta' }, el('span', {}, t.no + ' ', el('b', {}, formNo)), el('span', {}, t.date + ' ', el('b', {}, dateStr)))),
+      el('h1', { class: 'paper-title' }, t.doc),
+      el('div', { class: 'paper-pos' }, el('span', {}, t.position + ':'), el('b', {}, job ? L(job, 'title', lang) : t.general)),
+      el('div', { class: 'paper-lang', role: 'group', 'aria-label': t.lang },
+        el('span', {}, t.lang + ':'),
+        ...['mn', 'en'].map((k) => el('button', { type: 'button', class: 'paper-tick', 'aria-pressed': String(lang === k), onclick: () => { lang = k; draw(false); } }, el('i', { 'aria-hidden': 'true' }, lang === k ? '✓' : ''), k === 'mn' ? 'Монгол' : 'English')))
+    );
+
+    if (sent) {
+      sheet.append(el('div', { class: 'paper-done', role: 'status' }, el('div', { class: 'stamp' }, lang === 'mn' ? 'ХҮЛЭЭН АВСАН' : 'RECEIVED'), el('h2', {}, t.thanksT), el('p', {}, t.thanks),
+        el('button', { type: 'button', class: 'paper-btn ghost', onclick: () => { for (const k in state) delete state[k]; for (const k in images) delete images[k]; draw(false); } }, t.again)));
+      host.append(back, sheet); return;
+    }
+    if (job === null) { sheet.append(el('p', { class: 'paper-note' }, t.notFound)); host.append(back, sheet); return; }
+
+    const form = el('form', { class: 'paper-form', novalidate: true });
+    let sec = 0, grid = null;
+    const flush = () => { if (grid && grid.childNodes.length) form.append(grid); grid = el('div', { class: 'paper-grid' }); };
+    flush();
+
+    fields.forEach((f) => {
+      if (f.type === 'section') { flush(); form.append(el('h2', { class: 'paper-sec' }, el('span', {}, (ROMAN[sec++] || sec) + '.'), L(f, 'label', lang))); return; }
+      if (!visible(f)) return;
+      const id = 'f_' + f.id;
+      const label = L(f, 'label', lang);
+      const reqMark = f.required ? el('abbr', { title: t.req, class: 'req' }, '*') : null;
+      const cls = 'pf ' + (f.half ? 'half ' : '') + (f.small ? 'small ' : '') + (['radio', 'checkbox', 'images', 'textarea'].includes(f.type) ? 'wide ' : '');
+      const wrap = el('div', { class: cls, 'data-id': f.id });
+
+      if (['text', 'email', 'tel', 'number'].includes(f.type)) {
+        const inp = el('input', { id, type: f.type, value: state[f.id] || '', placeholder: L(f, 'placeholder', lang) || null, autocomplete: { name: 'name', email: 'email', phone: 'tel', address: 'street-address' }[f.id] || null, min: f.type === 'number' ? '10' : null, max: f.type === 'number' ? '99' : null, inputmode: f.type === 'number' ? 'numeric' : null });
+        inp.oninput = () => { state[f.id] = inp.value; };
+        wrap.append(el('label', { for: id }, label, reqMark), inp);
+      } else if (f.type === 'textarea') {
+        const ta = el('textarea', { id, rows: '3', placeholder: L(f, 'placeholder', lang) || null }); ta.value = state[f.id] || '';
+        ta.oninput = () => { state[f.id] = ta.value; };
+        wrap.append(el('label', { for: id }, label, reqMark), ta);
+      } else if (f.type === 'radio' || f.type === 'checkbox') {
+        const multi = f.type === 'checkbox';
+        const fs = el('fieldset', {}, el('legend', {}, label, reqMark));
+        const row = el('div', { class: 'ticks' });
+        const cur = state[f.id] || (multi ? [] : '');
+        opts(f).forEach((o) => {
+          const on = multi ? cur.includes(o.mn) : cur === o.mn;
+          row.append(el('button', { type: 'button', class: 'paper-tick' + (multi ? ' sq' : ' rd'), 'aria-pressed': String(on), role: multi ? 'checkbox' : 'radio', 'aria-checked': String(on), onclick: () => {
+            if (multi) { const s = new Set(state[f.id] || []); s.has(o.mn) ? s.delete(o.mn) : s.add(o.mn); state[f.id] = [...s]; }
+            else state[f.id] = o.mn;
+            draw(false); focusField(f.id);
+          } }, el('i', { 'aria-hidden': 'true' }, on ? (multi ? '✓' : '●') : ''), lang === 'en' ? o.en : o.mn));
+        });
+        fs.append(row);
+        if (f.other) {
+          const oi = el('input', { type: 'text', 'aria-label': t.other, placeholder: t.otherPh, value: state[f.id + '__other'] || '' });
+          oi.oninput = () => { state[f.id + '__other'] = oi.value; };
+          fs.append(el('div', { class: 'other' }, el('span', {}, t.other + ':'), oi));
+        }
+        wrap.append(fs);
+      } else if (f.type === 'images') {
+        const max = +f.max || 6; const list = images[f.id] = images[f.id] || [];
+        const input = el('input', { id, type: 'file', accept: 'image/*', multiple: true, class: 'sr' });
+        const zone = el('label', { for: id, class: 'paper-drop' }, el('span', { class: 'clip', 'aria-hidden': 'true' }, '📎'), el('b', {}, t.attach), el('small', {}, t.attachHint));
+        const thumbs = el('div', { class: 'thumbs' }, ...list.map((im, i) => el('figure', {}, el('img', { src: im.url, alt: im.name }), el('button', { type: 'button', onclick: () => { list.splice(i, 1); draw(false); focusField(f.id); } }, t.remove))));
+        const msg = el('p', { class: 'paper-err', role: 'alert' });
+        const add = async (files) => {
+          const arr = [...files].filter((x) => x.type.startsWith('image/'));
+          if (list.length + arr.length > max) msg.textContent = t.tooMany.replace('{n}', max);
+          for (const x of arr.slice(0, max - list.length)) { try { list.push({ name: x.name.slice(0, 150), url: await compress(x) }); } catch (e) {} }
+          draw(false); focusField(f.id);
+        };
+        input.onchange = () => add(input.files);
+        zone.ondragover = (e) => { e.preventDefault(); zone.classList.add('over'); };
+        zone.ondragleave = () => zone.classList.remove('over');
+        zone.ondrop = (e) => { e.preventDefault(); add(e.dataTransfer.files); };
+        wrap.append(el('div', { class: 'lbl' }, label, reqMark, el('span', { class: 'count' }, ` (${list.length}/${max})`)), input, zone, thumbs, msg);
+      }
+      grid.append(wrap);
+    });
+    flush();
+
+    // declaration + signature
+    const sigId = 'f___sign';
+    form.append(el('div', { class: 'paper-sign' },
+      el('button', { type: 'button', class: 'paper-tick sq', 'aria-pressed': String(!!state.__confirm), role: 'checkbox', 'aria-checked': String(!!state.__confirm), onclick: () => { state.__confirm = !state.__confirm; draw(false); focusField('__confirm'); }, 'data-id': '__confirm' }, el('i', { 'aria-hidden': 'true' }, state.__confirm ? '✓' : ''), t.confirm, el('abbr', { class: 'req', title: t.req }, '*')),
+      el('div', { class: 'pf sig', 'data-id': '__sign' }, el('label', { for: sigId }, t.sign, el('abbr', { class: 'req', title: t.req }, '*')), (() => { const s = el('input', { id: sigId, type: 'text', value: state.__sign || '' }); s.oninput = () => { state.__sign = s.value; }; return s; })())));
+
+    const err = el('p', { class: 'paper-err big', role: 'alert' });
+    const btn = el('button', { type: 'submit', class: 'paper-btn' }, t.send);
+    form.append(el('div', { class: 'paper-foot' }, err, btn));
+
+    form.onsubmit = async (e) => {
+      e.preventDefault(); err.textContent = '';
+      // validate
+      const bad = [];
+      fields.forEach((f) => {
+        if (f.type === 'section' || !f.required || !visible(f)) return;
+        const v = state[f.id];
+        const empty = f.type === 'images' ? !(images[f.id] || []).length : f.type === 'checkbox' ? !((v || []).length || (state[f.id + '__other'] || '').trim()) : !String(v || '').trim();
+        if (empty) bad.push(f.id);
+        if (!empty && f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) bad.push(f.id);
+      });
+      if (!state.__confirm) bad.push('__confirm');
+      if (!String(state.__sign || '').trim()) bad.push('__sign');
+      form.querySelectorAll('.invalid').forEach((n) => n.classList.remove('invalid'));
+      if (bad.length) {
+        bad.forEach((id) => { const n = form.querySelector(`[data-id="${id}"]`); if (n) n.classList.add('invalid'); });
+        err.textContent = t.missing;
+        const first = form.querySelector('.invalid'); if (first) { first.scrollIntoView({ block: 'center' }); const i = first.querySelector('input,textarea,button'); if (i) i.focus({ preventScroll: true }); }
+        return;
+      }
+      if (!FB) { err.textContent = t.offline; return; }
+      btn.disabled = true; btn.textContent = t.sending;
+      // build answers in form language
+      const answers = [];
+      fields.forEach((f) => {
+        if (f.type === 'section') { answers.push({ q: '§ ' + L(f, 'label', lang), a: '' }); return; }
+        if (!visible(f) || f.type === 'images') return;
+        let v = state[f.id];
+        if (f.type === 'radio' || f.type === 'checkbox') {
+          const map = Object.fromEntries(opts(f).map((o) => [o.mn, lang === 'en' ? o.en : o.mn]));
+          v = [].concat(v || []).map((x) => map[x] || x);
+          const o = (state[f.id + '__other'] || '').trim(); if (o) v.push(t.other + ': ' + o);
+          v = v.join(', ');
+        }
+        answers.push({ q: L(f, 'label', lang), a: String(v || '').slice(0, 4000) });
+      });
+      answers.push({ q: t.sign, a: String(state.__sign).slice(0, 120) });
+      const files = Object.values(images).flat();
+      try {
+        await FB.submitApplication({
+          job: job ? L(job, 'title', 'mn') : T.mn.general, jobId: String(jobKey || 'general').slice(0, 80), lang, formNo,
+          name: String(state.name || state.__sign || '').slice(0, 120), email: String(state.email || '').slice(0, 200), answers,
+        }, files);
+        draw(true); window.scrollTo(0, 0);
+      } catch (x) { console.error(x); err.textContent = t.fail; btn.disabled = false; btn.textContent = t.send; }
+    };
+
+    sheet.append(form);
+    host.append(back, sheet);
+  }
+  function focusField(id) { const n = host.querySelector(`[data-id="${id}"]`); if (!n) return; const b = n.matches('button') ? n : n.querySelector('button[aria-pressed="true"], input, button'); if (b) b.focus({ preventScroll: true }); }
+  draw(false);
+}

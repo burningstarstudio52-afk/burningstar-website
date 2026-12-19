@@ -1,0 +1,45 @@
+{
+  "templates": [
+    {
+      "id": "digital-2d-artist",
+      "open": false,
+      "title": "Digital 2D Artist",
+      "title_en": "Digital 2D Artist",
+      "type": "Бүтэн цаг",
+      "type_en": "Full-time",
+      "location": "Улаанбаатар / Зайнаас",
+      "location_en": "Ulaanbaatar / Remote",
+      "deadline": "",
+      "description": "MISHEEL болон дараагийн тоглоомуудад зориулж монгол соёлоос санаа авсан дүр, орчин, UI-ийн дижитал зураг бүтээх.",
+      "description_en": "Create digital art for characters, environments and UI inspired by Mongolian culture for MISHEEL and our next games.",
+      "duties": "Дүр, гэр, байгалийн орчны зураг зурах\nТоглоомын UI, дүрс тэмдэг бэлтгэх\nАнимацид зориулсан зураг бэлтгэх",
+      "duties_en": "Draw characters, gers and landscapes\nDesign game UI and icons\nPrepare art for animation",
+      "requirements": "Дижитал зургийн туршлага\nОдоогийн бүтээлүүдээсээ жишээ үзүүлэх\nМонгол уламжлалт хэв маягийг сонирхдог",
+      "requirements_en": "Experience with digital art\nSamples of your current work\nInterest in traditional Mongolian style",
+      "form": [
+        { "id": "s1", "type": "section", "label": "Хувийн мэдээлэл", "label_en": "Personal information" },
+        { "id": "name", "type": "text", "label": "Овог, нэр", "label_en": "Full name", "required": true, "half": true },
+        { "id": "age", "type": "number", "label": "Нас", "label_en": "Age", "required": true, "small": true },
+        { "id": "gender", "type": "radio", "label": "Хүйс", "label_en": "Gender", "required": true, "options": "Эрэгтэй | Male\nЭмэгтэй | Female\nХэлэхийг хүсэхгүй | Prefer not to say" },
+        { "id": "address", "type": "text", "label": "Гэрийн хаяг", "label_en": "Home address", "required": true },
+        { "id": "phone", "type": "tel", "label": "Утасны дугаар", "label_en": "Phone number", "required": true, "half": true },
+        { "id": "email", "type": "email", "label": "Gmail хаяг", "label_en": "Gmail address", "required": true, "half": true },
+        { "id": "instagram", "type": "text", "label": "Instagram (заавал биш)", "label_en": "Instagram (optional)", "placeholder": "@" },
+
+        { "id": "s2", "type": "section", "label": "Ажлын нөхцөл", "label_en": "Availability" },
+        { "id": "fulltime", "type": "radio", "label": "Бүтэн цагаар ажиллах боломжтой юу?", "label_en": "Can you work full-time?", "required": true, "options": "Тийм | Yes\nҮгүй | No\nХэлэлцэх боломжтой | Open to discuss" },
+
+        { "id": "s3", "type": "section", "label": "Зургийн хэрэгсэл", "label_en": "Tools" },
+        { "id": "device", "type": "checkbox", "label": "Ямар төхөөрөмж дээр зурдаг вэ?", "label_en": "What device do you draw on?", "required": true, "options": "iPad / Tablet | iPad / Tablet\nГрафикийн самбар (Wacom, XP-Pen…) | Pen tablet (Wacom, XP-Pen…)\nДэлгэцтэй самбар (Cintiq…) | Pen display (Cintiq…)\nКомпьютер, хулгана | Computer & mouse\nУтас | Phone", "other": true },
+        { "id": "software", "type": "checkbox", "label": "Ямар программ ашиглаж зурдаг вэ?", "label_en": "Which software do you draw with?", "required": true, "options": "Procreate | Procreate\nPhotoshop | Photoshop\nClip Studio Paint | Clip Studio Paint\nKrita | Krita\nIbis Paint | Ibis Paint\nAseprite | Aseprite", "other": true },
+
+        { "id": "s4", "type": "section", "label": "Ажлын туршлага", "label_en": "Work experience" },
+        { "id": "experience", "type": "radio", "label": "Өмнө нь зураачаар ажиллаж байсан туршлага бий юу?", "label_en": "Have you worked as an artist before?", "required": true, "options": "Тийм | Yes\nҮгүй | No" },
+        { "id": "exp_where", "type": "textarea", "label": "Хаана, хэзээ ажиллаж байсан бэ?", "label_en": "Where and when did you work?", "placeholder": "Жишээ: ABC студи, 2024–2025, дүрийн зураач", "placeholder_en": "e.g. ABC Studio, 2024–2025, character artist", "required": true, "dependsOn": "experience", "dependsValue": "Тийм" },
+
+        { "id": "s5", "type": "section", "label": "Бүтээлүүд", "label_en": "Your artwork" },
+        { "id": "artworks", "type": "images", "label": "Зурсан зургуудаа хавсаргана уу (1–6 зураг)", "label_en": "Attach your drawings (1–6 images)", "required": true, "max": 6 }
+      ]
+    }
+  ]
+}
