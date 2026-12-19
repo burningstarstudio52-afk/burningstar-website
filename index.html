@@ -57,6 +57,12 @@ body.menu-open{overflow:hidden}
 .menu a{min-height:52px;display:flex;align-items:center;padding:0 16px;border-radius:12px;color:#DCD8E4;text-decoration:none;font-weight:600;font-size:18px}
 .menu a:hover{background:#1A1722;color:#fff}
 .menu a[aria-current="page"]{color:#fff;background:#13243A;box-shadow:inset 3px 0 0 var(--accent)}
+.menu-sec{margin:14px 0 2px 16px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.menu a.sub{font-size:16px;min-height:46px}
+.paper-intro{text-align:center;color:var(--muted);margin:8px auto 0;max-width:560px}
+.support-info{margin:26px 0 0;background:#0F0E14;border:1px solid #1E3350;border-radius:16px;padding:20px 22px;white-space:pre-line;color:#fff;font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.support-info h3{margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:32px}
 .menu .lang{align-self:flex-start;margin:18px 0 6px 4px}
 .menu .acct{flex-wrap:wrap;margin:8px 0 0 4px;gap:10px}
 .menu .acct-btn{min-height:44px}
@@ -259,6 +265,10 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <a href="#/about" data-page="about" data-i18n="navAbout">Бидний тухай</a>
 <a href="#/careers" data-page="careers" data-i18n="navCareers">Ажлын байр</a>
 <a href="#/members" data-page="members" data-i18n="navMembers">Гишүүд</a>
+<p class="menu-sec" data-i18n="navContact"></p>
+<a href="#/contact/feedback" data-page="contact/feedback" class="sub" data-i18n="navFeedback"></a>
+<a href="#/contact/donate" data-page="contact/donate" class="sub" data-i18n="navDonate"></a>
+<a href="#/contact/partner" data-page="contact/partner" class="sub" data-i18n="navPartner"></a>
 <div class="lang" role="group" aria-label="Language">
 <button type="button" data-lang="mn" aria-pressed="true">MN</button>
 <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -363,6 +373,11 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 </div>
 </section>
 
+<!-- CONTACT -->
+<section class="page" id="page-contact">
+<div class="wrap" style="padding-top:48px;padding-bottom:96px" id="contact-host"></div>
+</section>
+
 <!-- APPLY (paper form) -->
 <section class="page" id="page-apply">
 <div class="wrap" style="padding-top:48px;padding-bottom:96px" id="apply-host"></div>
@@ -388,7 +403,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <footer>
 <div class="wrap">
 <span>© <span id="year">2026</span> Burning Star Studio · <span data-i18n="location"></span></span>
-<span style="display:flex;flex-wrap:wrap;gap:16px"><a href="mailto:burningstarstudio52@gmail.com" style="color:#9A95A6">burningstarstudio52@gmail.com</a></span>
+<span style="display:flex;flex-wrap:wrap;gap:16px"><a href="#/contact" style="color:#9A95A6" data-i18n="navContact"></a><a href="mailto:burningstarstudio52@gmail.com" style="color:#9A95A6">burningstarstudio52@gmail.com</a></span>
 </div>
 </footer>
 
@@ -396,9 +411,10 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 import { firebaseConfig, ADMIN_EMAILS } from '/js/firebase-config.js';
 import { initFirebase } from '/js/fb.js';
 import { renderApplication } from '/js/apply.js';
+import { CONTACT } from '/js/contact.js';
 const TEXT = {
   mn: {
-    navHome:'Нүүр', navGames:'Тоглоомууд', navMembers:'Гишүүд', google:'Google-ээр нэвтрэх', or:'эсвэл', password:'Нууц үг', forgot:'Нууц үгээ мартсан', toSignup:'Шинээр бүртгүүлэх', toLogin:'Бүртгэлтэй юу? Нэвтрэх', loginSub:'Сэтгэгдэл үлдээх, мэдээ авахын тулд нэвтэрнэ үү.', signupSub:'Үнэгүй бүртгүүлээрэй.', resetSent:'Нууц үг сэргээх холбоосыг и-мэйлээр илгээлээ.', authErr:'И-мэйл эсвэл нууц үг буруу байна.', authErrUsed:'Энэ и-мэйлээр бүртгэл аль хэдийн байна. Нэвтэрнэ үү.', authErrWeak:'Нууц үг дор хаяж 6 тэмдэгт байх ёстой.', authErrEmail:'И-мэйлээ зөв оруулна уу.', authOff:'Нэвтрэх систем удахгүй нээгдэнэ.', login:'Нэвтрэх', signup:'Бүртгүүлэх', logout:'Гарах', admin:'Админ',
+    navHome:'Нүүр', navContact:'Бидэнтэй холбогдох', navFeedback:'Санал, гомдол', navDonate:'Хандив өгөх', navPartner:'Хамтран ажиллах', contactTitle:'Бидэнтэй холбогдох', contactSub:'Санал хүсэлт, дэмжлэг, хамтын ажиллагаа — бид таныг сонсоход үргэлж бэлэн.', toContact:'Бүх сонголт руу буцах', navGames:'Тоглоомууд', navMembers:'Гишүүд', google:'Google-ээр нэвтрэх', or:'эсвэл', password:'Нууц үг', forgot:'Нууц үгээ мартсан', toSignup:'Шинээр бүртгүүлэх', toLogin:'Бүртгэлтэй юу? Нэвтрэх', loginSub:'Сэтгэгдэл үлдээх, мэдээ авахын тулд нэвтэрнэ үү.', signupSub:'Үнэгүй бүртгүүлээрэй.', resetSent:'Нууц үг сэргээх холбоосыг и-мэйлээр илгээлээ.', authErr:'И-мэйл эсвэл нууц үг буруу байна.', authErrUsed:'Энэ и-мэйлээр бүртгэл аль хэдийн байна. Нэвтэрнэ үү.', authErrWeak:'Нууц үг дор хаяж 6 тэмдэгт байх ёстой.', authErrEmail:'И-мэйлээ зөв оруулна уу.', authOff:'Нэвтрэх систем удахгүй нээгдэнэ.', login:'Нэвтрэх', signup:'Бүртгүүлэх', logout:'Гарах', admin:'Админ',
     membersKicker:'Гишүүдийн булан', membersTitle:'Манай гишүүд болоорой',
     membersPitch:'Үнэгүй бүртгүүлээд тоглоомд сэтгэгдэл үлдээх, шинэ мэдээ и-мэйлээр авах, зөвхөн гишүүдэд зориулсан контентыг бусдаас түрүүлж үзээрэй.',
     newsTitle:'Мэдээ, шинэчлэл', newsToggle:'Шинэ тоглоом, шинэ хувилбар гарахад и-мэйлээр мэдэгдэл авах', newsOn:'Та мэдээ авахаар бүртгэлтэй байна.', newsOff:'Та одоогоор мэдээ авахгүй байна.', newsExport:'Бүртгэлтэй хүмүүсийн жагсаалт татах (CSV)',
@@ -419,7 +435,7 @@ const TEXT = {
     formError:'Илгээхэд алдаа гарлаа. Дахин оролдох эсвэл и-мэйлээр илгээнэ үү.'
   },
   en: {
-    navHome:'Home', navGames:'Games', navMembers:'Members', google:'Continue with Google', or:'or', password:'Password', forgot:'Forgot password', toSignup:'Create an account', toLogin:'Have an account? Log in', loginSub:'Log in to comment and get news.', signupSub:'Sign up for free.', resetSent:'We emailed you a link to reset your password.', authErr:'Wrong email or password.', authErrUsed:'An account with this email already exists. Please log in.', authErrWeak:'Password must be at least 6 characters.', authErrEmail:'Please enter a valid email.', authOff:'Accounts are coming soon.', login:'Log in', signup:'Sign up', logout:'Log out', admin:'Admin',
+    navHome:'Home', navContact:'Get in touch', navFeedback:'Feedback', navDonate:'Support us', navPartner:'Partner with us', contactTitle:'Get in touch', contactSub:'Feedback, support or a partnership idea — we are always happy to hear from you.', toContact:'Back to all options', navGames:'Games', navMembers:'Members', google:'Continue with Google', or:'or', password:'Password', forgot:'Forgot password', toSignup:'Create an account', toLogin:'Have an account? Log in', loginSub:'Log in to comment and get news.', signupSub:'Sign up for free.', resetSent:'We emailed you a link to reset your password.', authErr:'Wrong email or password.', authErrUsed:'An account with this email already exists. Please log in.', authErrWeak:'Password must be at least 6 characters.', authErrEmail:'Please enter a valid email.', authOff:'Accounts are coming soon.', login:'Log in', signup:'Sign up', logout:'Log out', admin:'Admin',
     membersKicker:'Members’ corner', membersTitle:'Become a member',
     membersPitch:'Sign up for free to comment on our games, get news by email and see members-only content before anyone else.',
     newsTitle:'News & updates', newsToggle:'Email me when a new game or new version comes out', newsOn:'You are subscribed to news.', newsOff:'You are not subscribed right now.', newsExport:'Download subscriber list (CSV)',
@@ -530,10 +546,11 @@ function applyLang() {
 function route() {
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
   const p = parts[0];
-  const page = ['home', 'games', 'about', 'careers', 'members', 'apply'].includes(p) ? p : 'home';
+  const page = ['home', 'games', 'about', 'careers', 'members', 'apply', 'contact'].includes(p) ? p : 'home';
   if (page === 'apply') renderApply(decodeURIComponent(parts[1] || 'general'));
+  if (page === 'contact') renderContact(parts[1] || '');
   document.querySelectorAll('.page').forEach((s) => s.classList.toggle('active', s.id === 'page-' + page));
-  document.querySelectorAll('.menu a[data-page]').forEach((a) => { if (a.dataset.page === (page === 'apply' ? 'careers' : page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('.menu a[data-page]').forEach((a) => { if (a.dataset.page === (page === 'apply' ? 'careers' : page === 'contact' ? 'contact/' + (parts[1] || '') : page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
 }
 let applyKey = null;
@@ -544,6 +561,29 @@ function renderApply(key) {
   renderApplication(document.getElementById('apply-host'), { job, jobKey: key, siteLang: lang, FB, user, onBack: () => {} });
 }
 let dataReady = false;
+let contactKind = null;
+function renderContact(kind) {
+  contactKind = kind;
+  const host = document.getElementById('contact-host');
+  const cfg = CONTACT[kind];
+  if (!cfg) {
+    host.replaceChildren(el('p', 'kicker', TEXT[lang].navContact));
+    const h = el('h2', 'display', TEXT[lang].contactTitle); h.style.margin = '12px 0 12px';
+    const sub = el('p', 'muted', TEXT[lang].contactSub); sub.style.fontSize = '17px';
+    const cards = el('div', 'contact-cards');
+    Object.entries(CONTACT).forEach(([k, c]) => {
+      const a = el('a', 'tile'); a.href = '#/contact/' + k;
+      a.append(el('strong', null, c.card[lang][0]), el('span', 't', c.card[lang][1]), el('span', 'c', TEXT[lang].open + ' →'));
+      cards.append(a);
+    });
+    host.append(h, sub, cards); return;
+  }
+  renderApplication(host, { siteLang: lang, FB, user, custom: {
+    ...cfg, back: '#/contact', backLabel: { mn: '← ' + TEXT.mn.toContact, en: '← ' + TEXT.en.toContact }, sign: false,
+    before: kind === 'donate' ? (l) => { const d = el('div', 'support-info'); const s = data.support || {}; d.append(el('h3', null, l === 'en' ? 'How to donate' : 'Хандив өгөх')); d.append(document.createTextNode((l === 'en' && s.text_en) ? s.text_en : (s.text || ''))); return d; } : null,
+    submit: async (m) => { if (!FB) throw new Error('offline'); await FB.sendMessage(kind, m); },
+  } });
+}
 
 document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} applyLang(); }));
 window.addEventListener('hashchange', route);
@@ -717,7 +757,8 @@ function onUser(u) {
 // ---------- Boot ----------
 const load = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
 applyLang(); route();
-Promise.all([load('/content/games.json'), load('/content/about.json'), load('/content/jobs.json')]).then(([g, a, j]) => {
+Promise.all([load('/content/games.json'), load('/content/about.json'), load('/content/jobs.json'), load('/content/support.json')]).then(([g, a, j, sp]) => {
+  if (!data.support) data.support = sp;
   if (!data.fromDb) { data.games = (g && g.games) || []; data.about = a; data.jobs = (j && j.jobs) || []; dataReady = true; applyLang(); if (applyKey) route(); }
 });
 initFirebase(firebaseConfig, ADMIN_EMAILS).then(async (fb) => {
@@ -726,9 +767,9 @@ initFirebase(firebaseConfig, ADMIN_EMAILS).then(async (fb) => {
   FB.onUser(onUser);
   try {
     const c = await FB.getContent();
-    if (c) { data.fromDb = true; dataReady = true; data.games = c.games || []; data.about = c.about || null; data.jobs = c.jobs || []; Object.keys(commentCache).forEach((k) => delete commentCache[k]); applyLang(); }
+    if (c) { if (c.support) data.support = c.support; data.fromDb = true; dataReady = true; data.games = c.games || []; data.about = c.about || null; data.jobs = c.jobs || []; Object.keys(commentCache).forEach((k) => delete commentCache[k]); applyLang(); }
   } catch (e) {}
-  renderAccount(); renderComments(); if (applyKey && location.hash.startsWith('#/apply')) route();
+  renderAccount(); renderComments(); if ((applyKey && location.hash.startsWith('#/apply')) || location.hash.startsWith('#/contact')) route();
 }).catch(() => {});
 
 </script>

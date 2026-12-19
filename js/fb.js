@@ -64,6 +64,19 @@ export async function initFirebase(config, adminEmails) {
     },
     async listSubs() { const s = await F.getDocs(F.collection(db, 'subscribers')); return s.docs.map((d) => ({ id: d.id, ...d.data(), since: ts(d.data().since) })); },
 
+    // feedback / donation / partnership messages
+    sendMessage(kind, m) {
+      return F.addDoc(F.collection(db, 'messages'), {
+        kind, lang: m.lang, name: String(m.name || '').slice(0, 120), email: String(m.email || '').slice(0, 200),
+        answers: m.answers, uid: current ? current.uid : null, at: F.serverTimestamp(),
+      });
+    },
+    async listMessages() {
+      const s = await F.getDocs(F.collection(db, 'messages'));
+      return s.docs.map((d) => ({ id: d.id, ...d.data(), at: ts(d.data().at) })).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    },
+    deleteMessage(id) { return F.deleteDoc(F.doc(db, 'messages', id)); },
+
     // job applications (+ attached images stored as separate small documents)
     async submitApplication(app, files) {
       const ref = await F.addDoc(F.collection(db, 'applications'), {

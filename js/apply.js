@@ -67,9 +67,10 @@ async function compress(file) {
   return url;
 }
 
-export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBack }) {
+export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBack, custom }) {
   let lang = siteLang === 'en' ? 'en' : 'mn';
-  const fields = (job && Array.isArray(job.form) && job.form.length) ? job.form : defaultForm(job);
+  const C = custom || null;
+  const fields = C ? C.fields : (job && Array.isArray(job.form) && job.form.length) ? job.form : defaultForm(job);
   const state = {}; // id -> value (string | string[] | {list, other})
   const images = {}; // id -> [{name, url}]
   if (user) { state.name = user.displayName || ''; state.email = user.email || ''; }
@@ -87,7 +88,7 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
   function draw(sent) {
     const t = T[lang];
     host.replaceChildren();
-    const back = el('a', { href: '#/careers', class: 'paper-back' }, t.back);
+    const back = el('a', { href: C ? C.back : '#/careers', class: 'paper-back' }, C ? C.backLabel[lang] : t.back);
     const sheet = el('div', { class: 'paper', lang });
 
     // header
@@ -97,19 +98,20 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
         el('img', { src: '/assets/logo.png', alt: '', class: 'paper-logo' }),
         el('div', { class: 'paper-org' }, el('strong', {}, 'BURNING STAR STUDIO'), el('span', {}, lang === 'mn' ? 'Монгол Улс · burningstarstudio52@gmail.com' : 'Mongolia · burningstarstudio52@gmail.com')),
         el('div', { class: 'paper-meta' }, el('span', {}, t.no + ' ', el('b', {}, formNo)), el('span', {}, t.date + ' ', el('b', {}, dateStr)))),
-      el('h1', { class: 'paper-title' }, t.doc),
-      el('div', { class: 'paper-pos' }, el('span', {}, t.position + ':'), el('b', {}, job ? L(job, 'title', lang) : t.general)),
+      el('h1', { class: 'paper-title' }, C ? C.title[lang] : t.doc),
+      C ? (C.intro ? el('p', { class: 'paper-intro' }, C.intro[lang]) : null) : el('div', { class: 'paper-pos' }, el('span', {}, t.position + ':'), el('b', {}, job ? L(job, 'title', lang) : t.general)),
+      C && C.before ? C.before(lang) : null,
       el('div', { class: 'paper-lang', role: 'group', 'aria-label': t.lang },
         el('span', {}, t.lang + ':'),
         ...['mn', 'en'].map((k) => el('button', { type: 'button', class: 'paper-tick', 'aria-pressed': String(lang === k), onclick: () => { lang = k; draw(false); } }, el('i', { 'aria-hidden': 'true' }, lang === k ? '✓' : ''), k === 'mn' ? 'Монгол' : 'English')))
     );
 
     if (sent) {
-      sheet.append(el('div', { class: 'paper-done', role: 'status' }, el('div', { class: 'stamp' }, '✓ ' + (lang === 'mn' ? 'ХҮЛЭЭН АВЛАА' : 'RECEIVED')), el('h2', {}, t.thanksT), el('p', {}, t.thanks),
-        el('button', { type: 'button', class: 'paper-btn ghost', onclick: () => { for (const k in state) delete state[k]; for (const k in images) delete images[k]; draw(false); } }, t.again)));
+      sheet.append(el('div', { class: 'paper-done', role: 'status' }, el('div', { class: 'stamp' }, '✓ ' + (lang === 'mn' ? 'ХҮЛЭЭН АВЛАА' : 'RECEIVED')), el('h2', {}, t.thanksT), el('p', {}, C && C.thanks ? C.thanks[lang] : t.thanks),
+        el('button', { type: 'button', class: 'paper-btn ghost', onclick: () => { for (const k in state) delete state[k]; for (const k in images) delete images[k]; draw(false); } }, C ? C.again[lang] : t.again)));
       host.append(back, sheet); return;
     }
-    if (job === null) { sheet.append(el('p', { class: 'paper-note' }, t.notFound)); host.append(back, sheet); return; }
+    if (!C && job === null) { sheet.append(el('p', { class: 'paper-note' }, t.notFound)); host.append(back, sheet); return; }
 
     const form = el('form', { class: 'paper-form', novalidate: true });
     let sec = 0, grid = null;
@@ -177,12 +179,12 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
 
     // declaration + signature
     const sigId = 'f___sign';
-    form.append(el('div', { class: 'paper-sign' },
+    if (!C || C.sign) form.append(el('div', { class: 'paper-sign' },
       el('button', { type: 'button', class: 'paper-tick sq', 'aria-pressed': String(!!state.__confirm), role: 'checkbox', 'aria-checked': String(!!state.__confirm), onclick: () => { state.__confirm = !state.__confirm; draw(false); focusField('__confirm'); }, 'data-id': '__confirm' }, el('i', { 'aria-hidden': 'true' }, state.__confirm ? '✓' : ''), t.confirm, el('abbr', { class: 'req', title: t.req }, '*')),
       el('div', { class: 'pf sig', 'data-id': '__sign' }, el('label', { for: sigId }, t.sign, el('abbr', { class: 'req', title: t.req }, '*')), (() => { const s = el('input', { id: sigId, type: 'text', value: state.__sign || '' }); s.oninput = () => { state.__sign = s.value; }; return s; })())));
 
     const err = el('p', { class: 'paper-err big', role: 'alert' });
-    const btn = el('button', { type: 'submit', class: 'paper-btn' }, t.send);
+    const btn = el('button', { type: 'submit', class: 'paper-btn' }, C ? C.send[lang] : t.send);
     form.append(el('div', { class: 'paper-foot' }, err, btn));
 
     form.onsubmit = async (e) => {
@@ -196,8 +198,7 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
         if (empty) bad.push(f.id);
         if (!empty && f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) bad.push(f.id);
       });
-      if (!state.__confirm) bad.push('__confirm');
-      if (!String(state.__sign || '').trim()) bad.push('__sign');
+      if (!C || C.sign) { if (!state.__confirm) bad.push('__confirm'); if (!String(state.__sign || '').trim()) bad.push('__sign'); }
       form.querySelectorAll('.invalid').forEach((n) => n.classList.remove('invalid'));
       if (bad.length) {
         bad.forEach((id) => { const n = form.querySelector(`[data-id="${id}"]`); if (n) n.classList.add('invalid'); });
@@ -221,15 +222,16 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
         }
         answers.push({ q: L(f, 'label', lang), a: String(v || '').slice(0, 4000) });
       });
-      answers.push({ q: t.sign, a: String(state.__sign).slice(0, 120) });
+      if (!C || C.sign) answers.push({ q: t.sign, a: String(state.__sign).slice(0, 120) });
       const files = Object.values(images).flat();
       try {
+        if (C) { await C.submit({ lang, formNo, name: String(state.name || '').slice(0, 120), email: String(state.email || '').slice(0, 200), answers }); draw(true); window.scrollTo(0, 0); return; }
         await FB.submitApplication({
           job: job ? L(job, 'title', 'mn') : T.mn.general, jobId: String(jobKey || 'general').slice(0, 80), lang, formNo,
           name: String(state.name || state.__sign || '').slice(0, 120), email: String(state.email || '').slice(0, 200), answers,
         }, files);
         draw(true); window.scrollTo(0, 0);
-      } catch (x) { console.error(x); err.textContent = t.fail; btn.disabled = false; btn.textContent = t.send; }
+      } catch (x) { console.error(x); err.textContent = t.fail; btn.disabled = false; btn.textContent = C ? C.send[lang] : t.send; }
     };
 
     sheet.append(form);

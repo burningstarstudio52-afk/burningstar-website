@@ -58,6 +58,18 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // Feedback, donation notes and partnership proposals — anyone can send, only admin reads
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['kind', 'lang', 'name', 'email', 'answers', 'uid', 'at'])
+        && request.resource.data.kind in ['feedback', 'donate', 'partner']
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.answers is list && request.resource.data.answers.size() <= 40
+        && request.resource.data.at == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
     // Images attached to applications — anyone can attach, only admin reads
     match /applicationFiles/{id} {
       allow create: if request.resource.data.keys().hasOnly(['app', 'name', 'data', 'at'])
