@@ -36,6 +36,27 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .lang button{min-height:36px;min-width:44px;border:none;border-radius:999px;background:transparent;color:#C9C5D3;font-weight:700;font-size:13px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 main{flex:1}
+.acct{display:flex;align-items:center;gap:10px}
+.acct-btn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #3A3645;background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.acct-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.acct-name{color:#C9C5D3;font-size:14px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct a.admin-link{font-size:13px;font-weight:700;color:#F2D08A;text-decoration:none;border:1px solid #5A4A26;border-radius:999px;padding:6px 12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 32px}
+.comments{margin-top:24px;display:flex;flex-direction:column;gap:16px}
+.comments h3{margin:0;font-size:20px;color:#fff}
+.c-item{background:#121019;border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.c-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px}
+.c-head b{color:#fff}.c-head time{color:#8E89A0}
+.c-item p{margin:0;color:#DCD8E4;white-space:pre-line;overflow-wrap:anywhere}
+.c-del{margin-left:auto;background:none;border:none;color:#C9A0A0;font-size:13px;cursor:pointer;min-height:32px}
+.c-form{display:flex;flex-direction:column;gap:10px;flex:none;grid-template-columns:none}
+.c-form textarea{min-height:96px}
+.c-form .row{justify-content:space-between;align-items:center}
+.muted{color:var(--muted);margin:0}
+.post{display:flex;flex-direction:column;gap:8px}
+.post h3{margin:0;font-size:22px;color:#fff}.post time{color:#8E89A0;font-size:14px}.post p{margin:0;color:#DCD8E4;white-space:pre-line}
+.switch{display:flex;align-items:center;gap:12px;font-size:16px;color:#fff;flex-direction:row;cursor:pointer}
+.switch input{width:22px;height:22px;min-height:0;accent-color:var(--accent)}
 .page{display:none}.page.active{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;font-weight:600;text-decoration:none;cursor:pointer;border:none;font-size:16px}
 .btn-primary{background:var(--accent);color:var(--on-accent)}.btn-primary:hover{background:#62B3FF;color:var(--on-accent)}
@@ -68,7 +89,8 @@ main{flex:1}
 #games-list.single{grid-template-columns:1fr}
 #games-list.single .game{flex-direction:row;flex-wrap:wrap}
 #games-list.single .game>.media,#games-list.single .game>.cover{flex:3 1 520px;width:auto;min-width:0}
-#games-list.single .game>.media{aspect-ratio:auto;min-height:290px;background:#000}
+#games-list.single .game>.media{background:#000}
+@media (min-width:900px){#games-list.single .game>.media{aspect-ratio:auto;min-height:290px}}
 #games-list.single .media video{object-fit:contain}
 #games-list.single .game-body{flex:2 1 320px;min-width:0;padding:36px;justify-content:center;gap:14px}
 #games-list.single .game h3{font-size:30px}
@@ -111,7 +133,7 @@ textarea{padding:12px 14px;resize:vertical}
 .hidden{display:none!important}
 footer{border-top:1px solid #22202B}
 footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:#9A95A6;font-size:14px}
-@media (max-width:640px){form{grid-template-columns:1fr}.values{grid-template-columns:1fr}.menu{gap:16px}}
+@media (max-width:640px){header{position:static}.menu a{min-height:40px}form{grid-template-columns:1fr}.values{grid-template-columns:1fr}.menu{gap:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -123,10 +145,12 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <a href="#/games" data-page="games" data-i18n="navGames">Тоглоомууд</a>
 <a href="#/about" data-page="about" data-i18n="navAbout">Бидний тухай</a>
 <a href="#/careers" data-page="careers" data-i18n="navCareers">Ажлын байр</a>
+<a href="#/members" data-page="members" data-i18n="navMembers">Гишүүд</a>
 <div class="lang" role="group" aria-label="Language">
 <button type="button" data-lang="mn" aria-pressed="true">MN</button>
 <button type="button" data-lang="en" aria-pressed="false">EN</button>
 </div>
+<div class="acct" id="acct"></div>
 </div>
 </nav>
 </header>
@@ -164,6 +188,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <p class="kicker" data-i18n="gamesKicker" style="margin-bottom:12px"></p>
 <h2 class="display" data-i18n="gamesTitle" style="margin-bottom:48px"></h2>
 <div class="grid" id="games-list"></div>
+<div id="games-comments"></div>
 </div>
 </section>
 
@@ -182,6 +207,29 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <div class="cta">
 <p data-i18n="playCta"></p>
 <a class="btn btn-primary" href="#/games" style="gap:8px"><span data-i18n="navGames"></span><span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+
+<!-- MEMBERS -->
+<section class="page" id="page-members">
+<div class="wrap section" style="display:flex;flex-direction:column;gap:24px">
+<div>
+<p class="kicker" data-i18n="membersKicker" style="margin-bottom:12px"></p>
+<h2 class="display" data-i18n="membersTitle"></h2>
+</div>
+<div id="members-out" class="panel" style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<p class="muted" data-i18n="membersPitch"></p>
+<div class="row"><button type="button" class="btn btn-primary" data-auth="signup" data-i18n="signup"></button><button type="button" class="btn btn-ghost" data-auth="login" data-i18n="login"></button></div>
+</div>
+<div id="members-in" class="hidden" style="display:flex;flex-direction:column;gap:24px">
+<div class="panel" style="display:flex;flex-direction:column;gap:12px">
+<h3 style="margin:0;font-size:20px;color:#fff" data-i18n="newsTitle"></h3>
+<label class="switch"><input type="checkbox" id="news-toggle"><span data-i18n="newsToggle"></span></label>
+<p class="muted" id="news-status" role="status"></p>
+<a id="news-export" class="hidden" href="#" style="font-weight:600" data-i18n="newsExport"></a>
+</div>
+<div id="members-posts" style="display:flex;flex-direction:column;gap:16px"></div>
 </div>
 </div>
 </section>
@@ -233,7 +281,11 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <script>
 const TEXT = {
   mn: {
-    navGames:'Тоглоомууд', playCta:'Тоглоод үзэхийг хүсвэл Тоглоомууд цэс рүү ороорой.', navAbout:'Бидний тухай', navCareers:'Ажлын байр', open:'Нээх',
+    navGames:'Тоглоомууд', navMembers:'Гишүүд', login:'Нэвтрэх', signup:'Бүртгүүлэх', logout:'Гарах', admin:'Админ',
+    membersKicker:'Гишүүдийн булан', membersTitle:'Манай гишүүд болоорой',
+    membersPitch:'Үнэгүй бүртгүүлээд тоглоомд сэтгэгдэл үлдээх, шинэ мэдээ и-мэйлээр авах, зөвхөн гишүүдэд зориулсан контентыг бусдаас түрүүлж үзээрэй.',
+    newsTitle:'Мэдээ, шинэчлэл', newsToggle:'Шинэ тоглоом, шинэ хувилбар гарахад и-мэйлээр мэдэгдэл авах', newsOn:'Та мэдээ авахаар бүртгэлтэй байна.', newsOff:'Та одоогоор мэдээ авахгүй байна.', newsExport:'Бүртгэлтэй хүмүүсийн жагсаалт татах (CSV)',
+    commentsTitle:'Сэтгэгдэл', commentPh:'Тоглоомын талаар сэтгэгдлээ бичээрэй…', commentSend:'Илгээх', commentLogin:'Сэтгэгдэл үлдээхийн тулд нэвтэрнэ үү.', noComments:'Одоогоор сэтгэгдэл алга. Анхных нь болоорой!', del:'Устгах', errGeneric:'Алдаа гарлаа. Дахин оролдоно уу.', errSlow:'Хэт олон удаа илгээлээ. Түр хүлээгээд дахин оролдоно уу.', postsEmpty:'Удахгүй шинэ контент нэмэгдэнэ.', playCta:'Тоглоод үзэхийг хүсвэл Тоглоомууд цэс рүү ороорой.', navAbout:'Бидний тухай', navCareers:'Ажлын байр', open:'Нээх',
     heroKicker:'Монголын тоглоом хөгжүүлэгч студи', heroTitle:'Бид дэлхийд гэрэлтэх тоглоомуудыг бүтээдэг',
     heroSub:'Burning Star Studio бол Монгол Улсад төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг бүтээлч баг юм.',
     heroCta1:'Тоглоомууд үзэх', heroCta2:'Манай багт нэгдэх',
@@ -250,7 +302,11 @@ const TEXT = {
     formError:'Илгээхэд алдаа гарлаа. Дахин оролдох эсвэл и-мэйлээр илгээнэ үү.'
   },
   en: {
-    navGames:'Games', playCta:'Want to play? Head over to the Games page.', navAbout:'About', navCareers:'Careers', open:'Open',
+    navGames:'Games', navMembers:'Members', login:'Log in', signup:'Sign up', logout:'Log out', admin:'Admin',
+    membersKicker:'Members’ corner', membersTitle:'Become a member',
+    membersPitch:'Sign up for free to comment on our games, get news by email and see members-only content before anyone else.',
+    newsTitle:'News & updates', newsToggle:'Email me when a new game or new version comes out', newsOn:'You are subscribed to news.', newsOff:'You are not subscribed right now.', newsExport:'Download subscriber list (CSV)',
+    commentsTitle:'Comments', commentPh:'Share your thoughts about the game…', commentSend:'Post', commentLogin:'Log in to leave a comment.', noComments:'No comments yet. Be the first!', del:'Delete', errGeneric:'Something went wrong. Please try again.', errSlow:'Too many posts. Please wait a moment and try again.', postsEmpty:'New content is coming soon.', playCta:'Want to play? Head over to the Games page.', navAbout:'About', navCareers:'Careers', open:'Open',
     heroKicker:'Independent game studio from Mongolia', heroTitle:'We make games that shine across the world',
     heroSub:'Burning Star Studio is a creative team based in Mongolia, building games for PC and mobile.',
     heroCta1:'See our games', heroCta2:'Join the team',
@@ -336,11 +392,11 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = TEXT[lang][n.dataset.i18n]; });
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  renderGames(); renderAbout(); renderJobs();
+  renderGames(); renderAbout(); renderJobs(); renderAccount(); renderComments(); renderMembers();
 }
 function route() {
   const p = (location.hash.replace(/^#\/?/, '') || 'home').split('/')[0];
-  const page = ['home', 'games', 'about', 'careers'].includes(p) ? p : 'home';
+  const page = ['home', 'games', 'about', 'careers', 'members'].includes(p) ? p : 'home';
   document.querySelectorAll('.page').forEach((s) => s.classList.toggle('active', s.id === 'page-' + page));
   document.querySelectorAll('.menu a[data-page]').forEach((a) => { if (a.dataset.page === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
@@ -353,7 +409,7 @@ document.getElementById('again').addEventListener('click', showForm);
 document.getElementById('apply-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target; const err = document.getElementById('form-error'); err.classList.add('hidden');
-  const sel = f.role; const roleText = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+  const sel = f.elements.role; const roleText = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
   const body = new URLSearchParams(new FormData(f)); body.set('role', roleText);
   try {
     const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
@@ -363,6 +419,126 @@ document.getElementById('apply-form').addEventListener('submit', async (e) => {
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// ---------- Accounts (Netlify Identity) ----------
+const ID = window.netlifyIdentity;
+let user = null;
+const isAdmin = () => !!(user && user.app_metadata && (user.app_metadata.roles || []).includes('admin'));
+const displayName = () => user ? ((user.user_metadata && user.user_metadata.full_name) || user.email.split('@')[0]) : '';
+async function api(path, opts = {}) {
+  const headers = Object.assign({}, opts.headers || {});
+  if (user) { try { headers.Authorization = 'Bearer ' + await user.jwt(); } catch (e) {} }
+  if (opts.body && typeof opts.body !== 'string') { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(opts.body); }
+  return fetch('/.netlify/functions/' + path, Object.assign({}, opts, { headers }));
+}
+function openAuth(tab) { if (ID) ID.open(tab); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-auth]'); if (b) openAuth(b.dataset.auth); });
+
+function renderAccount() {
+  const box = document.getElementById('acct'); box.replaceChildren();
+  if (!ID) return;
+  if (!user) {
+    const b = el('button', 'acct-btn primary', TEXT[lang].login); b.type = 'button'; b.dataset.auth = 'login'; box.append(b); return;
+  }
+  if (isAdmin()) { const a = el('a', 'admin-link', TEXT[lang].admin); a.href = '/admin/'; box.append(a); }
+  const n = el('span', 'acct-name', displayName()); n.title = user.email; box.append(n);
+  const o = el('button', 'acct-btn', TEXT[lang].logout); o.type = 'button'; o.onclick = () => ID.logout(); box.append(o);
+  const f = document.getElementById('apply-form');
+  if (f && !f.elements.name.value) { f.elements.name.value = displayName(); f.elements.email.value = user.email; }
+}
+
+// ---------- Comments ----------
+const commentCache = {};
+async function loadComments(slug) {
+  try { const r = await api('comments?game=' + encodeURIComponent(slug)); commentCache[slug] = r.ok ? (await r.json()).comments : []; }
+  catch (e) { commentCache[slug] = []; }
+  renderComments();
+}
+function fmtDate(iso) { try { return new Date(iso).toLocaleDateString(lang === 'mn' ? 'mn-MN' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
+function renderComments() {
+  const host = document.getElementById('games-comments'); if (!host) return; host.replaceChildren();
+  data.games.filter((g) => g.slug).forEach((g) => {
+    const wrap = el('div', 'comments panel');
+    wrap.append(el('h3', null, TEXT[lang].commentsTitle + (data.games.length > 1 ? ' · ' + pick(g, 'title') : '')));
+    if (user) {
+      const f = el('form', 'c-form'); f.noValidate = true;
+      const lab = el('label'); const sr = el('span', 'hidden', TEXT[lang].commentsTitle); const ta = el('textarea'); ta.maxLength = 1000; ta.placeholder = TEXT[lang].commentPh; ta.required = true; lab.append(sr, ta);
+      const row = el('div', 'row'); const msg = el('p', 'muted'); msg.setAttribute('role', 'status'); msg.style.fontSize = '14px';
+      const btn = el('button', 'btn btn-primary', TEXT[lang].commentSend); btn.type = 'submit'; btn.style.minHeight = '44px';
+      row.append(msg, btn); f.append(lab, row);
+      f.onsubmit = async (e) => {
+        e.preventDefault(); if (!ta.value.trim()) return; btn.disabled = true; msg.textContent = '';
+        const r = await api('comments', { method: 'POST', body: { game: g.slug, text: ta.value } }).catch(() => null);
+        btn.disabled = false;
+        if (r && r.ok) { ta.value = ''; loadComments(g.slug); } else msg.textContent = r && r.status === 429 ? TEXT[lang].errSlow : TEXT[lang].errGeneric;
+      };
+      wrap.append(f);
+    } else {
+      const row = el('div', 'row'); row.style.alignItems = 'center';
+      const p = el('p', 'muted', TEXT[lang].commentLogin); const b = el('button', 'btn btn-ghost', TEXT[lang].login); b.type = 'button'; b.dataset.auth = 'login'; b.style.minHeight = '44px';
+      row.append(p, b); wrap.append(row);
+    }
+    const list = commentCache[g.slug];
+    if (!list) { loadComments(g.slug); }
+    else if (!list.length) wrap.append(el('p', 'muted', TEXT[lang].noComments));
+    else list.forEach((c) => {
+      const it = el('div', 'c-item'); const h = el('div', 'c-head'); const t = el('time', null, fmtDate(c.at)); t.dateTime = c.at;
+      h.append(el('b', null, c.name), t);
+      if (c.mine) { const d = el('button', 'c-del', TEXT[lang].del); d.type = 'button'; d.onclick = async () => { await api('comments', { method: 'DELETE', body: { game: g.slug, id: c.id } }).catch(() => null); loadComments(g.slug); }; h.append(d); }
+      it.append(h, el('p', null, c.text)); wrap.append(it);
+    });
+    host.append(wrap);
+  });
+}
+
+// ---------- Members ----------
+let membersData = null, subscribed = null;
+async function loadMembers() {
+  if (!user) return;
+  try { const r = await api('members'); membersData = r.ok ? await r.json() : { posts: [] }; } catch (e) { membersData = { posts: [] }; }
+  try { const r = await api('newsletter'); subscribed = r.ok ? (await r.json()).subscribed : false; } catch (e) { subscribed = false; }
+  renderMembers();
+}
+function renderMembers() {
+  document.getElementById('members-out').classList.toggle('hidden', !!user);
+  document.getElementById('members-in').classList.toggle('hidden', !user);
+  if (!user) return;
+  const tg = document.getElementById('news-toggle'); tg.checked = !!subscribed;
+  document.getElementById('news-status').textContent = subscribed == null ? '' : TEXT[lang][subscribed ? 'newsOn' : 'newsOff'];
+  document.getElementById('news-export').classList.toggle('hidden', !isAdmin());
+  const box = document.getElementById('members-posts'); box.replaceChildren();
+  const posts = (membersData && membersData.posts) || [];
+  if (membersData && !posts.length) box.append(el('p', 'muted', TEXT[lang].postsEmpty));
+  posts.forEach((p) => {
+    const d = el('article', 'post panel'); const t = el('time', null, p.date ? fmtDate(p.date) : ''); if (p.date) t.dateTime = p.date;
+    d.append(t, el('h3', null, pick(p, 'title')), el('p', null, pick(p, 'text')));
+    if (p.link) { const a = el('a', null, TEXT[lang].more + ' →'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; a.style.fontWeight = '600'; d.append(a); }
+    box.append(d);
+  });
+}
+document.getElementById('news-toggle').addEventListener('change', async (e) => {
+  const on = e.target.checked; e.target.disabled = true;
+  const r = await api('newsletter', { method: 'POST', body: { on } }).catch(() => null);
+  e.target.disabled = false;
+  if (r && r.ok) subscribed = on; else e.target.checked = !on;
+  renderMembers();
+});
+document.getElementById('news-export').addEventListener('click', async (e) => {
+  e.preventDefault();
+  const r = await api('newsletter?export=1').catch(() => null); if (!r || !r.ok) return;
+  const url = URL.createObjectURL(await r.blob()); const a = el('a'); a.href = url; a.download = 'subscribers.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+function onUser(u) {
+  user = u || null; membersData = null; subscribed = null;
+  Object.keys(commentCache).forEach((k) => delete commentCache[k]);
+  renderAccount(); renderComments(); renderMembers(); loadMembers();
+}
+if (ID) {
+  ID.on('init', onUser);
+  ID.on('login', (u) => { onUser(u); ID.close(); });
+  ID.on('logout', () => onUser(null));
+}
+
 const load = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
 Promise.all([load('/content/games.json'), load('/content/about.json'), load('/content/jobs.json')]).then(([g, a, j]) => {
   data.games = (g && g.games) || []; data.about = a; data.jobs = (j && j.jobs) || [];
@@ -370,12 +546,6 @@ Promise.all([load('/content/games.json'), load('/content/about.json'), load('/co
 });
 applyLang(); route();
 
-// Admin invite / password links land on the home page: send them to /admin
-if (window.netlifyIdentity) {
-  window.netlifyIdentity.on('init', (user) => {
-    if (!user) window.netlifyIdentity.on('login', () => { document.location.href = '/admin/'; });
-  });
-}
 </script>
 </body>
 </html>
