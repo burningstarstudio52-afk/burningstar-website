@@ -34,7 +34,7 @@ export const handler = async (event, context) => {
     const c = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), uid: user.id, name: user.name, text, at: new Date().toISOString() };
     list.unshift(c);
     await db.setJSON(game, list.slice(0, 500));
-    return json(201, { ok: true });
+    return json(201, { ok: true, comment: { id: c.id, name: c.name, text: c.text, at: c.at, mine: true } });
   }
 
   if (event.httpMethod === 'DELETE') {

@@ -469,7 +469,7 @@ function renderComments() {
         e.preventDefault(); if (!ta.value.trim()) return; btn.disabled = true; msg.textContent = '';
         const r = await api('comments', { method: 'POST', body: { game: g.slug, text: ta.value } }).catch(() => null);
         btn.disabled = false;
-        if (r && r.ok) { ta.value = ''; loadComments(g.slug); } else msg.textContent = r && r.status === 429 ? TEXT[lang].errSlow : TEXT[lang].errGeneric;
+        if (r && r.ok) { const d = await r.json(); ta.value = ''; (commentCache[g.slug] = commentCache[g.slug] || []).unshift(d.comment); renderComments(); } else msg.textContent = r && r.status === 429 ? TEXT[lang].errSlow : TEXT[lang].errGeneric;
       };
       wrap.append(f);
     } else {
@@ -483,7 +483,7 @@ function renderComments() {
     else list.forEach((c) => {
       const it = el('div', 'c-item'); const h = el('div', 'c-head'); const t = el('time', null, fmtDate(c.at)); t.dateTime = c.at;
       h.append(el('b', null, c.name), t);
-      if (c.mine) { const d = el('button', 'c-del', TEXT[lang].del); d.type = 'button'; d.onclick = async () => { await api('comments', { method: 'DELETE', body: { game: g.slug, id: c.id } }).catch(() => null); loadComments(g.slug); }; h.append(d); }
+      if (c.mine) { const d = el('button', 'c-del', TEXT[lang].del); d.type = 'button'; d.onclick = async () => { const r = await api('comments', { method: 'DELETE', body: { game: g.slug, id: c.id } }).catch(() => null); if (r && r.ok) { commentCache[g.slug] = (commentCache[g.slug] || []).filter((x) => x.id !== c.id); renderComments(); } }; h.append(d); }
       it.append(h, el('p', null, c.text)); wrap.append(it);
     });
     host.append(wrap);

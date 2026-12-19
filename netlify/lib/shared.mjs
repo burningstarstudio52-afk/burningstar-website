@@ -2,7 +2,7 @@ import { connectLambda, getStore } from '@netlify/blobs';
 
 export function store(event, name) {
   connectLambda(event);
-  return getStore({ name, consistency: 'strong' });
+  return getStore(name);
 }
 
 export function currentUser(context) {
