@@ -40,14 +40,27 @@ button{font:inherit}
 .wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
 .display{font-family:Unbounded,sans-serif;color:#fff;margin:0}
 .kicker{margin:0;color:var(--accent-2);font-weight:600;letter-spacing:.14em;font-size:14px;text-transform:uppercase}
-header{position:sticky;top:0;z-index:10;background:rgba(11,10,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid #22202B}
-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,10,15,.96);border-bottom:1px solid #22202B}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
 .brand img{width:34px;height:40px;object-fit:contain}
 .brand span{font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em}
-.menu{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
-.menu a{min-height:44px;display:inline-flex;align-items:center;color:#C9C5D3;text-decoration:none;font-weight:500;border-bottom:2px solid transparent}
-.menu a[aria-current="page"]{color:#fff;border-bottom-color:var(--accent)}
+.menu-btn{width:48px;height:48px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #3A3645;border-radius:12px;background:transparent;cursor:pointer;position:relative;z-index:32}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu-backdrop{position:fixed;inset:0;background:rgba(5,5,10,.6);z-index:30}
+.menu{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(340px,86vw);z-index:31;background:#121017;border-left:1px solid #2A2633;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:88px 24px 28px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+body.menu-open .menu{transform:none;visibility:visible}
+body.menu-open{overflow:hidden}
+.menu a{min-height:52px;display:flex;align-items:center;padding:0 16px;border-radius:12px;color:#DCD8E4;text-decoration:none;font-weight:600;font-size:18px}
+.menu a:hover{background:#1A1722;color:#fff}
+.menu a[aria-current="page"]{color:#fff;background:#13243A;box-shadow:inset 3px 0 0 var(--accent)}
+.menu .lang{align-self:flex-start;margin:18px 0 6px 4px}
+.menu .acct{flex-wrap:wrap;margin:8px 0 0 4px;gap:10px}
+.menu .acct-btn{min-height:44px}
+@media (prefers-reduced-motion:reduce){.menu,.menu-btn span{transition:none}}
 .lang{display:flex;border:1px solid #3A3645;border-radius:999px;padding:3px}
 .lang button{min-height:36px;min-width:44px;border:none;border-radius:999px;background:transparent;color:#C9C5D3;font-weight:700;font-size:13px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
@@ -230,7 +243,7 @@ textarea{padding:12px 14px;resize:vertical}
 .hidden{display:none!important}
 footer{border-top:1px solid #22202B}
 footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:#9A95A6;font-size:14px}
-@media (max-width:640px){header{position:static}.menu a{min-height:40px}form{grid-template-columns:1fr}.values{grid-template-columns:1fr}.menu{gap:16px}}
+@media (max-width:640px){form{grid-template-columns:1fr}.values{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -238,7 +251,10 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <header>
 <nav class="wrap" aria-label="Main">
 <a class="brand" href="#/"><img src="/assets/logo.png" alt=""><span>BURNING STAR</span></a>
-<div class="menu">
+<button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="menu-backdrop" id="menu-backdrop" hidden></div>
+<div class="menu" id="site-menu">
+<a href="#/" data-page="home" data-i18n="navHome">Нүүр</a>
 <a href="#/games" data-page="games" data-i18n="navGames">Тоглоомууд</a>
 <a href="#/about" data-page="about" data-i18n="navAbout">Бидний тухай</a>
 <a href="#/careers" data-page="careers" data-i18n="navCareers">Ажлын байр</a>
@@ -382,7 +398,7 @@ import { initFirebase } from '/js/fb.js';
 import { renderApplication } from '/js/apply.js';
 const TEXT = {
   mn: {
-    navGames:'Тоглоомууд', navMembers:'Гишүүд', google:'Google-ээр нэвтрэх', or:'эсвэл', password:'Нууц үг', forgot:'Нууц үгээ мартсан', toSignup:'Шинээр бүртгүүлэх', toLogin:'Бүртгэлтэй юу? Нэвтрэх', loginSub:'Сэтгэгдэл үлдээх, мэдээ авахын тулд нэвтэрнэ үү.', signupSub:'Үнэгүй бүртгүүлээрэй.', resetSent:'Нууц үг сэргээх холбоосыг и-мэйлээр илгээлээ.', authErr:'И-мэйл эсвэл нууц үг буруу байна.', authErrUsed:'Энэ и-мэйлээр бүртгэл аль хэдийн байна. Нэвтэрнэ үү.', authErrWeak:'Нууц үг дор хаяж 6 тэмдэгт байх ёстой.', authErrEmail:'И-мэйлээ зөв оруулна уу.', authOff:'Нэвтрэх систем удахгүй нээгдэнэ.', login:'Нэвтрэх', signup:'Бүртгүүлэх', logout:'Гарах', admin:'Админ',
+    navHome:'Нүүр', navGames:'Тоглоомууд', navMembers:'Гишүүд', google:'Google-ээр нэвтрэх', or:'эсвэл', password:'Нууц үг', forgot:'Нууц үгээ мартсан', toSignup:'Шинээр бүртгүүлэх', toLogin:'Бүртгэлтэй юу? Нэвтрэх', loginSub:'Сэтгэгдэл үлдээх, мэдээ авахын тулд нэвтэрнэ үү.', signupSub:'Үнэгүй бүртгүүлээрэй.', resetSent:'Нууц үг сэргээх холбоосыг и-мэйлээр илгээлээ.', authErr:'И-мэйл эсвэл нууц үг буруу байна.', authErrUsed:'Энэ и-мэйлээр бүртгэл аль хэдийн байна. Нэвтэрнэ үү.', authErrWeak:'Нууц үг дор хаяж 6 тэмдэгт байх ёстой.', authErrEmail:'И-мэйлээ зөв оруулна уу.', authOff:'Нэвтрэх систем удахгүй нээгдэнэ.', login:'Нэвтрэх', signup:'Бүртгүүлэх', logout:'Гарах', admin:'Админ',
     membersKicker:'Гишүүдийн булан', membersTitle:'Манай гишүүд болоорой',
     membersPitch:'Үнэгүй бүртгүүлээд тоглоомд сэтгэгдэл үлдээх, шинэ мэдээ и-мэйлээр авах, зөвхөн гишүүдэд зориулсан контентыг бусдаас түрүүлж үзээрэй.',
     newsTitle:'Мэдээ, шинэчлэл', newsToggle:'Шинэ тоглоом, шинэ хувилбар гарахад и-мэйлээр мэдэгдэл авах', newsOn:'Та мэдээ авахаар бүртгэлтэй байна.', newsOff:'Та одоогоор мэдээ авахгүй байна.', newsExport:'Бүртгэлтэй хүмүүсийн жагсаалт татах (CSV)',
@@ -403,7 +419,7 @@ const TEXT = {
     formError:'Илгээхэд алдаа гарлаа. Дахин оролдох эсвэл и-мэйлээр илгээнэ үү.'
   },
   en: {
-    navGames:'Games', navMembers:'Members', google:'Continue with Google', or:'or', password:'Password', forgot:'Forgot password', toSignup:'Create an account', toLogin:'Have an account? Log in', loginSub:'Log in to comment and get news.', signupSub:'Sign up for free.', resetSent:'We emailed you a link to reset your password.', authErr:'Wrong email or password.', authErrUsed:'An account with this email already exists. Please log in.', authErrWeak:'Password must be at least 6 characters.', authErrEmail:'Please enter a valid email.', authOff:'Accounts are coming soon.', login:'Log in', signup:'Sign up', logout:'Log out', admin:'Admin',
+    navHome:'Home', navGames:'Games', navMembers:'Members', google:'Continue with Google', or:'or', password:'Password', forgot:'Forgot password', toSignup:'Create an account', toLogin:'Have an account? Log in', loginSub:'Log in to comment and get news.', signupSub:'Sign up for free.', resetSent:'We emailed you a link to reset your password.', authErr:'Wrong email or password.', authErrUsed:'An account with this email already exists. Please log in.', authErrWeak:'Password must be at least 6 characters.', authErrEmail:'Please enter a valid email.', authOff:'Accounts are coming soon.', login:'Log in', signup:'Sign up', logout:'Log out', admin:'Admin',
     membersKicker:'Members’ corner', membersTitle:'Become a member',
     membersPitch:'Sign up for free to comment on our games, get news by email and see members-only content before anyone else.',
     newsTitle:'News & updates', newsToggle:'Email me when a new game or new version comes out', newsOn:'You are subscribed to news.', newsOff:'You are not subscribed right now.', newsExport:'Download subscriber list (CSV)',
@@ -531,6 +547,15 @@ let dataReady = false;
 
 document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} applyLang(); }));
 window.addEventListener('hashchange', route);
+const menuBtn = document.getElementById('menu-btn'), menuEl = document.getElementById('site-menu'), menuBg = document.getElementById('menu-backdrop');
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBg.hidden = !open;
+  if (open) { const f = menuEl.querySelector('a[aria-current="page"]') || menuEl.querySelector('a'); if (f) f.focus(); }
+}
+menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+menuBg.addEventListener('click', () => setMenu(false));
+menuEl.addEventListener('click', (e) => { if (e.target.closest('a, [data-auth]')) setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); } });
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // ---------- Accounts (Firebase) ----------
