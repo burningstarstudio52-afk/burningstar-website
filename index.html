@@ -68,6 +68,8 @@ main{flex:1}
 #games-list.single{grid-template-columns:1fr}
 #games-list.single .game{flex-direction:row;flex-wrap:wrap}
 #games-list.single .game>.media,#games-list.single .game>.cover{flex:3 1 520px;width:auto;min-width:0}
+#games-list.single .game>.media{aspect-ratio:auto;min-height:290px;background:#000}
+#games-list.single .media video{object-fit:contain}
 #games-list.single .game-body{flex:2 1 320px;min-width:0;padding:36px;justify-content:center;gap:14px}
 #games-list.single .game h3{font-size:30px}
 .game-body{padding:24px;display:flex;flex-direction:column;gap:10px}
