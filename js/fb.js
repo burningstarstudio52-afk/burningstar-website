@@ -92,6 +92,7 @@ export async function initFirebase(config, adminEmails) {
       const s = await F.getDocs(F.collection(db, 'applications'));
       return s.docs.map((d) => ({ id: d.id, ...d.data(), at: ts(d.data().at) })).sort((a, b) => String(b.at).localeCompare(String(a.at)));
     },
+    setAppStatus(id, status) { return F.updateDoc(F.doc(db, 'applications', id), { status, statusAt: F.serverTimestamp() }); },
     async listAppFiles(appId) {
       const s = await F.getDocs(F.query(F.collection(db, 'applicationFiles'), F.where('app', '==', appId), F.limit(20)));
       return s.docs.map((d) => ({ id: d.id, ...d.data() }));

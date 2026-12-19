@@ -55,7 +55,7 @@ service cloud.firestore {
         && request.resource.data.files is int && request.resource.data.files <= 10
         && request.resource.data.at == request.time;
       allow read, delete: if isAdmin();
-      allow update: if false;
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'statusAt']);
     }
 
     // Feedback, donation notes and partnership proposals — anyone can send, only admin reads

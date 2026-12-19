@@ -75,6 +75,8 @@ textarea{min-height:80px;resize:vertical}
 .switch input:checked+i::after{transform:translateX(22px)}
 .switch input:focus-visible+i{outline:2px solid var(--accent-2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.switch i,.switch i::after{transition:none}}
+.reply-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.reply-row .sp{flex:1}
 .hidden{display:none!important}
 @media (max-width:700px){.grid2{grid-template-columns:1fr}}
 </style>
@@ -259,11 +261,25 @@ async function drawPanel() {
         (x.answers || []).forEach((q) => { if (q.q.startsWith('§')) rows.append(el('dt', { class: 'sec' }, q.q.slice(2))); else rows.append(el('dt', {}, q.q), el('dd', {}, q.a || '—')); });
         const gal = el('div', { class: 'gal' });
         const det = el('details', { class: 'app-item' },
-          el('summary', {}, el('b', {}, x.name || '—'), el('span', { class: 'pill' }, x.job || 'Ерөнхий'), el('span', { class: 'pill' }, (x.lang || 'mn').toUpperCase()), x.files ? el('span', { class: 'pill' }, `🖼 ${x.files}`) : null, el('span', { class: 'sp' }), el('span', { class: 'hint' }, x.at ? new Date(x.at).toLocaleString() : '')),
+          el('summary', {}, el('b', {}, x.name || '—'), el('span', { class: 'pill' }, x.job || 'Ерөнхий'), el('span', { class: 'pill' }, (x.lang || 'mn').toUpperCase()), x.files ? el('span', { class: 'pill' }, `🖼 ${x.files}`) : null, x.status ? el('span', { class: 'pill on' }, '✓ ' + (STATUS[x.status] || x.status)) : null, el('span', { class: 'sp' }), el('span', { class: 'hint' }, x.at ? new Date(x.at).toLocaleString() : '')),
           el('p', { class: 'hint' }, [x.formNo && `№ ${x.formNo}`, x.email && `✉ ${x.email}`].filter(Boolean).join('   ')),
           rows, gal,
-          el('div', { style: 'display:flex;gap:8px;margin-top:12px' }, x.email ? el('a', { class: 'btn sm', href: 'mailto:' + x.email, style: 'display:inline-flex;align-items:center;text-decoration:none' }, 'Хариу бичих') : null,
-            el('button', { class: 'btn sm danger', type: 'button', onclick: async () => { if (confirm('Энэ анкет болон хавсаргасан зургуудыг устгах уу? Буцаах боломжгүй.')) { await FB.deleteApplication(x.id).catch(() => {}); drawPanel(); } } }, 'Устгах')));
+          el('div', { class: 'reply-row' },
+            x.email ? el('button', { class: 'btn sm primary', type: 'button', onclick: async () => {
+              const m = MAIL.stage1[x.lang === 'en' ? 'en' : 'mn'](x); gmailCompose(x.email, m.su, m.body);
+              await FB.setAppStatus(x.id, 'stage1').then(() => { x.status = 'stage1'; drawList(); }).catch(() => {});
+            } }, '✉ 1-р шатанд тэнцсэн') : null,
+            x.email ? el('button', { class: 'btn sm primary', type: 'button', onclick: async () => {
+              const def = x.lang === 'en' ? `${x.job || ''} team member` : `${x.job || ''}-ийн багийн гишүүн`;
+              const role = prompt(x.lang === 'en' ? '"You are now our ______" — fill in:' : '«Та манай ______ боллоо» — хоосон зайг бөглөнө үү:', def);
+              if (role === null || !role.trim()) return;
+              const m = MAIL.hired[x.lang === 'en' ? 'en' : 'mn'](x, role.trim()); gmailCompose(x.email, m.su, m.body);
+              await FB.setAppStatus(x.id, 'hired').then(() => { x.status = 'hired'; drawList(); }).catch(() => {});
+            } }, '✉ Сонгогдсон') : null,
+            x.email ? el('a', { class: 'btn sm', href: 'mailto:' + x.email, style: 'display:inline-flex;align-items:center;text-decoration:none' }, 'Өөрөө бичих') : el('span', { class: 'hint' }, 'И-мэйл хаяг бичээгүй'),
+            el('span', { class: 'sp' }),
+            el('button', { class: 'btn sm danger', type: 'button', onclick: async () => { if (confirm('Энэ анкет болон хавсаргасан зургуудыг устгах уу? Буцаах боломжгүй.')) { await FB.deleteApplication(x.id).catch(() => {}); drawPanel(); } } }, 'Устгах')),
+          el('p', { class: 'hint', style: 'margin-top:8px' }, 'Товч дарахад захидал бичигдсэн Gmail нээгдэнэ. Шалгаад «Send» дарна уу.'));
         det.addEventListener('toggle', async () => {
           if (!det.open || gal.dataset.loaded || !x.files) return; gal.dataset.loaded = '1'; gal.append(el('p', { class: 'hint' }, 'Зургууд ачаалж байна…'));
           const fs = await FB.listAppFiles(x.id).catch(() => []); gal.replaceChildren();
@@ -312,6 +328,22 @@ async function drawPanel() {
     const ta = el('textarea', { readonly: '', rows: 4, style: 'width:100%' }); ta.value = list.map((s) => s.email).filter(Boolean).join(', ');
     p.append(ta);
   }
+}
+const MAIL = {
+  stage1: {
+    mn: (x) => ({ su: 'Burning Star Studio — Сонгон шалгаруулалтын хариу', body: `Сайн байна уу, ${x.name || ''}!\n\nТа манай «${x.job || ''}» ажлын байрны сонгон шалгаруулалтын 1-р шатанд тэнцлээ. Баяр хүргэе!\n\nДараагийн шатны болон бусад мэдээллийг таны энэ Gmail хаяг руу удахгүй илгээнэ.\n\nХүндэтгэсэн,\nBurning Star Studio` }),
+    en: (x) => ({ su: 'Burning Star Studio — Application update', body: `Hello ${x.name || ''},\n\nCongratulations! You have passed the first stage of our selection for the "${x.job || ''}" position.\n\nWe will send the next steps and other details to this email address soon.\n\nBest regards,\nBurning Star Studio` }),
+  },
+  hired: {
+    mn: (x, role) => ({ su: 'Burning Star Studio — Баяр хүргэе!', body: `Сайн байна уу, ${x.name || ''}!\n\nТанд баяр хүргэе! Та манай ${role} боллоо.\n\nБусад мэдээллийг таны энэ Gmail хаяг руу удахгүй илгээнэ.\n\nХүндэтгэсэн,\nBurning Star Studio` }),
+    en: (x, role) => ({ su: 'Burning Star Studio — Congratulations!', body: `Hello ${x.name || ''},\n\nCongratulations! You are now our ${role}.\n\nWe will send you the other details to this email address soon.\n\nBest regards,\nBurning Star Studio` }),
+  },
+};
+const STATUS = { stage1: '1-р шатанд тэнцсэн', hired: 'Сонгогдсон' };
+function gmailCompose(to, su, body) {
+  const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
+  const w = window.open(url, '_blank');
+  if (!w) location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
 }
 function csv(name, rows) {
   const t = '\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
