@@ -217,8 +217,20 @@ async function drawPanel() {
       sw.onchange = () => { j.open = sw.checked; state.className = 'pill' + (j.open ? ' on' : ''); state.textContent = j.open ? 'Зар тавьсан' : 'Тавиагүй'; markDirty('content')(); };
       list.append(el('label', { class: 'jobrow' }, el('span', { class: 'jt' }, j.title || '—', el('small', {}, [j.type, j.location].filter(Boolean).join(' · '))), state, el('span', { class: 'switch' }, sw, el('i', { 'aria-hidden': 'true' }))));
     });
-    if (!content.jobs.length) list.append(el('p', { class: 'hint' }, 'Ажлын байр алга.'));
+    if (!content.jobs.length) list.append(el('p', { class: 'hint' }, 'Ажлын байр алга. Доорх бэлэн загвараас нэмнэ үү.'));
     p.append(list);
+    const tplQuick = await load('/content/job-templates.json');
+    if (tplQuick && tplQuick.templates && tplQuick.templates.length) {
+      const row = el('div', { class: 'card', style: 'margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px' }, el('b', {}, 'Бэлэн загвараас нэмэх:'));
+      tplQuick.templates.forEach((t) => {
+        const has = content.jobs.some((j) => j.id === t.id);
+        row.append(el('button', { class: 'btn' + (has ? '' : ' primary'), type: 'button', disabled: has ? '' : null, onclick: () => {
+          const c = structuredClone(t); c.open = true; content.jobs.unshift(c); markDirty('content')(); drawPanel();
+          status('«' + t.title + '» нэмэгдлээ — «Хадгалах» дарна уу.', '');
+        } }, has ? '✓ ' + t.title + ' (байгаа)' : '+ ' + t.title));
+      });
+      p.append(row);
+    }
 
     // advanced editing kept out of the way
     const adv = el('details', { style: 'margin-top:28px' }, el('summary', { style: 'cursor:pointer;color:var(--muted);min-height:40px' }, 'Нэмэлт: ажлын байр нэмэх, текст болон анкетын асуулт засах'));
