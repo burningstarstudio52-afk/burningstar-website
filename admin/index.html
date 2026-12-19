@@ -52,6 +52,18 @@ textarea{min-height:80px;resize:vertical}
 .ans dt.sec{grid-column:1/-1;color:var(--accent-2);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .gal{display:flex;flex-wrap:wrap;gap:10px}.gal img{width:160px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 @media (max-width:700px){.ans{grid-template-columns:1fr}}
+.jobrows{display:flex;flex-direction:column;gap:10px}
+.jobrow{flex-direction:row!important;display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;cursor:pointer;color:#fff;font-size:16px}
+.jobrow .jt{flex:1;display:flex;flex-direction:column;gap:2px;font-weight:600}
+.jobrow .jt small{color:var(--muted);font-weight:400;font-size:13px}
+.switch{position:relative;display:inline-flex;width:50px;height:28px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;min-height:0}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#3A3645;transition:background .15s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked+i{background:var(--accent)}
+.switch input:checked+i::after{transform:translateX(22px)}
+.switch input:focus-visible+i{outline:2px solid var(--accent-2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.switch i,.switch i::after{transition:none}}
 .hidden{display:none!important}
 @media (max-width:700px){.grid2{grid-template-columns:1fr}}
 </style>
@@ -93,7 +105,6 @@ const GAME = [
   F('trailer', 'Трэйлер (YouTube холбоос эсвэл /assets/… .mp4)'), F('cover', 'Нүүр зураг (холбоос эсвэл /assets/…)'),
 ];
 const JOB = [
-  F('open', 'Нээлттэй — сайт дээр харагдана', 'check', { full: true }),
   F('title', 'Албан тушаал (монгол)'), F('title_en', 'Position (English)'),
   F('type', 'Цагийн төрөл'), F('type_en', 'Type (English)'),
   F('location', 'Байршил'), F('location_en', 'Location (English)'),
@@ -174,21 +185,37 @@ async function drawPanel() {
     p.append(el('h2', { style: 'font-size:18px;margin:24px 0 12px' }, 'Үнэт зүйлс'));
     p.append(listEditor({ items: a.values, schema: VALUE, title: (v) => v.title || 'Үнэт зүйл', addLabel: 'Үнэт зүйл нэмэх', blank: { title: '', text: '' }, onChange: markDirty('content') }));
   } else if (tab === 'jobs') {
-    p.append(el('p', { class: 'hint', style: 'margin-bottom:16px' }, '«Нээлттэй»-г асааж хадгалахад зар сайт дээр шууд гарна. Хаавал загвар хэвээр хадгалагдана.'));
-    const tpl = await load('/content/job-templates.json');
-    if (tpl && tpl.templates && tpl.templates.length) {
-      const sel = el('select', { 'aria-label': 'Загвар' }, ...tpl.templates.map((t, i) => el('option', { value: i }, t.title)));
-      p.append(el('div', { class: 'card' }, el('div', { class: 'card-head' }, el('h3', {}, 'Бэлэн загвараас нэмэх'), el('span', { class: 'sp' }), sel,
-        el('button', { class: 'btn', type: 'button', onclick: () => { const t = structuredClone(tpl.templates[+sel.value]); t.open = false; if (content.jobs.some((j) => j.id === t.id)) t.id = t.id + '-' + Date.now().toString(36).slice(-3); content.jobs.unshift(t); markDirty('content')(); drawPanel(); } }, '+ Нэмэх'))));
-    }
-    p.append(listEditor({ items: content.jobs, schema: JOB, title: (j) => j.title || 'Шинэ ажлын байр', pill: (j) => el('span', { class: 'pill' + (j.open ? ' on' : '') }, j.open ? 'Нээлттэй' : 'Хаалттай'), addLabel: 'Ажлын байр нэмэх', blank: { open: false, title: '', id: 'job-' + Date.now().toString(36) }, onChange: markDirty('content'),
-      extra: (j) => {
-        j.form = j.form || [];
-        const det = el('details', { style: 'margin-top:16px' }, el('summary', { style: 'cursor:pointer;font-weight:600;color:#fff;min-height:36px' }, `Анкетын асуултууд (${j.form.length})` + (j.form.length ? '' : ' — хоосон бол ерөнхий анкет ашиглана')));
-        det.append(el('p', { class: 'hint' }, 'Урьдчилан харах: ', el('a', { href: '/#/apply/' + encodeURIComponent(j.id || ''), target: '_blank' }, 'сайт дээр нээх'), ' (хадгалсны дараа).'));
-        det.append(listEditor({ items: j.form, schema: FIELD, title: (f) => (f.type === 'section' ? '§ ' : '') + (f.label || 'Шинэ асуулт'), addLabel: 'Асуулт нэмэх', blank: { id: 'q' + Date.now().toString(36), type: 'text', label: '' }, onChange: markDirty('content') }));
-        return det;
-      } }));
+    p.append(el('p', { class: 'hint', style: 'margin-bottom:16px' }, 'Зар тавих эсэхийг асааж/унтраагаад «Хадгалах» дарна. Сайт дээр шууд гарна.'));
+    const list = el('div', { class: 'jobrows' });
+    content.jobs.forEach((j) => {
+      const sw = el('input', { type: 'checkbox', role: 'switch', 'aria-label': 'Зар тавих: ' + (j.title || '') });
+      sw.checked = !!j.open;
+      const state = el('span', { class: 'pill' + (j.open ? ' on' : '') }, j.open ? 'Зар тавьсан' : 'Тавиагүй');
+      sw.onchange = () => { j.open = sw.checked; state.className = 'pill' + (j.open ? ' on' : ''); state.textContent = j.open ? 'Зар тавьсан' : 'Тавиагүй'; markDirty('content')(); };
+      list.append(el('label', { class: 'jobrow' }, el('span', { class: 'jt' }, j.title || '—', el('small', {}, [j.type, j.location].filter(Boolean).join(' · '))), state, el('span', { class: 'switch' }, sw, el('i', { 'aria-hidden': 'true' }))));
+    });
+    if (!content.jobs.length) list.append(el('p', { class: 'hint' }, 'Ажлын байр алга.'));
+    p.append(list);
+
+    // advanced editing kept out of the way
+    const adv = el('details', { style: 'margin-top:28px' }, el('summary', { style: 'cursor:pointer;color:var(--muted);min-height:40px' }, 'Нэмэлт: ажлын байр нэмэх, текст болон анкетын асуулт засах'));
+    adv.addEventListener('toggle', async () => {
+      if (!adv.open || adv.dataset.ready) return; adv.dataset.ready = '1';
+      const tpl = await load('/content/job-templates.json');
+      if (tpl && tpl.templates && tpl.templates.length) {
+        const sel = el('select', { 'aria-label': 'Загвар' }, ...tpl.templates.map((t, i) => el('option', { value: i }, t.title)));
+        adv.append(el('div', { class: 'card' }, el('div', { class: 'card-head' }, el('h3', {}, 'Бэлэн загвараас нэмэх'), el('span', { class: 'sp' }), sel,
+          el('button', { class: 'btn', type: 'button', onclick: () => { const t = structuredClone(tpl.templates[+sel.value]); t.open = false; if (content.jobs.some((j) => j.id === t.id)) t.id = t.id + '-' + Date.now().toString(36).slice(-3); content.jobs.unshift(t); markDirty('content')(); drawPanel(); } }, '+ Нэмэх'))));
+      }
+      adv.append(listEditor({ items: content.jobs, schema: JOB, title: (j) => j.title || 'Шинэ ажлын байр', addLabel: 'Ажлын байр нэмэх', blank: { open: false, title: '', id: 'job-' + Date.now().toString(36) }, onChange: () => { markDirty('content')(); },
+        extra: (j) => {
+          j.form = j.form || [];
+          const det = el('details', { style: 'margin-top:16px' }, el('summary', { style: 'cursor:pointer;font-weight:600;color:#fff;min-height:36px' }, `Анкетын асуултууд (${j.form.length})` + (j.form.length ? '' : ' — хоосон бол ерөнхий анкет')));
+          det.append(listEditor({ items: j.form, schema: FIELD, title: (f) => (f.type === 'section' ? '§ ' : '') + (f.label || 'Шинэ асуулт'), addLabel: 'Асуулт нэмэх', blank: { id: 'q' + Date.now().toString(36), type: 'text', label: '' }, onChange: markDirty('content') }));
+          return det;
+        } }));
+    });
+    p.append(adv);
   } else if (tab === 'members') {
     p.append(el('p', { class: 'hint', style: 'margin-bottom:16px' }, 'Эдгээрийг зөвхөн нэвтэрсэн гишүүд «Гишүүд» хуудсанд харна.'));
     p.append(listEditor({ items: members.posts, schema: POST, title: (x) => x.title || 'Шинэ мэдээ', addLabel: 'Мэдээ нэмэх', blank: { date: new Date().toISOString().slice(0, 10), title: '', text: '' }, onChange: markDirty('members') }));
