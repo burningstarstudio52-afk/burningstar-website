@@ -7,20 +7,20 @@
 <meta name="description" content="Burning Star Studio — Монгол Улсад төвтэй тоглоом хөгжүүлэгч студи. Анхны тоглоом MISHEEL-ийн демог itch.io дээр тоглоорой. Independent game studio from Mongolia.">
 <meta property="og:title" content="Burning Star Studio">
 <meta property="og:description" content="Монголын тоглоом хөгжүүлэгч студи. Анхны тоглоом MISHEEL-ийн демо гарсан. · Independent game studio from Mongolia.">
-<meta property="og:image" content="https://burningstar-website.netlify.app/assets/share.png">
+<meta property="og:image" content="https://burningstar.pages.dev/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Burning Star Studio">
-<meta property="og:url" content="https://burningstar-website.netlify.app/">
+<meta property="og:url" content="https://burningstar.pages.dev/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://burningstar-website.netlify.app/">
+<link rel="canonical" href="https://burningstar.pages.dev/">
 <meta name="theme-color" content="#0B0A0F">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","name":"Burning Star Studio","alternateName":"Burning Star","url":"https://burningstar-website.netlify.app/","logo":"https://burningstar-website.netlify.app/assets/logo-square-512.png","image":"https://burningstar-website.netlify.app/assets/share.png","email":"burningstarstudio52@gmail.com","foundingDate":"2026-09","address":{"@type":"PostalAddress","addressCountry":"MN"}},
-{"@type":"VideoGame","name":"MISHEEL","url":"https://burningstudio.itch.io/burningstarstudio-misheel","author":{"@type":"Organization","name":"Burning Star Studio"},"gamePlatform":"PC","image":"https://burningstar-website.netlify.app/assets/games/misheel-poster.jpg","trailer":{"@type":"VideoObject","name":"MISHEEL Gameplay Trailer","contentUrl":"https://burningstar-website.netlify.app/assets/games/misheel-trailer.mp4","thumbnailUrl":"https://burningstar-website.netlify.app/assets/games/misheel-poster.jpg","uploadDate":"2026-12-19"}}
+{"@type":"Organization","name":"Burning Star Studio","alternateName":"Burning Star","url":"https://burningstar.pages.dev/","logo":"https://burningstar.pages.dev/assets/logo-square-512.png","image":"https://burningstar.pages.dev/assets/share.png","email":"burningstarstudio52@gmail.com","foundingDate":"2026-09","address":{"@type":"PostalAddress","addressCountry":"MN"}},
+{"@type":"VideoGame","name":"MISHEEL","url":"https://burningstudio.itch.io/burningstarstudio-misheel","author":{"@type":"Organization","name":"Burning Star Studio"},"gamePlatform":"PC","image":"https://burningstar.pages.dev/assets/games/misheel-poster.jpg","trailer":{"@type":"VideoObject","name":"MISHEEL Gameplay Trailer","contentUrl":"https://burningstar.pages.dev/assets/games/misheel-trailer.mp4","thumbnailUrl":"https://burningstar.pages.dev/assets/games/misheel-poster.jpg","uploadDate":"2026-12-19"}}
 ]}
 </script>
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -29,7 +29,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <style>
 :root{--bg:#0B0A0F;--card:#15131B;--line:#26232F;--text:#EDEAF2;--muted:#B9B4C4;--dim:#A9A4B4;--accent:#3B9EFF;--accent-2:#7CC0FF;--on-accent:#06101C}
 *{box-sizing:border-box}
@@ -53,6 +52,16 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .lang button{min-height:36px;min-width:44px;border:none;border-radius:999px;background:transparent;color:#C9C5D3;font-weight:700;font-size:13px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 main{flex:1}
+dialog#auth-dlg{width:min(420px,calc(100vw - 32px));background:#15131B;color:var(--text);border:1px solid #2A2633;border-radius:20px;padding:28px}
+dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
+.auth-close-row{display:flex;justify-content:flex-end;margin:-12px -12px 0 0}
+.auth-x{background:none;border:none;color:#C9C5D3;font-size:28px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.btn-google{width:100%;gap:10px;background:#fff;color:#1F1F1F;min-height:48px}
+.auth-or{display:flex;align-items:center;gap:12px;color:#8E89A0;font-size:13px;margin:16px 0}.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:#2A2633}
+.auth-form{display:flex!important;flex-direction:column;gap:12px;flex:none}
+.auth-form .btn{width:100%}
+.auth-links{display:flex;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.auth-links button{background:none;border:none;color:var(--accent-2);cursor:pointer;font-size:14px;min-height:36px;padding:0}
 .acct{display:flex;align-items:center;gap:10px}
 .acct-btn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #3A3645;background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
 .acct-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -270,8 +279,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <p data-i18n="formSub"></p>
 <p><span data-i18n="formMail"></span> <a href="mailto:burningstarstudio52@gmail.com">burningstarstudio52@gmail.com</a></p>
 </div>
-<form name="apply" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="apply-form">
-<input type="hidden" name="form-name" value="apply">
+<form name="apply" id="apply-form">
 <p class="hidden"><label>Don’t fill this out: <input name="bot-field"></label></p>
 <label><span data-i18n="fName"></span><input required name="name" autocomplete="name"></label>
 <label><span data-i18n="fEmail"></span><input required type="email" name="email" autocomplete="email"></label>
@@ -294,17 +302,35 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 </section>
 </main>
 
+<dialog id="auth-dlg" aria-labelledby="auth-title">
+<form method="dialog" class="auth-close-row"><button class="auth-x" aria-label="Close">×</button></form>
+<h2 id="auth-title" class="display" style="font-size:24px;margin:0 0 6px"></h2>
+<p class="muted" id="auth-sub" style="font-size:14px;margin-bottom:18px"></p>
+<button type="button" class="btn btn-google" id="auth-google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-i18n="google"></span></button>
+<div class="auth-or"><span data-i18n="or"></span></div>
+<form id="auth-form" class="auth-form" novalidate>
+<label id="auth-name-row" class="hidden"><span data-i18n="fName"></span><input name="dname" autocomplete="name"></label>
+<label><span data-i18n="fEmail"></span><input name="email" type="email" autocomplete="email" required></label>
+<label><span data-i18n="password"></span><input name="pw" type="password" autocomplete="current-password" minlength="6" required></label>
+<p class="muted" id="auth-msg" role="alert" style="font-size:14px;min-height:20px"></p>
+<button class="btn btn-primary" type="submit" id="auth-submit"></button>
+</form>
+<div class="auth-links"><button type="button" id="auth-switch"></button><button type="button" id="auth-forgot" data-i18n="forgot"></button></div>
+</dialog>
+
 <footer>
 <div class="wrap">
 <span>© <span id="year">2026</span> Burning Star Studio · <span data-i18n="location"></span></span>
-<span style="display:flex;flex-wrap:wrap;gap:16px"><a href="mailto:burningstarstudio52@gmail.com" style="color:#9A95A6">burningstarstudio52@gmail.com</a><a href="/admin/" style="color:#6E6980">Админ</a></span>
+<span style="display:flex;flex-wrap:wrap;gap:16px"><a href="mailto:burningstarstudio52@gmail.com" style="color:#9A95A6">burningstarstudio52@gmail.com</a></span>
 </div>
 </footer>
 
-<script>
+<script type="module">
+import { firebaseConfig, ADMIN_EMAILS } from '/js/firebase-config.js';
+import { initFirebase } from '/js/fb.js';
 const TEXT = {
   mn: {
-    navGames:'Тоглоомууд', navMembers:'Гишүүд', login:'Нэвтрэх', signup:'Бүртгүүлэх', logout:'Гарах', admin:'Админ',
+    navGames:'Тоглоомууд', navMembers:'Гишүүд', google:'Google-ээр нэвтрэх', or:'эсвэл', password:'Нууц үг', forgot:'Нууц үгээ мартсан', toSignup:'Шинээр бүртгүүлэх', toLogin:'Бүртгэлтэй юу? Нэвтрэх', loginSub:'Сэтгэгдэл үлдээх, мэдээ авахын тулд нэвтэрнэ үү.', signupSub:'Үнэгүй бүртгүүлээрэй.', resetSent:'Нууц үг сэргээх холбоосыг и-мэйлээр илгээлээ.', authErr:'И-мэйл эсвэл нууц үг буруу байна.', authErrUsed:'Энэ и-мэйлээр бүртгэл аль хэдийн байна. Нэвтэрнэ үү.', authErrWeak:'Нууц үг дор хаяж 6 тэмдэгт байх ёстой.', authErrEmail:'И-мэйлээ зөв оруулна уу.', authOff:'Нэвтрэх систем удахгүй нээгдэнэ.', login:'Нэвтрэх', signup:'Бүртгүүлэх', logout:'Гарах', admin:'Админ',
     membersKicker:'Гишүүдийн булан', membersTitle:'Манай гишүүд болоорой',
     membersPitch:'Үнэгүй бүртгүүлээд тоглоомд сэтгэгдэл үлдээх, шинэ мэдээ и-мэйлээр авах, зөвхөн гишүүдэд зориулсан контентыг бусдаас түрүүлж үзээрэй.',
     newsTitle:'Мэдээ, шинэчлэл', newsToggle:'Шинэ тоглоом, шинэ хувилбар гарахад и-мэйлээр мэдэгдэл авах', newsOn:'Та мэдээ авахаар бүртгэлтэй байна.', newsOff:'Та одоогоор мэдээ авахгүй байна.', newsExport:'Бүртгэлтэй хүмүүсийн жагсаалт татах (CSV)',
@@ -325,7 +351,7 @@ const TEXT = {
     formError:'Илгээхэд алдаа гарлаа. Дахин оролдох эсвэл и-мэйлээр илгээнэ үү.'
   },
   en: {
-    navGames:'Games', navMembers:'Members', login:'Log in', signup:'Sign up', logout:'Log out', admin:'Admin',
+    navGames:'Games', navMembers:'Members', google:'Continue with Google', or:'or', password:'Password', forgot:'Forgot password', toSignup:'Create an account', toLogin:'Have an account? Log in', loginSub:'Log in to comment and get news.', signupSub:'Sign up for free.', resetSent:'We emailed you a link to reset your password.', authErr:'Wrong email or password.', authErrUsed:'An account with this email already exists. Please log in.', authErrWeak:'Password must be at least 6 characters.', authErrEmail:'Please enter a valid email.', authOff:'Accounts are coming soon.', login:'Log in', signup:'Sign up', logout:'Log out', admin:'Admin',
     membersKicker:'Members’ corner', membersTitle:'Become a member',
     membersPitch:'Sign up for free to comment on our games, get news by email and see members-only content before anyone else.',
     newsTitle:'News & updates', newsToggle:'Email me when a new game or new version comes out', newsOn:'You are subscribed to news.', newsOff:'You are not subscribed right now.', newsExport:'Download subscriber list (CSV)',
@@ -466,68 +492,119 @@ document.getElementById('again').addEventListener('click', showForm);
 document.getElementById('apply-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target; const err = document.getElementById('form-error'); err.classList.add('hidden');
+  if (f.elements['bot-field'] && f.elements['bot-field'].value) return;
+  if (!f.reportValidity()) return;
   const sel = f.elements.role; const roleText = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
-  document.getElementById('answers-field').value = [...document.querySelectorAll('#job-questions textarea')].map((t) => t.dataset.q + '\n' + (t.value.trim() || '—')).join('\n\n');
-  const body = new URLSearchParams(new FormData(f)); body.set('role', roleText);
+  const answers = [...document.querySelectorAll('#job-questions textarea')].map((t) => t.dataset.q + '\n' + (t.value.trim() || '—')).join('\n\n');
+  const a = { name: f.elements.name.value, email: f.elements.email.value, phone: f.elements.phone.value, role: roleText, portfolio: f.elements.portfolio.value, about: f.elements.about.value, answers };
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
   try {
-    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
-    if (!r.ok) throw new Error(r.status);
+    if (!FB) throw new Error('offline');
+    await FB.addApplication(a);
     f.reset(); f.classList.add('hidden'); document.getElementById('thanks').classList.remove('hidden');
   } catch (x) { err.classList.remove('hidden'); }
+  btn.disabled = false;
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// ---------- Accounts (Netlify Identity) ----------
-const ID = window.netlifyIdentity;
+// ---------- Accounts (Firebase) ----------
+let FB = null;
 let user = null;
-const isAdmin = () => !!(user && user.app_metadata && (user.app_metadata.roles || []).includes('admin'));
-const displayName = () => user ? ((user.user_metadata && user.user_metadata.full_name) || user.email.split('@')[0]) : '';
-async function api(path, opts = {}) {
-  const headers = Object.assign({}, opts.headers || {});
-  if (user) { try { headers.Authorization = 'Bearer ' + await user.jwt(); } catch (e) {} }
-  if (opts.body && typeof opts.body !== 'string') { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(opts.body); }
-  return fetch('/.netlify/functions/' + path, Object.assign({}, opts, { headers }));
+const isAdmin = () => !!(FB && FB.isAdmin(user));
+const displayName = () => (FB && user ? FB.name(user) : '');
+
+const dlg = document.getElementById('auth-dlg');
+let authMode = 'login';
+function setAuthMode(m) {
+  authMode = m;
+  document.getElementById('auth-title').textContent = TEXT[lang][m === 'signup' ? 'signup' : 'login'];
+  document.getElementById('auth-sub').textContent = TEXT[lang][m === 'signup' ? 'signupSub' : 'loginSub'];
+  document.getElementById('auth-name-row').classList.toggle('hidden', m !== 'signup');
+  document.getElementById('auth-submit').textContent = TEXT[lang][m === 'signup' ? 'signup' : 'login'];
+  document.getElementById('auth-switch').textContent = TEXT[lang][m === 'signup' ? 'toLogin' : 'toSignup'];
+  document.getElementById('auth-forgot').classList.toggle('hidden', m === 'signup');
+  document.getElementById('auth-form').elements.pw.autocomplete = m === 'signup' ? 'new-password' : 'current-password';
+  document.getElementById('auth-msg').textContent = '';
 }
-function openAuth(tab) { if (ID) ID.open(tab); }
+function openAuth(mode) {
+  if (!FB) { alert(TEXT[lang].authOff); return; }
+  setAuthMode(mode === 'signup' ? 'signup' : 'login');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+}
+const authError = (e) => {
+  const c = (e && e.code) || '';
+  if (c.includes('email-already-in-use')) return TEXT[lang].authErrUsed;
+  if (c.includes('weak-password')) return TEXT[lang].authErrWeak;
+  if (c.includes('invalid-email')) return TEXT[lang].authErrEmail;
+  if (c.includes('popup-closed') || c.includes('cancelled-popup')) return '';
+  if (c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) return TEXT[lang].authErr;
+  return TEXT[lang].errGeneric;
+};
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-auth]'); if (b) openAuth(b.dataset.auth); });
+document.getElementById('auth-switch').onclick = () => setAuthMode(authMode === 'signup' ? 'login' : 'signup');
+document.getElementById('auth-google').onclick = async () => {
+  const m = document.getElementById('auth-msg'); m.textContent = '';
+  try { await FB.signInGoogle(); dlg.close(); } catch (e) { m.textContent = authError(e); }
+};
+document.getElementById('auth-forgot').onclick = async () => {
+  const f = document.getElementById('auth-form'); const m = document.getElementById('auth-msg');
+  if (!f.elements.email.value) { m.textContent = TEXT[lang].authErrEmail; f.elements.email.focus(); return; }
+  try { await FB.resetPassword(f.elements.email.value.trim()); m.textContent = TEXT[lang].resetSent; } catch (e) { m.textContent = authError(e); }
+};
+document.getElementById('auth-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target; const m = document.getElementById('auth-msg'); m.textContent = '';
+  const email = f.elements.email.value.trim(), pw = f.elements.pw.value;
+  if (!email) { m.textContent = TEXT[lang].authErrEmail; return; }
+  if (pw.length < 6) { m.textContent = TEXT[lang].authErrWeak; return; }
+  const b = document.getElementById('auth-submit'); b.disabled = true;
+  try {
+    if (authMode === 'signup') await FB.signUpEmail(f.elements.dname.value.trim(), email, pw); else await FB.signInEmail(email, pw);
+    f.reset(); dlg.close();
+    if (authMode === 'signup') onUser(FB.user);
+  } catch (x) { m.textContent = authError(x); }
+  b.disabled = false;
+});
 
 function renderAccount() {
   const box = document.getElementById('acct'); box.replaceChildren();
-  if (!ID) return;
+  if (!FB) return;
+  if (!dlg.open) setAuthMode(authMode);
   if (!user) {
     const b = el('button', 'acct-btn primary', TEXT[lang].login); b.type = 'button'; b.dataset.auth = 'login'; box.append(b); return;
   }
   if (isAdmin()) { const a = el('a', 'admin-link', TEXT[lang].admin); a.href = '/admin/'; box.append(a); }
-  const n = el('span', 'acct-name', displayName()); n.title = user.email; box.append(n);
-  const o = el('button', 'acct-btn', TEXT[lang].logout); o.type = 'button'; o.onclick = () => ID.logout(); box.append(o);
+  const n = el('span', 'acct-name', displayName()); n.title = user.email || ''; box.append(n);
+  const o = el('button', 'acct-btn', TEXT[lang].logout); o.type = 'button'; o.onclick = () => FB.signOut(); box.append(o);
   const f = document.getElementById('apply-form');
-  if (f && !f.elements.name.value) { f.elements.name.value = displayName(); f.elements.email.value = user.email; }
+  if (f && !f.elements.name.value) { f.elements.name.value = displayName(); f.elements.email.value = user.email || ''; }
 }
 
 // ---------- Comments ----------
 const commentCache = {};
 async function loadComments(slug) {
-  try { const r = await api('comments?game=' + encodeURIComponent(slug)); commentCache[slug] = r.ok ? (await r.json()).comments : []; }
-  catch (e) { commentCache[slug] = []; }
+  commentCache[slug] = commentCache[slug] || null;
+  try { commentCache[slug] = FB ? await FB.listComments(slug) : []; } catch (e) { commentCache[slug] = []; }
   renderComments();
 }
 function fmtDate(iso) { try { const d = new Date(iso); if (isNaN(d)) return ''; if (lang === 'mn') return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
+const loadingComments = new Set();
 function renderComments() {
   const host = document.getElementById('games-comments'); if (!host) return; host.replaceChildren();
+  if (!FB) return;
   data.games.filter((g) => g.slug).forEach((g) => {
     const wrap = el('div', 'comments panel');
     wrap.append(el('h3', null, TEXT[lang].commentsTitle + (data.games.length > 1 ? ' · ' + pick(g, 'title') : '')));
     if (user) {
       const f = el('form', 'c-form'); f.noValidate = true;
-      const lab = el('label'); const sr = el('span', 'hidden', TEXT[lang].commentsTitle); const ta = el('textarea'); ta.maxLength = 1000; ta.placeholder = TEXT[lang].commentPh; ta.required = true; lab.append(sr, ta);
+      const lab = el('label'); const sr = el('span', 'hidden', TEXT[lang].commentsTitle); const ta = el('textarea'); ta.maxLength = 1000; ta.placeholder = TEXT[lang].commentPh; lab.append(sr, ta);
       const row = el('div', 'row'); const msg = el('p', 'muted'); msg.setAttribute('role', 'status'); msg.style.fontSize = '14px';
       const btn = el('button', 'btn btn-primary', TEXT[lang].commentSend); btn.type = 'submit'; btn.style.minHeight = '44px';
       row.append(msg, btn); f.append(lab, row);
       f.onsubmit = async (e) => {
         e.preventDefault(); if (!ta.value.trim()) return; btn.disabled = true; msg.textContent = '';
-        const r = await api('comments', { method: 'POST', body: { game: g.slug, text: ta.value } }).catch(() => null);
-        btn.disabled = false;
-        if (r && r.ok) { const d = await r.json(); ta.value = ''; (commentCache[g.slug] = commentCache[g.slug] || []).unshift(d.comment); renderComments(); } else msg.textContent = r && r.status === 429 ? TEXT[lang].errSlow : TEXT[lang].errGeneric;
+        try { const c = await FB.addComment(g.slug, ta.value); ta.value = ''; (commentCache[g.slug] = commentCache[g.slug] || []).unshift(c); renderComments(); }
+        catch (x) { msg.textContent = TEXT[lang].errGeneric; btn.disabled = false; }
       };
       wrap.append(f);
     } else {
@@ -536,12 +613,12 @@ function renderComments() {
       row.append(p, b); wrap.append(row);
     }
     const list = commentCache[g.slug];
-    if (!list) { loadComments(g.slug); }
+    if (!list) { if (!loadingComments.has(g.slug)) { loadingComments.add(g.slug); loadComments(g.slug).finally(() => loadingComments.delete(g.slug)); } }
     else if (!list.length) wrap.append(el('p', 'muted', TEXT[lang].noComments));
     else list.forEach((c) => {
-      const it = el('div', 'c-item'); const h = el('div', 'c-head'); const t = el('time', null, fmtDate(c.at)); t.dateTime = c.at;
+      const it = el('div', 'c-item'); const h = el('div', 'c-head'); const t = el('time', null, fmtDate(c.at)); if (c.at) t.dateTime = c.at;
       h.append(el('b', null, c.name), t);
-      if (c.mine) { const d = el('button', 'c-del', TEXT[lang].del); d.type = 'button'; d.onclick = async () => { const r = await api('comments', { method: 'DELETE', body: { game: g.slug, id: c.id } }).catch(() => null); if (r && r.ok) { commentCache[g.slug] = (commentCache[g.slug] || []).filter((x) => x.id !== c.id); renderComments(); } }; h.append(d); }
+      if (c.mine) { const d = el('button', 'c-del', TEXT[lang].del); d.type = 'button'; d.onclick = async () => { try { await FB.deleteComment(c.id); commentCache[g.slug] = (commentCache[g.slug] || []).filter((x) => x.id !== c.id); renderComments(); } catch (e) {} }; h.append(d); }
       it.append(h, el('p', null, c.text)); wrap.append(it);
     });
     host.append(wrap);
@@ -551,9 +628,9 @@ function renderComments() {
 // ---------- Members ----------
 let membersData = null, subscribed = null;
 async function loadMembers() {
-  if (!user) return;
-  try { const r = await api('members'); membersData = r.ok ? await r.json() : { posts: [] }; } catch (e) { membersData = { posts: [] }; }
-  try { const r = await api('newsletter'); subscribed = r.ok ? (await r.json()).subscribed : false; } catch (e) { subscribed = false; }
+  if (!user || !FB) return;
+  try { membersData = await FB.getMembers(); } catch (e) { membersData = { posts: [] }; }
+  try { subscribed = await FB.getSub(); } catch (e) { subscribed = false; }
   renderMembers();
 }
 function renderMembers() {
@@ -562,28 +639,22 @@ function renderMembers() {
   if (!user) return;
   const tg = document.getElementById('news-toggle'); tg.checked = !!subscribed;
   document.getElementById('news-status').textContent = subscribed == null ? '' : TEXT[lang][subscribed ? 'newsOn' : 'newsOff'];
-  document.getElementById('news-export').classList.toggle('hidden', !isAdmin());
+  document.getElementById('news-export').classList.add('hidden');
   const box = document.getElementById('members-posts'); box.replaceChildren();
   const posts = (membersData && membersData.posts) || [];
   if (membersData && !posts.length) box.append(el('p', 'muted', TEXT[lang].postsEmpty));
   posts.forEach((p) => {
     const d = el('article', 'post panel'); const t = el('time', null, p.date ? fmtDate(p.date) : ''); if (p.date) t.dateTime = p.date;
     d.append(t, el('h3', null, pick(p, 'title')), el('p', null, pick(p, 'text')));
-    if (p.link) { const a = el('a', null, TEXT[lang].more + ' →'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; a.style.fontWeight = '600'; d.append(a); }
+    if (p.link && /^https?:\/\//i.test(p.link)) { const a = el('a', null, TEXT[lang].more + ' →'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; a.style.fontWeight = '600'; d.append(a); }
     box.append(d);
   });
 }
 document.getElementById('news-toggle').addEventListener('change', async (e) => {
   const on = e.target.checked; e.target.disabled = true;
-  const r = await api('newsletter', { method: 'POST', body: { on } }).catch(() => null);
+  try { await FB.setSub(on); subscribed = on; } catch (x) { e.target.checked = !on; }
   e.target.disabled = false;
-  if (r && r.ok) subscribed = on; else e.target.checked = !on;
   renderMembers();
-});
-document.getElementById('news-export').addEventListener('click', async (e) => {
-  e.preventDefault();
-  const r = await api('newsletter?export=1').catch(() => null); if (!r || !r.ok) return;
-  const url = URL.createObjectURL(await r.blob()); const a = el('a'); a.href = url; a.download = 'subscribers.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 function onUser(u) {
@@ -591,18 +662,23 @@ function onUser(u) {
   Object.keys(commentCache).forEach((k) => delete commentCache[k]);
   renderAccount(); renderComments(); renderMembers(); loadMembers();
 }
-if (ID) {
-  ID.on('init', onUser);
-  ID.on('login', (u) => { onUser(u); ID.close(); });
-  ID.on('logout', () => onUser(null));
-}
 
+// ---------- Boot ----------
 const load = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
-Promise.all([load('/content/games.json'), load('/content/about.json'), load('/content/jobs.json')]).then(([g, a, j]) => {
-  data.games = (g && g.games) || []; data.about = a; data.jobs = (j && j.jobs) || [];
-  applyLang();
-});
 applyLang(); route();
+Promise.all([load('/content/games.json'), load('/content/about.json'), load('/content/jobs.json')]).then(([g, a, j]) => {
+  if (!data.fromDb) { data.games = (g && g.games) || []; data.about = a; data.jobs = (j && j.jobs) || []; applyLang(); }
+});
+initFirebase(firebaseConfig, ADMIN_EMAILS).then(async (fb) => {
+  if (!fb) return;
+  FB = fb;
+  FB.onUser(onUser);
+  try {
+    const c = await FB.getContent();
+    if (c) { data.fromDb = true; data.games = c.games || []; data.about = c.about || null; data.jobs = c.jobs || []; Object.keys(commentCache).forEach((k) => delete commentCache[k]); applyLang(); }
+  } catch (e) {}
+  renderAccount(); renderComments();
+}).catch(() => {});
 
 </script>
 </body>

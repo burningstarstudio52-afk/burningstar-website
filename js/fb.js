@@ -1,0 +1,82 @@
+// Thin wrapper around Firebase Auth + Firestore used by the site and the admin page.
+const V = '13.5.1';
+const base = `https://www.gstatic.com/firebasejs/${V}/`;
+
+export async function initFirebase(config, adminEmails) {
+  if (!config) return null;
+  const [{ initializeApp }, A, F] = await Promise.all([
+    import(base + 'firebase-app.js'),
+    import(base + 'firebase-auth.js'),
+    import(base + 'firebase-firestore.js'),
+  ]);
+  const app = initializeApp(config);
+  const auth = A.getAuth(app);
+  const db = F.getFirestore(app);
+  const admins = (adminEmails || []).map((e) => e.toLowerCase());
+  let current = null;
+
+  const isAdmin = (u = current) => !!(u && u.email && u.emailVerified && admins.includes(u.email.toLowerCase()));
+  const name = (u = current) => (u ? (u.displayName || (u.email || '').split('@')[0] || 'User').slice(0, 60) : '');
+  const ts = (v) => (v && v.toDate ? v.toDate().toISOString() : v || null);
+
+  return {
+    get user() { return current; },
+    isAdmin, name,
+    onUser(cb) { return A.onAuthStateChanged(auth, (u) => { current = u; cb(u); }); },
+    signInGoogle() { return A.signInWithPopup(auth, new A.GoogleAuthProvider()); },
+    signInEmail(email, pw) { return A.signInWithEmailAndPassword(auth, email, pw); },
+    async signUpEmail(displayName, email, pw) {
+      const c = await A.createUserWithEmailAndPassword(auth, email, pw);
+      if (displayName) await A.updateProfile(c.user, { displayName });
+      try { await A.sendEmailVerification(c.user); } catch (e) {}
+      current = c.user; return c;
+    },
+    resetPassword(email) { return A.sendPasswordResetEmail(auth, email); },
+    signOut() { return A.signOut(auth); },
+
+    // public site content
+    async getContent() { const s = await F.getDoc(F.doc(db, 'site', 'content')); return s.exists() ? s.data() : null; },
+    saveContent(data) { return F.setDoc(F.doc(db, 'site', 'content'), { ...data, updatedAt: F.serverTimestamp() }); },
+    // members-only posts
+    async getMembers() { const s = await F.getDoc(F.doc(db, 'site', 'members')); return s.exists() ? s.data() : { posts: [] }; },
+    saveMembers(data) { return F.setDoc(F.doc(db, 'site', 'members'), { ...data, updatedAt: F.serverTimestamp() }); },
+
+    // comments
+    async listComments(game) {
+      const q = F.query(F.collection(db, 'comments'), F.where('game', '==', game), F.limit(300));
+      const s = await F.getDocs(q);
+      return s.docs.map((d) => ({ id: d.id, ...d.data(), at: ts(d.data().at) }))
+        .sort((a, b) => String(b.at).localeCompare(String(a.at)))
+        .map((c) => ({ ...c, mine: !!current && (c.uid === current.uid || isAdmin()) }));
+    },
+    async addComment(game, text) {
+      const c = { game, text: String(text).trim().slice(0, 1000), uid: current.uid, name: name(), at: F.serverTimestamp() };
+      const r = await F.addDoc(F.collection(db, 'comments'), c);
+      return { id: r.id, ...c, at: new Date().toISOString(), mine: true };
+    },
+    deleteComment(id) { return F.deleteDoc(F.doc(db, 'comments', id)); },
+
+    // newsletter
+    async getSub() { const s = await F.getDoc(F.doc(db, 'subscribers', current.uid)); return s.exists(); },
+    setSub(on) {
+      const ref = F.doc(db, 'subscribers', current.uid);
+      return on ? F.setDoc(ref, { name: name(), email: current.email || '', since: F.serverTimestamp() }) : F.deleteDoc(ref);
+    },
+    async listSubs() { const s = await F.getDocs(F.collection(db, 'subscribers')); return s.docs.map((d) => ({ id: d.id, ...d.data(), since: ts(d.data().since) })); },
+
+    // job applications
+    addApplication(a) {
+      const clip = (v, n) => String(v || '').slice(0, n);
+      return F.addDoc(F.collection(db, 'applications'), {
+        name: clip(a.name, 120), email: clip(a.email, 200), phone: clip(a.phone, 60), role: clip(a.role, 200),
+        portfolio: clip(a.portfolio, 500), about: clip(a.about, 5000), answers: clip(a.answers, 8000),
+        uid: current ? current.uid : null, at: F.serverTimestamp(),
+      });
+    },
+    async listApplications() {
+      const s = await F.getDocs(F.collection(db, 'applications'));
+      return s.docs.map((d) => ({ id: d.id, ...d.data(), at: ts(d.data().at) })).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    },
+    deleteApplication(id) { return F.deleteDoc(F.doc(db, 'applications', id)); },
+  };
+}

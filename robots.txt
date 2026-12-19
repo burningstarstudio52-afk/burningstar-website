@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://burningstar-website.netlify.app/sitemap.xml
+Sitemap: https://burningstar.pages.dev/sitemap.xml

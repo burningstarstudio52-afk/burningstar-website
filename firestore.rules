@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['burningstarstudio52@gmail.com'];
+    }
+
+    // Public site content (games, about, jobs) — anyone reads, only admin writes
+    match /site/content {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Members-only posts — signed-in users read, only admin writes
+    match /site/members {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Comments on games
+    match /comments/{id} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['game', 'text', 'uid', 'name', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.game is string && request.resource.data.game.size() <= 60
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.at == request.time;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update: if false;
+    }
+
+    // Newsletter subscriptions — one document per user
+    match /subscribers/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'since'])
+        && request.resource.data.email == request.auth.token.email;
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
+    // Job applications — anyone can send, only admin reads
+    match /applications/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'phone', 'role', 'portfolio', 'about', 'answers', 'uid', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.about.size() <= 5000 && request.resource.data.answers.size() <= 8000
+        && request.resource.data.at == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+  }
+}
