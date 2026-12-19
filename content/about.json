@@ -1,12 +1,32 @@
 {
   "title": "Од шиг асаж, тоглогчдын сэтгэлд хүрэх",
   "title_en": "Burning bright, reaching players’ hearts",
-  "body": "[Студи хэзээ, хэрхэн үүссэн, хэдэн хүнтэй баг вэ гэдгийг энд бичнэ.]\n\nБид монгол соёл, түүхээс санаа авсан, дэлхийн тоглогчдод зориулсан өвөрмөц тоглоом бүтээхийг зорьдог.",
-  "body_en": "[When and how the studio started, and how big the team is.]\n\nWe create original games inspired by Mongolian culture and history, made for players everywhere.",
+  "body": "Burning Star Studio нь 2026 оны 9-р сард үүсгэн байгуулагдсан. 2026 оны 12-р сарын 10-нд анхны тоглоом болох MISHEEL-ийг хөгжүүлж эхэлсэн бөгөөд ердөө 8 хоногийн дараа буюу 12-р сарын 18-нд анхны туршилтын хувилбараа гаргасан.\n\nБид монгол соёл, түүхээс санаа авсан, дэлхийн тоглогчдод зориулсан өвөрмөц тоглоом бүтээхийг зорьдог.",
+  "body_en": "Burning Star Studio was founded in September 2026. We began building our first game, MISHEEL, on December 10, 2026, and released its first playable test version just eight days later, on December 18.\n\nWe create original games inspired by Mongolian culture and history, made for players everywhere.",
   "values": [
-    { "title": "Бүтээлч сэтгэлгээ", "title_en": "Creativity", "text": "Шинэ санааг айлгүй туршдаг.", "text_en": "We test new ideas without fear." },
-    { "title": "Чанар", "title_en": "Quality", "text": "Тоглогчийн туршлага хамгийн чухал.", "text_en": "Player experience comes first." },
-    { "title": "Хамтын ажиллагаа", "title_en": "Teamwork", "text": "Нээлттэй, бие биенээ дэмждэг баг.", "text_en": "An open team that backs each other." },
-    { "title": "Өсөлт", "title_en": "Growth", "text": "Гишүүн бүр суралцаж, хөгждөг.", "text_en": "Everyone keeps learning and growing." }
+    {
+      "title": "Бүтээлч сэтгэлгээ",
+      "title_en": "Creativity",
+      "text": "Шинэ санааг айлгүй туршдаг.",
+      "text_en": "We test new ideas without fear."
+    },
+    {
+      "title": "Чанар",
+      "title_en": "Quality",
+      "text": "Тоглогчийн туршлага хамгийн чухал.",
+      "text_en": "Player experience comes first."
+    },
+    {
+      "title": "Хамтын ажиллагаа",
+      "title_en": "Teamwork",
+      "text": "Нээлттэй, бие биенээ дэмждэг баг.",
+      "text_en": "An open team that backs each other."
+    },
+    {
+      "title": "Өсөлт",
+      "title_en": "Growth",
+      "text": "Гишүүн бүр суралцаж, хөгждөг.",
+      "text_en": "Everyone keeps learning and growing."
+    }
   ]
 }
