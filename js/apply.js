@@ -72,6 +72,7 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
   const fields = (job && Array.isArray(job.form) && job.form.length) ? job.form : defaultForm(job);
   const state = {}; // id -> value (string | string[] | {list, other})
   const images = {}; // id -> [{name, url}]
+  if (user) { state.name = user.displayName || ''; state.email = user.email || ''; }
   const today = new Date();
   const formNo = 'BS-' + String(today.getFullYear()).slice(2) + String(today.getMonth() + 1).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
 
