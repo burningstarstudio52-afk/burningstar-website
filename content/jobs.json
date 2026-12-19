@@ -45,11 +45,11 @@
           "label": "Хүйс",
           "label_en": "Gender",
           "required": true,
-          "options": "Эрэгтэй | Male\nЭмэгтэй | Female\nХэлэхийг хүсэхгүй | Prefer not to say"
+          "options": "Эрэгтэй | Male\nЭмэгтэй | Female"
         },
         {
           "id": "address",
-          "type": "text",
+          "type": "location",
           "label": "Гэрийн хаяг",
           "label_en": "Home address",
           "required": true

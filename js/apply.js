@@ -1,3 +1,5 @@
+import { MN_PLACES } from './mongolia.js';
+
 // Paper-style application form. Renders a job's `form` field list (or a default form) and submits to Firestore.
 
 const T = {
@@ -11,6 +13,7 @@ const T = {
     thanksT: 'Баярлалаа!', thanks: 'Таны анкетыг хүлээн авлаа. Бид удахгүй тантай холбогдоно.', again: 'Шинэ анкет бөглөх',
     name: 'Овог, нэр', email: 'И-мэйл', phone: 'Утас', portfolio: 'Портфолио / CV холбоос', about: 'Өөрийнхөө тухай товч бичнэ үү',
     personal: 'Хувийн мэдээлэл', aboutYou: 'Таны тухай', extra: 'Нэмэлт асуулт', notFound: 'Энэ ажлын байр хаагдсан байна.',
+    region: 'Хот / Аймаг', district: 'Дүүрэг', soum: 'Сум', choose: '— Сонгоно уу —', detail: 'Дэлгэрэнгүй хаяг (хороо, баг, гудамж, байр)', aimagSuffix: 'аймаг', districtSuffix: 'дүүрэг', soumSuffix: 'сум',
   },
   en: {
     doc: 'JOB APPLICATION FORM', general: 'General application', position: 'Position', date: 'Date', no: 'Form No.',
@@ -22,6 +25,7 @@ const T = {
     thanksT: 'Thank you!', thanks: 'We received your application and will get back to you soon.', again: 'Fill in another form',
     name: 'Full name', email: 'Email', phone: 'Phone', portfolio: 'Portfolio / CV link', about: 'Tell us briefly about yourself',
     personal: 'Personal information', aboutYou: 'About you', extra: 'Extra questions', notFound: 'This position is closed.',
+    region: 'City / Province', district: 'District', soum: 'Soum', choose: '— Choose —', detail: 'Address details (khoroo, street, building)', aimagSuffix: 'Province', districtSuffix: 'District', soumSuffix: 'Soum',
   },
 };
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
@@ -44,7 +48,12 @@ const STATUS_FIELDS = [
   { id: 'status', type: 'radio', label: 'Та', label_en: 'You are', required: true, options: 'ЕБС-ийн ахлах ангийн сурагч | High school student\nОюутан | University student\nБусад | Other' },
   { id: 'status_other', type: 'text', label: 'Тодруулна уу', label_en: 'Please specify', dependsOn: 'status', dependsValue: 'Бусад' },
 ];
-function withStatus(list) {
+function withStatus(list0) {
+  const list = list0.map((f) => {
+    if (f.id === 'address' && f.type !== 'location') return { ...f, type: 'location' };
+    if (f.id === 'gender' && f.options) return { ...f, options: String(f.options).split('\n').filter((o) => !/Хэлэхийг хүсэхгүй|Prefer not/i.test(o)).join('\n') };
+    return f;
+  });
   if (list.some((f) => f.id === 'status')) return list;
   const out = [...list];
   let at = -1;
@@ -146,6 +155,25 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
         const inp = el('input', { id, type: f.type, value: state[f.id] || '', placeholder: L(f, 'placeholder', lang) || null, autocomplete: { name: 'name', email: 'email', phone: 'tel', address: 'street-address' }[f.id] || null, min: f.type === 'number' ? '10' : null, max: f.type === 'number' ? '99' : null, inputmode: f.type === 'number' ? 'numeric' : null });
         inp.oninput = () => { state[f.id] = inp.value; };
         wrap.append(el('label', { for: id }, label, reqMark), inp);
+      } else if (f.type === 'location') {
+        const v = state[f.id] = state[f.id] || { region: '', sub: '', detail: '' };
+        const isUB = v.region === 'ub';
+        const aim = MN_PLACES.aimags.find((a) => a.mn === v.region);
+        const sel1 = el('select', { id, class: 'pf-sel' }, el('option', { value: '' }, t.choose),
+          el('option', { value: 'ub', selected: isUB || null }, lang === 'en' ? 'Ulaanbaatar' : 'Улаанбаатар хот'),
+          el('optgroup', { label: lang === 'en' ? 'Provinces' : 'Аймгууд' }, ...MN_PLACES.aimags.map((a) => el('option', { value: a.mn, selected: v.region === a.mn || null }, lang === 'en' ? a.en : a.mn))));
+        sel1.onchange = () => { v.region = sel1.value; v.sub = ''; draw(false); focusField(f.id); };
+        const subs = isUB ? MN_PLACES.ub.districts.map((d) => [d.mn, lang === 'en' ? d.en : d.mn]) : aim ? aim.soums.map((x) => [x, x]) : [];
+        const sel2 = el('select', { id: id + '_sub', class: 'pf-sel', disabled: subs.length ? null : '' }, el('option', { value: '' }, t.choose), ...subs.map(([val, lab]) => el('option', { value: val, selected: v.sub === val || null }, lab)));
+        sel2.onchange = () => { v.sub = sel2.value; };
+        const det = el('input', { type: 'text', id: id + '_det', value: v.detail || '', placeholder: t.detail, autocomplete: 'street-address' });
+        det.oninput = () => { v.detail = det.value; };
+        wrap.classList.add('wide');
+        wrap.append(el('div', { class: 'lbl' }, label, reqMark),
+          el('div', { class: 'loc' },
+            el('label', { class: 'loc-part' }, el('span', {}, t.region), sel1),
+            el('label', { class: 'loc-part' }, el('span', {}, isUB ? t.district : t.soum), sel2)),
+          det);
       } else if (f.type === 'textarea') {
         const ta = el('textarea', { id, rows: '3', placeholder: L(f, 'placeholder', lang) || null }); ta.value = state[f.id] || '';
         ta.oninput = () => { state[f.id] = ta.value; };
@@ -209,7 +237,7 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
       fields.forEach((f) => {
         if (f.type === 'section' || !f.required || !visible(f)) return;
         const v = state[f.id];
-        const empty = f.type === 'images' ? !(images[f.id] || []).length : f.type === 'checkbox' ? !((v || []).length || (state[f.id + '__other'] || '').trim()) : !String(v || '').trim();
+        const empty = f.type === 'location' ? !(v && v.region && v.sub) : f.type === 'images' ? !(images[f.id] || []).length : f.type === 'checkbox' ? !((v || []).length || (state[f.id + '__other'] || '').trim()) : !String(v || '').trim();
         if (empty) bad.push(f.id);
         if (!empty && f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) bad.push(f.id);
       });
@@ -229,7 +257,13 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
         if (f.type === 'section') { answers.push({ q: '§ ' + L(f, 'label', lang), a: '' }); return; }
         if (!visible(f) || f.type === 'images') return;
         let v = state[f.id];
-        if (f.type === 'radio' || f.type === 'checkbox') {
+        if (f.type === 'location') {
+          const x = v || {};
+          if (x.region === 'ub') v = (lang === 'en' ? 'Ulaanbaatar, ' : 'Улаанбаатар хот, ') + (lang === 'en' ? ((MN_PLACES.ub.districts.find((d) => d.mn === x.sub) || {}).en || x.sub) + ' ' + t.districtSuffix : x.sub + ' ' + t.districtSuffix);
+          else if (x.region) { const a = MN_PLACES.aimags.find((q) => q.mn === x.region) || {}; v = (lang === 'en' ? (a.en || x.region) + ' ' + t.aimagSuffix : x.region + ' ' + t.aimagSuffix) + ', ' + x.sub + ' ' + t.soumSuffix; }
+          else v = '';
+          if (x.detail && x.detail.trim()) v += ', ' + x.detail.trim();
+        } else if (f.type === 'radio' || f.type === 'checkbox') {
           const map = Object.fromEntries(opts(f).map((o) => [o.mn, lang === 'en' ? o.en : o.mn]));
           v = [].concat(v || []).map((x) => map[x] || x);
           const o = (state[f.id + '__other'] || '').trim(); if (o) v.push(t.other + ': ' + o);

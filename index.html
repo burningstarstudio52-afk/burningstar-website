@@ -107,6 +107,12 @@ main{flex:1}
 .pf input:focus,.pf textarea:focus{outline:2px solid var(--accent-2);outline-offset:1px;border-color:transparent}
 .paper-tick:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;border-radius:6px}
 .ticks{display:flex;flex-wrap:wrap;gap:2px 22px}
+.loc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pf label.loc-part{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);font-weight:500}
+.pf-sel{width:100%;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid #3A3645;background:#0F0E14;color:#fff;font:inherit;font-size:16px}
+.pf-sel:disabled{opacity:.5}
+.pf.invalid .pf-sel{border-color:#C0504D}
+@media (max-width:640px){.loc{grid-template-columns:1fr}}
 .other{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim);margin-top:4px}
 .other input{flex:1;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #3A3645;background:#0F0E14;color:#fff;font:inherit}
 .req{color:#FF8A8A;text-decoration:none;margin-left:3px;font-weight:700}
