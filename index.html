@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burning Star Studio — Монголын тоглоом хөгжүүлэгч студи</title>
+<meta name="description" content="Burning Star Studio — Улаанбаатарт төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг студи. Our games, our story and open positions.">
+<meta property="og:title" content="Burning Star Studio">
+<meta property="og:description" content="Монголын тоглоом хөгжүүлэгч студи · Independent game studio from Mongolia">
+<meta property="og:image" content="/assets/logo.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+:root{--bg:#0B0A0F;--card:#15131B;--line:#26232F;--text:#EDEAF2;--muted:#B9B4C4;--dim:#A9A4B4;--accent:#3B9EFF;--accent-2:#7CC0FF;--on-accent:#06101C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent-2)}a:hover{color:#A9D4FF}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.display{font-family:Unbounded,sans-serif;color:#fff;margin:0}
+.kicker{margin:0;color:var(--accent-2);font-weight:600;letter-spacing:.14em;font-size:14px;text-transform:uppercase}
+header{position:sticky;top:0;z-index:10;background:rgba(11,10,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid #22202B}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.brand img{width:34px;height:40px;object-fit:contain}
+.brand span{font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.menu a{min-height:44px;display:inline-flex;align-items:center;color:#C9C5D3;text-decoration:none;font-weight:500;border-bottom:2px solid transparent}
+.menu a[aria-current="page"]{color:#fff;border-bottom-color:var(--accent)}
+.lang{display:flex;border:1px solid #3A3645;border-radius:999px;padding:3px}
+.lang button{min-height:36px;min-width:44px;border:none;border-radius:999px;background:transparent;color:#C9C5D3;font-weight:700;font-size:13px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+main{flex:1}
+.page{display:none}.page.active{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;font-weight:600;text-decoration:none;cursor:pointer;border:none;font-size:16px}
+.btn-primary{background:var(--accent);color:var(--on-accent)}.btn-primary:hover{background:#62B3FF;color:var(--on-accent)}
+.btn-ghost{border:1px solid #4A4556;color:#fff;background:transparent}.btn-ghost:hover{color:#fff;border-color:#7A7488}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid #22202B}
+.hero-glow{position:absolute;right:-60px;top:20px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(59,158,255,.35) 0%,rgba(59,158,255,.08) 45%,rgba(11,10,15,0) 70%);pointer-events:none}
+.hero-inner{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:104px;padding-bottom:104px}
+.hero-text{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.hero h1{font-weight:800;font-size:clamp(40px,6vw,76px);line-height:1.05;max-width:900px}
+.hero-sub{margin:0;font-size:19px;color:var(--muted);max-width:620px}
+.hero-logo{flex:1 1 280px;width:100%;max-width:340px;height:auto;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.section{padding-top:96px;padding-bottom:112px}
+.section h2{font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.15}
+.tile{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px;color:var(--text);text-decoration:none;transition:border-color .2s}
+.tile:hover{border-color:#3B5A80;color:var(--text)}
+.tile strong{font-family:Unbounded,sans-serif;font-weight:700;font-size:24px;color:#fff;line-height:1.2}
+.tile span.t{color:var(--dim);font-size:15px;line-height:1.55}
+.tile span.c{margin-top:8px;color:var(--accent-2);font-weight:600}
+.game{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.cover{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#10203A}
+.cover-empty{display:flex;align-items:center;justify-content:center}
+.cover-empty img{width:64px;opacity:.35}
+.game-body{padding:24px;display:flex;flex-direction:column;gap:10px}
+.game h3{font-family:Unbounded,sans-serif;font-weight:700;font-size:22px;color:#fff;margin:0}
+.game p{margin:0;color:var(--muted);white-space:pre-line}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#13243A;color:#A9D4FF}
+.tag.rel{background:#1E2630;color:#9CC7F0}.tag.soon{background:#2E2416;color:#F2D08A}
+.about{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.about-text{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.about-text p{margin:0;color:var(--muted);font-size:17px;white-space:pre-line}
+.values{flex:1 1 380px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.value{background:#1A1722;border:1px solid #2A2633;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.value h3{margin:0;font-size:17px;font-weight:600;color:#fff}.value p{margin:0;font-size:14px;color:var(--dim);line-height:1.5}
+.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.job-info{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.job h3{margin:0;font-size:20px;font-weight:600;color:#fff}.job p{margin:0;color:var(--dim);font-size:15px}
+.job .tag{background:#22202B;color:#C9C5D3}
+.btn-outline{min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--accent);color:var(--accent-2);background:transparent;font-weight:600;cursor:pointer;font-size:15px}
+.apply{background:linear-gradient(160deg,#0E1828 0%,#15131B 60%);border:1px solid #1E3350;border-radius:24px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:48px}
+.apply-intro{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.apply-intro h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2}
+.apply-intro p{margin:0;color:var(--muted)}
+form{flex:2 1 480px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#DCD8E4}
+.full{grid-column:1/-1}
+input,select,textarea{font:inherit;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid #3A3645;background:#0F0E14;color:#fff}
+textarea{padding:12px 14px;resize:vertical}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.form-foot p{margin:0;font-size:13px;color:#9A95A6}
+.thanks{flex:2 1 480px;background:#15201A;border:1px solid #2E5A40;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.thanks h3{margin:0;font-size:22px;color:#fff}.thanks p{margin:0;color:#B9D4C4}
+.hidden{display:none!important}
+footer{border-top:1px solid #22202B}
+footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:#9A95A6;font-size:14px}
+@media (max-width:640px){form{grid-template-columns:1fr}.values{grid-template-columns:1fr}.menu{gap:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="#/"><img src="/assets/logo.png" alt=""><span>BURNING STAR</span></a>
+<div class="menu">
+<a href="#/games" data-page="games" data-i18n="navGames">Тоглоомууд</a>
+<a href="#/about" data-page="about" data-i18n="navAbout">Бидний тухай</a>
+<a href="#/careers" data-page="careers" data-i18n="navCareers">Ажлын байр</a>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-lang="mn" aria-pressed="true">MN</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+</div>
+</nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="page active" id="page-home">
+<div class="hero">
+<div class="hero-glow" aria-hidden="true"></div>
+<div class="wrap hero-inner">
+<div class="hero-text">
+<p class="kicker" data-i18n="heroKicker"></p>
+<h1 class="display" data-i18n="heroTitle"></h1>
+<p class="hero-sub" data-i18n="heroSub"></p>
+<div class="row">
+<a class="btn btn-primary" href="#/games" data-i18n="heroCta1"></a>
+<a class="btn btn-ghost" href="#/careers" data-i18n="heroCta2"></a>
+</div>
+</div>
+<img class="hero-logo" src="/assets/logo.png" alt="Burning Star Studio logo">
+</div>
+</div>
+<div class="wrap section">
+<div class="grid">
+<a class="tile" href="#/games"><span class="kicker" data-i18n="gamesKicker"></span><strong data-i18n="gamesTitle"></strong><span class="t" data-i18n="tileGames"></span><span class="c"><span data-i18n="open"></span> →</span></a>
+<a class="tile" href="#/about"><span class="kicker" data-i18n="aboutKicker"></span><strong data-i18n="navAbout"></strong><span class="t" data-i18n="tileAbout"></span><span class="c"><span data-i18n="open"></span> →</span></a>
+<a class="tile" href="#/careers"><span class="kicker" data-i18n="jobsKicker"></span><strong data-i18n="jobsTitle"></strong><span class="t" data-i18n="tileJobs"></span><span class="c"><span data-i18n="open"></span> →</span></a>
+</div>
+</div>
+</section>
+
+<!-- GAMES -->
+<section class="page" id="page-games">
+<div class="wrap section">
+<p class="kicker" data-i18n="gamesKicker" style="margin-bottom:12px"></p>
+<h2 class="display" data-i18n="gamesTitle" style="margin-bottom:48px"></h2>
+<div class="grid" id="games-list"></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="page-about">
+<div class="wrap section about">
+<div class="about-text">
+<p class="kicker" data-i18n="aboutKicker"></p>
+<h2 class="display" id="about-title"></h2>
+<p id="about-body"></p>
+</div>
+<div class="values" id="values-list"></div>
+</div>
+</section>
+
+<!-- CAREERS -->
+<section class="page" id="page-careers">
+<div class="wrap section" style="padding-bottom:56px">
+<p class="kicker" data-i18n="jobsKicker" style="margin-bottom:12px"></p>
+<h2 class="display" data-i18n="jobsTitle" style="margin-bottom:16px"></h2>
+<p data-i18n="jobsSub" style="margin:0 0 40px;color:var(--muted);font-size:17px;max-width:640px"></p>
+<div id="jobs-list" style="display:flex;flex-direction:column;gap:16px"></div>
+</div>
+<div class="wrap" style="padding-bottom:112px" id="apply">
+<div class="apply">
+<div class="apply-intro">
+<h2 class="display" data-i18n="formTitle"></h2>
+<p data-i18n="formSub"></p>
+<p><span data-i18n="formMail"></span> <a href="mailto:jobs@burningstar.mn">jobs@burningstar.mn</a></p>
+</div>
+<form name="apply" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="apply-form">
+<input type="hidden" name="form-name" value="apply">
+<p class="hidden"><label>Don’t fill this out: <input name="bot-field"></label></p>
+<label><span data-i18n="fName"></span><input required name="name" autocomplete="name"></label>
+<label><span data-i18n="fEmail"></span><input required type="email" name="email" autocomplete="email"></label>
+<label><span data-i18n="fPhone"></span><input type="tel" name="phone" autocomplete="tel"></label>
+<label><span data-i18n="fRole"></span><select name="role" id="role-select"></select></label>
+<label class="full"><span data-i18n="fPortfolio"></span><input type="url" name="portfolio" placeholder="https://"></label>
+<label class="full"><span data-i18n="fAbout"></span><textarea name="about" rows="5"></textarea></label>
+<div class="form-foot"><p data-i18n="fNote"></p><button class="btn btn-primary" type="submit" data-i18n="send"></button></div>
+</form>
+<div class="thanks hidden" id="thanks" role="status">
+<h3 data-i18n="thanksTitle"></h3>
+<p data-i18n="thanksText"></p>
+<button type="button" class="btn btn-ghost" id="again" style="align-self:flex-start;min-height:44px" data-i18n="again"></button>
+</div>
+<p class="hidden" id="form-error" role="alert" style="color:#FFB4B4" data-i18n="formError"></p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© <span id="year">2026</span> Burning Star Studio · <span data-i18n="location"></span></span>
+<span>hello@burningstar.mn · [Facebook] · [Instagram] · [Discord]</span>
+</div>
+</footer>
+
+<script>
+const TEXT = {
+  mn: {
+    navGames:'Тоглоомууд', navAbout:'Бидний тухай', navCareers:'Ажлын байр', open:'Нээх',
+    heroKicker:'Монголын тоглоом хөгжүүлэгч студи', heroTitle:'Бид дэлхийд гэрэлтэх тоглоомуудыг бүтээдэг',
+    heroSub:'Burning Star Studio бол Улаанбаатарт төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг бүтээлч баг юм.',
+    heroCta1:'Тоглоомууд үзэх', heroCta2:'Манай багт нэгдэх',
+    gamesKicker:'Бидний бүтээл', gamesTitle:'Манай тоглоомууд', released:'Гарсан', soon:'Удахгүй', more:'Дэлгэрэнгүй',
+    tileGames:'Манай гаргасан болон хөгжүүлж буй тоглоомуудтай танилцаарай.', tileAbout:'Студийн түүх, баг болон бидний үнэт зүйлс.', tileJobs:'Нээлттэй ажлын байрууд болон анкет илгээх.',
+    aboutKicker:'Бидний тухай', jobsKicker:'Ажлын байр', jobsTitle:'Манай багт нэгдээрэй',
+    jobsSub:'Бид тоглоомд дуртай, авьяаслаг хүмүүсийг хайж байна. Нээлттэй ажлын байрнуудтай танилцана уу.',
+    location:'Улаанбаатар', applyBtn:'Анкет илгээх', formTitle:'Өөрийгөө танилцуулаарай',
+    formSub:'Зарлагдсан ажлын байр байхгүй байсан ч та өөрийн танилцуулга, портфолиогоо илгээж болно. Бид бүх анкетыг уншдаг.',
+    formMail:'Эсвэл и-мэйлээр:', fName:'Овог нэр', fEmail:'И-мэйл', fPhone:'Утас', fRole:'Сонирхож буй ажлын байр',
+    fPortfolio:'Портфолио / CV холбоос', fAbout:'Өөрийн тухай товч', openRole:'Бусад / Ерөнхий анкет',
+    fNote:'Таны мэдээллийг зөвхөн сонгон шалгаруулалтад ашиглана.', send:'Илгээх',
+    thanksTitle:'Баярлалаа!', thanksText:'Таны анкетыг хүлээн авлаа. Бид удахгүй тантай холбогдоно.', again:'Дахин илгээх',
+    formError:'Илгээхэд алдаа гарлаа. Дахин оролдох эсвэл и-мэйлээр илгээнэ үү.'
+  },
+  en: {
+    navGames:'Games', navAbout:'About', navCareers:'Careers', open:'Open',
+    heroKicker:'Independent game studio from Mongolia', heroTitle:'We make games that shine across the world',
+    heroSub:'Burning Star Studio is a creative team based in Ulaanbaatar, building games for PC and mobile.',
+    heroCta1:'See our games', heroCta2:'Join the team',
+    gamesKicker:'Our work', gamesTitle:'Our games', released:'Released', soon:'Coming soon', more:'Learn more',
+    tileGames:'Explore the games we have released and are building now.', tileAbout:'Our story, our team and what we value.', tileJobs:'Open positions and a place to send your application.',
+    aboutKicker:'About us', jobsKicker:'Careers', jobsTitle:'Join our team',
+    jobsSub:'We are looking for talented people who love games. Take a look at our open positions.',
+    location:'Ulaanbaatar', applyBtn:'Apply', formTitle:'Introduce yourself',
+    formSub:'Even if there is no open role for you, send us your introduction and portfolio. We read every application.',
+    formMail:'Or by email:', fName:'Full name', fEmail:'Email', fPhone:'Phone', fRole:'Position of interest',
+    fPortfolio:'Portfolio / CV link', fAbout:'A short note about you', openRole:'Other / General application',
+    fNote:'Your details are only used for hiring.', send:'Send',
+    thanksTitle:'Thank you!', thanksText:'We received your application and will get back to you soon.', again:'Send another',
+    formError:'Something went wrong. Please try again or apply by email.'
+  }
+};
+
+let lang = 'mn';
+try { lang = localStorage.getItem('lang') || 'mn'; } catch (e) {}
+const data = { games: [], about: null, jobs: [] };
+const pick = (o, k) => (lang === 'en' && o[k + '_en']) ? o[k + '_en'] : (o[k] || '');
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+
+function renderGames() {
+  const box = document.getElementById('games-list'); box.replaceChildren();
+  data.games.forEach((g) => {
+    const card = el('article', 'game');
+    if (g.cover) { const img = el('img', 'cover'); img.src = g.cover; img.alt = pick(g, 'title'); img.loading = 'lazy'; card.append(img); }
+    else { const ph = el('div', 'cover cover-empty'); const i = el('img'); i.src = '/assets/logo.png'; i.alt = ''; ph.append(i); card.append(ph); }
+    const body = el('div', 'game-body');
+    const tags = el('div', 'row'); tags.style.gap = '8px';
+    if (g.platforms) tags.append(el('span', 'tag', g.platforms));
+    tags.append(el('span', 'tag ' + (g.status === 'soon' ? 'soon' : 'rel'), TEXT[lang][g.status === 'soon' ? 'soon' : 'released']));
+    body.append(tags, el('h3', null, pick(g, 'title')), el('p', null, pick(g, 'description')));
+    if (g.link) { const a = el('a', null, TEXT[lang].more + ' →'); a.href = g.link; a.target = '_blank'; a.rel = 'noopener'; a.style.fontWeight = '600'; a.style.textDecoration = 'none'; body.append(a); }
+    card.append(body); box.append(card);
+  });
+}
+function renderAbout() {
+  const a = data.about; if (!a) return;
+  document.getElementById('about-title').textContent = pick(a, 'title');
+  document.getElementById('about-body').textContent = pick(a, 'body');
+  const box = document.getElementById('values-list'); box.replaceChildren();
+  (a.values || []).forEach((v) => { const d = el('div', 'value'); d.append(el('h3', null, pick(v, 'title')), el('p', null, pick(v, 'text'))); box.append(d); });
+}
+function renderJobs() {
+  const box = document.getElementById('jobs-list'); box.replaceChildren();
+  const sel = document.getElementById('role-select'); const cur = sel.value; sel.replaceChildren();
+  data.jobs.forEach((j, i) => {
+    const row = el('div', 'job'); const info = el('div', 'job-info');
+    const tags = el('div', 'row'); tags.style.gap = '8px'; tags.style.marginTop = '6px';
+    if (pick(j, 'type')) tags.append(el('span', 'tag', pick(j, 'type')));
+    tags.append(el('span', 'tag', TEXT[lang].location));
+    info.append(el('h3', null, pick(j, 'title')), el('p', null, pick(j, 'description')), tags);
+    const b = el('button', 'btn-outline', TEXT[lang].applyBtn); b.type = 'button';
+    b.onclick = () => { sel.value = 'job-' + i; showForm(); document.getElementById('apply').scrollIntoView(); };
+    row.append(info, b); box.append(row);
+    const o = el('option', null, pick(j, 'title')); o.value = 'job-' + i; sel.append(o);
+  });
+  const o = el('option', null, TEXT[lang].openRole); o.value = 'open'; sel.append(o);
+  if (cur) sel.value = cur;
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = TEXT[lang][n.dataset.i18n]; });
+  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  renderGames(); renderAbout(); renderJobs();
+}
+function route() {
+  const p = (location.hash.replace(/^#\/?/, '') || 'home').split('/')[0];
+  const page = ['home', 'games', 'about', 'careers'].includes(p) ? p : 'home';
+  document.querySelectorAll('.page').forEach((s) => s.classList.toggle('active', s.id === 'page-' + page));
+  document.querySelectorAll('.menu a[data-page]').forEach((a) => { if (a.dataset.page === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+}
+function showForm() { document.getElementById('apply-form').classList.remove('hidden'); document.getElementById('thanks').classList.add('hidden'); }
+
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (e) {} applyLang(); }));
+window.addEventListener('hashchange', route);
+document.getElementById('again').addEventListener('click', showForm);
+document.getElementById('apply-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target; const err = document.getElementById('form-error'); err.classList.add('hidden');
+  const sel = f.role; const roleText = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+  const body = new URLSearchParams(new FormData(f)); body.set('role', roleText);
+  try {
+    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+    if (!r.ok) throw new Error(r.status);
+    f.reset(); f.classList.add('hidden'); document.getElementById('thanks').classList.remove('hidden');
+  } catch (x) { err.classList.remove('hidden'); }
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const load = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
+Promise.all([load('/content/games.json'), load('/content/about.json'), load('/content/jobs.json')]).then(([g, a, j]) => {
+  data.games = (g && g.games) || []; data.about = a; data.jobs = (j && j.jobs) || [];
+  applyLang();
+});
+applyLang(); route();
+
+// Admin invite / password links land on the home page: send them to /admin
+if (window.netlifyIdentity) {
+  window.netlifyIdentity.on('init', (user) => {
+    if (!user) window.netlifyIdentity.on('login', () => { document.location.href = '/admin/'; });
+  });
+}
+</script>
+</body>
+</html>

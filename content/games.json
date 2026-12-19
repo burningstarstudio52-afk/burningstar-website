@@ -1,0 +1,34 @@
+{
+  "games": [
+    {
+      "title": "[Тоглоом 1]",
+      "title_en": "[Game 1]",
+      "description": "[Тоглоомын товч тайлбар: төрөл, түүх, онцлог.]",
+      "description_en": "[Short game description: genre, story, key features.]",
+      "platforms": "PC · Steam",
+      "status": "released",
+      "cover": "",
+      "link": ""
+    },
+    {
+      "title": "[Тоглоом 2]",
+      "title_en": "[Game 2]",
+      "description": "[Тоглоомын товч тайлбар: төрөл, түүх, онцлог.]",
+      "description_en": "[Short game description: genre, story, key features.]",
+      "platforms": "iOS · Android",
+      "status": "released",
+      "cover": "",
+      "link": ""
+    },
+    {
+      "title": "[Тоглоом 3]",
+      "title_en": "[Game 3]",
+      "description": "[Тоглоомын товч тайлбар: төрөл, түүх, онцлог.]",
+      "description_en": "[Short game description: genre, story, key features.]",
+      "platforms": "PC · Console",
+      "status": "soon",
+      "cover": "",
+      "link": ""
+    }
+  ]
+}

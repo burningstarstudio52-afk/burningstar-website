@@ -1,0 +1,12 @@
+{
+  "title": "Од шиг асаж, тоглогчдын сэтгэлд хүрэх",
+  "title_en": "Burning bright, reaching players’ hearts",
+  "body": "[Студи хэзээ, хэрхэн үүссэн, хэдэн хүнтэй баг вэ гэдгийг энд бичнэ.]\n\nБид монгол соёл, түүхээс санаа авсан, дэлхийн тоглогчдод зориулсан өвөрмөц тоглоом бүтээхийг зорьдог.",
+  "body_en": "[When and how the studio started, and how big the team is.]\n\nWe create original games inspired by Mongolian culture and history, made for players everywhere.",
+  "values": [
+    { "title": "Бүтээлч сэтгэлгээ", "title_en": "Creativity", "text": "Шинэ санааг айлгүй туршдаг.", "text_en": "We test new ideas without fear." },
+    { "title": "Чанар", "title_en": "Quality", "text": "Тоглогчийн туршлага хамгийн чухал.", "text_en": "Player experience comes first." },
+    { "title": "Хамтын ажиллагаа", "title_en": "Teamwork", "text": "Нээлттэй, бие биенээ дэмждэг баг.", "text_en": "An open team that backs each other." },
+    { "title": "Өсөлт", "title_en": "Growth", "text": "Гишүүн бүр суралцаж, хөгждөг.", "text_en": "Everyone keeps learning and growing." }
+  ]
+}
