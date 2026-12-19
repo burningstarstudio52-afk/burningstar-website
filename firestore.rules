@@ -45,7 +45,7 @@ service cloud.firestore {
       allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
     }
 
-    // Job applications — anyone can send, only admin reads
+    // Job applications — anyone can send; admin reads all, applicants read their own
     match /applications/{id} {
       allow create: if request.resource.data.keys().hasOnly(['job', 'jobId', 'lang', 'formNo', 'name', 'email', 'answers', 'files', 'uid', 'at'])
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
@@ -53,9 +53,12 @@ service cloud.firestore {
         && request.resource.data.job is string && request.resource.data.job.size() <= 200
         && request.resource.data.answers is list && request.resource.data.answers.size() <= 80
         && request.resource.data.files is int && request.resource.data.files <= 10
+        && (request.resource.data.uid == null || (signedIn() && request.resource.data.uid == request.auth.uid))
         && request.resource.data.at == request.time;
-      allow read, delete: if isAdmin();
-      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'statusAt']);
+      // the applicant (signed in) can see their own applications and the studio's answer
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow delete: if isAdmin();
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'statusAt', 'statusRole']);
     }
 
     // Feedback, donation notes and partnership proposals — anyone can send, only admin reads

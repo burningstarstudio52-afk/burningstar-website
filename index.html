@@ -238,6 +238,13 @@ dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
 .job-info{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:6px}
 .job h3{margin:0;font-size:20px;font-weight:600;color:#fff}.job p{margin:0;color:var(--dim);font-size:15px}
 .job .tag{background:#22202B;color:#C9C5D3}
+#my-apps{margin:0 0 40px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px}
+#my-apps h3{margin:0 0 4px;font-size:18px;color:#fff}#my-apps>p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.myapp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.myapp .mj{flex:1 1 220px;min-width:0}.myapp .mj b{display:block;color:#fff;font-size:16px}.myapp .mj span{color:var(--muted);font-size:13px}
+.st{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;background:#22202B;color:#C9C5D3}
+.st.stage1{background:#14263F;color:#8EC1FF}.st.hired{background:#14301F;color:#7FE0A3}
+.myapp .msg{flex-basis:100%;margin:0;color:var(--dim);font-size:15px}
 .btn-outline{min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--accent);color:var(--accent-2);background:transparent;font-weight:600;cursor:pointer;font-size:15px}
 .apply{background:linear-gradient(160deg,#0E1828 0%,#15131B 60%);border:1px solid #1E3350;border-radius:24px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:48px}
 .apply-intro{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
@@ -369,6 +376,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <p class="kicker" data-i18n="jobsKicker" style="margin-bottom:12px"></p>
 <h2 class="display" data-i18n="jobsTitle" style="margin-bottom:16px"></h2>
 <p data-i18n="jobsSub" style="margin:0 0 40px;color:var(--muted);font-size:17px;max-width:640px"></p>
+<div id="my-apps" hidden></div>
 <div id="jobs-list" style="display:flex;flex-direction:column;gap:16px"></div>
 </div>
 <div class="wrap" style="padding-bottom:112px">
@@ -431,6 +439,7 @@ const TEXT = {
     gamesKicker:'Бидний бүтээл', gamesTitle:'Манай тоглоомууд', released:'Гарсан', soon:'Удахгүй', demo:'Демо', more:'Дэлгэрэнгүй', play:'itch.io дээр тоглох', trailer:'Трэйлер удахгүй',
     tileGames:'Манай гаргасан болон хөгжүүлж буй тоглоомуудтай танилцаарай.', tileAbout:'Студийн түүх, баг болон бидний үнэт зүйлс.', tileJobs:'Манай багт нэгдэх хүсэлтэй бол өөрийгөө танилцуулаарай.',
     aboutKicker:'Бидний тухай', jobsKicker:'Ажлын байр', jobsTitle:'Манай багт нэгдээрэй',
+    myAppsT:'Миний анкетууд', myAppsSub:'Таны илгээсэн анкетын хариу энд харагдана. Дэлгэрэнгүйг Gmail рүү тань илгээнэ.', stNew:'Хянагдаж байна', stStage1:'1-р шатанд тэнцсэн', stHired:'Сонгогдсон', msgNew:'Анкетыг тань хүлээн авсан. Удахгүй хариу өгнө.', msgStage1:'Баяр хүргэе! Та 1-р шатанд тэнцлээ. Дараагийн шатны мэдээллийг Gmail рүү тань илгээнэ.', msgHired:'Баяр хүргэе! Та манай {role} боллоо. Бусад мэдээллийг Gmail рүү тань илгээнэ.', sentOn:'Илгээсэн', generalApp:'Ерөнхий анкет',
     jobsSub:'Бид тоглоомд дуртай, авьяаслаг хүмүүстэй хамтран ажиллахыг үргэлж хүсдэг.', noJobs:'Одоогоор нээлттэй ажлын байр байхгүй байна. Гэхдээ та доорх маягтаар өөрийгөө танилцуулж болно — шинэ ажлын байр нээгдэхэд бид тантай холбогдоно.',
     location:'Улаанбаатар', applyBtn:'Анкет бөглөх', generalBtn:'Ерөнхий анкет бөглөх', details:'Дэлгэрэнгүй', less:'Хураах', duties:'Гүйцэтгэх үүрэг', reqs:'Тавигдах шаардлага', deadline:'Хүлээн авах эцсийн хугацаа', extraQ:'Энэ ажлын байрны нэмэлт асуулт', formTitle:'Өөрийгөө танилцуулаарай',
     formSub:'Зарлагдсан ажлын байр байхгүй байсан ч та өөрийн танилцуулга, портфолиогоо илгээж болно. Бид бүх анкетыг уншдаг.',
@@ -452,6 +461,7 @@ const TEXT = {
     gamesKicker:'Our work', gamesTitle:'Our games', released:'Released', soon:'Coming soon', demo:'Demo', more:'Learn more', play:'Play on itch.io', trailer:'Trailer coming soon',
     tileGames:'Explore the games we have released and are building now.', tileAbout:'Our story, our team and what we value.', tileJobs:'Want to join the team? Introduce yourself.',
     aboutKicker:'About us', jobsKicker:'Careers', jobsTitle:'Join our team',
+    myAppsT:'My applications', myAppsSub:'Answers to the applications you sent appear here. Details are sent to your Gmail.', stNew:'Under review', stStage1:'Passed stage 1', stHired:'Selected', msgNew:'We received your application and will reply soon.', msgStage1:'Congratulations! You passed the first stage. We will email you about the next step.', msgHired:'Congratulations! You are now our {role}. We will email you the details.', sentOn:'Sent', generalApp:'General application',
     jobsSub:'We are always glad to meet talented people who love games.', noJobs:'There are no open positions right now. You can still introduce yourself with the form below — we will reach out when a role opens up.',
     location:'Ulaanbaatar', applyBtn:'Apply', generalBtn:'Fill in a general application', details:'Details', less:'Show less', duties:'Responsibilities', reqs:'Requirements', deadline:'Apply by', extraQ:'Questions for this role', formTitle:'Introduce yourself',
     formSub:'Even if there is no open role for you, send us your introduction and portfolio. We read every application.',
@@ -512,6 +522,28 @@ function renderAbout() {
 const openJobs = () => data.jobs.filter((j) => j.open !== false);
 const lines = (v) => String(v || '').split('\n').map((x) => x.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
 const openDetails = new Set();
+let myApps = null;
+async function loadMyApps(quiet) {
+  if (!quiet) { myApps = null; renderMyApps(); }
+  if (!FB || !user || !FB.listMyApplications) return;
+  try { myApps = await FB.listMyApplications(); } catch (e) { myApps = []; }
+  renderMyApps();
+}
+function renderMyApps() {
+  const box = document.getElementById('my-apps'); if (!box) return;
+  const T = TEXT[lang];
+  if (!user || !myApps || !myApps.length) { box.hidden = true; box.replaceChildren(); return; }
+  box.hidden = false; box.replaceChildren(el('h3', null, T.myAppsT), el('p', null, T.myAppsSub));
+  myApps.forEach((a) => {
+    const row = el('div', 'myapp'), info = el('div', 'mj');
+    info.append(el('b', null, a.job || T.generalApp), el('span', null, T.sentOn + ': ' + (a.at ? (() => { const d = new Date(a.at); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); })() : '') + (a.formNo ? ' · ' + a.formNo : '')));
+    const k = a.status === 'hired' ? 'hired' : a.status === 'stage1' ? 'stage1' : 'new';
+    const pill = el('span', 'st ' + k, (k === 'new' ? '⏳ ' : '✓ ') + (k === 'hired' ? T.stHired : k === 'stage1' ? T.stStage1 : T.stNew));
+    const msg = (k === 'hired' ? T.msgHired : k === 'stage1' ? T.msgStage1 : T.msgNew).replace('{role}', a.statusRole || a.job || '');
+    row.append(info, pill, el('p', 'msg', msg)); box.append(row);
+  });
+}
+
 function renderJobs() {
   const box = document.getElementById('jobs-list'); box.replaceChildren();
   const jobs = openJobs();
@@ -547,7 +579,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = TEXT[lang][n.dataset.i18n]; });
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  renderGames(); renderAbout(); renderJobs(); renderAccount(); renderComments(); renderMembers();
+  renderGames(); renderAbout(); renderJobs(); renderMyApps(); renderAccount(); renderComments(); renderMembers();
 }
 function route() {
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
@@ -555,6 +587,7 @@ function route() {
   const page = ['home', 'games', 'about', 'careers', 'members', 'apply', 'contact'].includes(p) ? p : 'home';
   if (page === 'apply') renderApply(decodeURIComponent(parts[1] || 'general'));
   if (page === 'contact') renderContact(parts[1] || '');
+  if (page === 'careers' && user) loadMyApps(true);
   document.querySelectorAll('.page').forEach((s) => s.classList.toggle('active', s.id === 'page-' + page));
   document.querySelectorAll('.menu a[data-page]').forEach((a) => { if (a.dataset.page === (page === 'apply' ? 'careers' : page === 'contact' ? 'contact/' + (parts[1] || '') : page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
@@ -757,7 +790,7 @@ document.getElementById('news-toggle').addEventListener('change', async (e) => {
 function onUser(u) {
   user = u || null; membersData = null; subscribed = null;
   Object.keys(commentCache).forEach((k) => delete commentCache[k]);
-  renderAccount(); renderComments(); renderMembers(); loadMembers();
+  renderAccount(); renderComments(); renderMembers(); loadMembers(); loadMyApps();
 }
 
 // ---------- Boot ----------

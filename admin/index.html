@@ -360,7 +360,7 @@ async function drawPanel() {
               const role = prompt(x.lang === 'en' ? '"You are now our ______" — fill in:' : '«Та манай ______ боллоо» — хоосон зайг бөглөнө үү:', def);
               if (role === null || !role.trim()) return;
               const m = MAIL.hired[x.lang === 'en' ? 'en' : 'mn'](x, role.trim()); gmailCompose(x.email, m.su, m.body);
-              await FB.setAppStatus(x.id, 'hired').then(() => { x.status = 'hired'; drawList(); }).catch(() => {});
+              await FB.setAppStatus(x.id, 'hired', role.trim()).then(() => { x.status = 'hired'; x.statusRole = role.trim(); drawList(); }).catch(() => {});
             } }, '✉ Сонгогдсон') : null,
             x.email ? el('a', { class: 'btn sm', href: 'mailto:' + x.email, style: 'display:inline-flex;align-items:center;text-decoration:none' }, 'Өөрөө бичих') : el('span', { class: 'hint' }, 'И-мэйл хаяг бичээгүй'),
             el('span', { class: 'sp' }),
