@@ -538,7 +538,9 @@ const authError = (e) => {
   if (c.includes('invalid-email')) return TEXT[lang].authErrEmail;
   if (c.includes('popup-closed') || c.includes('cancelled-popup')) return '';
   if (c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) return TEXT[lang].authErr;
-  return TEXT[lang].errGeneric;
+  if (c.includes('unauthorized-domain')) return 'Firebase: энэ хаяг зөвшөөрөгдөөгүй (Authorized domains).';
+  if (c.includes('popup-blocked')) return lang === 'mn' ? 'Браузер цонх нээхийг хориглолоо. Popup-г зөвшөөрөөд дахин оролдоно уу.' : 'Your browser blocked the pop-up. Allow pop-ups and try again.';
+  return TEXT[lang].errGeneric + (c ? ' (' + c + ')' : '');
 };
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-auth]'); if (b) openAuth(b.dataset.auth); });
 document.getElementById('auth-switch').onclick = () => setAuthMode(authMode === 'signup' ? 'login' : 'signup');
