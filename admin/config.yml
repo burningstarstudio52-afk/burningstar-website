@@ -53,6 +53,16 @@ collections:
           - { name: title_en, label: "Title (English)", widget: string, required: false }
           - { name: body, label: "Танилцуулга (монгол)", widget: text }
           - { name: body_en, label: "Introduction (English)", widget: text, required: false }
+          - name: stats
+            label: "Тоон үзүүлэлт (хуудасны доод хэсэг)"
+            label_singular: "Үзүүлэлт"
+            widget: list
+            summary: "{{fields.value}} — {{fields.label}}"
+            fields:
+              - { name: value, label: "Утга (монгол, жишээ: 1, Демо)", widget: string }
+              - { name: value_en, label: "Value (English)", widget: string, required: false }
+              - { name: label, label: "Тайлбар (монгол)", widget: string }
+              - { name: label_en, label: "Label (English)", widget: string, required: false }
           - name: values
             label: "Үнэт зүйлс"
             label_singular: "Үнэт зүйл"

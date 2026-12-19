@@ -83,6 +83,12 @@ main{flex:1}
 .about-text p.kicker{color:var(--accent-2);font-size:14px}
 .values{flex:1 1 380px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .value{background:#1A1722;border:1px solid #2A2633;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:6px}
+.stat strong{font-family:Unbounded,sans-serif;font-weight:800;font-size:44px;line-height:1.1;color:var(--accent-2)}
+.stat span{color:var(--muted);font-size:15px}
+.cta{background:linear-gradient(160deg,#0E1828 0%,#15131B 70%);border:1px solid #1E3350;border-radius:20px;padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cta p{margin:0;font-size:18px;color:#fff;font-weight:500;flex:1 1 320px}
 .value h3{margin:0;font-size:17px;font-weight:600;color:#fff}.value p{margin:0;font-size:14px;color:var(--dim);line-height:1.5}
 .job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 .job-info{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:6px}
@@ -163,13 +169,20 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 
 <!-- ABOUT -->
 <section class="page" id="page-about">
-<div class="wrap section about">
+<div class="wrap section about" style="padding-bottom:64px">
 <div class="about-text">
 <p class="kicker" data-i18n="aboutKicker"></p>
 <h2 class="display" id="about-title"></h2>
 <p id="about-body"></p>
 </div>
 <div class="values" id="values-list"></div>
+</div>
+<div class="wrap" style="padding-bottom:112px">
+<div class="stats" id="stats-list"></div>
+<div class="cta">
+<p data-i18n="playCta"></p>
+<a class="btn btn-primary" href="#/games" style="gap:8px"><span data-i18n="navGames"></span><span aria-hidden="true">→</span></a>
+</div>
 </div>
 </section>
 
@@ -220,7 +233,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <script>
 const TEXT = {
   mn: {
-    navGames:'Тоглоомууд', navAbout:'Бидний тухай', navCareers:'Ажлын байр', open:'Нээх',
+    navGames:'Тоглоомууд', playCta:'Тоглоод үзэхийг хүсвэл Тоглоомууд цэс рүү ороорой.', navAbout:'Бидний тухай', navCareers:'Ажлын байр', open:'Нээх',
     heroKicker:'Монголын тоглоом хөгжүүлэгч студи', heroTitle:'Бид дэлхийд гэрэлтэх тоглоомуудыг бүтээдэг',
     heroSub:'Burning Star Studio бол Монгол Улсад төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг бүтээлч баг юм.',
     heroCta1:'Тоглоомууд үзэх', heroCta2:'Манай багт нэгдэх',
@@ -237,7 +250,7 @@ const TEXT = {
     formError:'Илгээхэд алдаа гарлаа. Дахин оролдох эсвэл и-мэйлээр илгээнэ үү.'
   },
   en: {
-    navGames:'Games', navAbout:'About', navCareers:'Careers', open:'Open',
+    navGames:'Games', playCta:'Want to play? Head over to the Games page.', navAbout:'About', navCareers:'Careers', open:'Open',
     heroKicker:'Independent game studio from Mongolia', heroTitle:'We make games that shine across the world',
     heroSub:'Burning Star Studio is a creative team based in Mongolia, building games for PC and mobile.',
     heroCta1:'See our games', heroCta2:'Join the team',
@@ -297,6 +310,8 @@ function renderAbout() {
   document.getElementById('about-title').textContent = pick(a, 'title');
   document.getElementById('about-body').textContent = pick(a, 'body');
   const box = document.getElementById('values-list'); box.replaceChildren();
+  const sb = document.getElementById('stats-list'); sb.replaceChildren();
+  (a.stats || []).forEach((x) => { const d = el('div', 'stat'); d.append(el('strong', null, pick(x, 'value')), el('span', null, pick(x, 'label'))); sb.append(d); });
   (a.values || []).forEach((v) => { const d = el('div', 'value'); d.append(el('h3', null, pick(v, 'title')), el('p', null, pick(v, 'text'))); box.append(d); });
 }
 function renderJobs() {

@@ -28,5 +28,25 @@
       "text": "Гишүүн бүр суралцаж, хөгждөг.",
       "text_en": "Everyone keeps learning and growing."
     }
+  ],
+  "stats": [
+    {
+      "value": "1",
+      "value_en": "1",
+      "label": "Гаргасан тоглоом",
+      "label_en": "Game released"
+    },
+    {
+      "value": "Демо",
+      "value_en": "Demo",
+      "label": "Одоо явагдаж буй шат",
+      "label_en": "Current stage"
+    },
+    {
+      "value": "X",
+      "value_en": "X",
+      "label": "Хүн хийж гүйцэтгэсэн",
+      "label_en": "People on the team"
+    }
   ]
 }
