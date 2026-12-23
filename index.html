@@ -33,18 +33,21 @@
 :root{--bg:#0B0A0F;--card:#15131B;--line:#26232F;--text:#EDEAF2;--muted:#B9B4C4;--dim:#A9A4B4;--accent:#3B9EFF;--accent-2:#7CC0FF;--on-accent:#06101C}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+@font-face{font-family:'Unbounded MN';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/unbounded-mn-500.woff2) format('woff2');unicode-range:U+04AE-04AF,U+04E8-04E9}
+@font-face{font-family:'Unbounded MN';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/unbounded-mn-700.woff2) format('woff2');unicode-range:U+04AE-04AF,U+04E8-04E9}
+@font-face{font-family:'Unbounded MN';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/unbounded-mn-800.woff2) format('woff2');unicode-range:U+04AE-04AF,U+04E8-04E9}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--accent-2)}a:hover{color:#A9D4FF}
 button{font:inherit}
 :focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 .wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
-.display{font-family:Unbounded,sans-serif;color:#fff;margin:0}
+.display{font-family:Unbounded,'Unbounded MN',sans-serif;color:#fff;margin:0}
 .kicker{margin:0;color:var(--accent-2);font-weight:600;letter-spacing:.14em;font-size:14px;text-transform:uppercase}
 header{position:sticky;top:0;z-index:10;background:rgba(11,10,15,.96);border-bottom:1px solid #22202B}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
 .brand img{width:34px;height:40px;object-fit:contain}
-.brand span{font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em}
+.brand span{font-family:Unbounded,'Unbounded MN',sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em}
 .menu-btn{width:48px;height:48px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #3A3645;border-radius:12px;background:transparent;cursor:pointer;position:relative;z-index:32}
 .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
 .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -77,11 +80,11 @@ main{flex:1}
 .paper-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px;border-bottom:1px solid #2F2B3A;padding-bottom:20px}
 .paper-logo{width:40px;height:46px;object-fit:contain}
 .paper-org{flex:1 1 220px;display:flex;flex-direction:column}
-.paper-org strong{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:.04em;font-size:15px;color:#fff}
+.paper-org strong{font-family:Unbounded,'Unbounded MN',sans-serif;font-weight:700;letter-spacing:.04em;font-size:15px;color:#fff}
 .paper-org span{font-size:13px;color:var(--dim)}
 .paper-meta{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:var(--dim);gap:2px}
 .paper-meta b{color:#fff;font-weight:600}
-.paper-title{margin:32px 0 8px;text-align:center;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(22px,3vw,30px);color:#fff}
+.paper-title{margin:32px 0 8px;text-align:center;font-family:Unbounded,'Unbounded MN',sans-serif;font-weight:700;font-size:clamp(22px,3vw,30px);color:#fff}
 .paper-pos{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;align-items:baseline;font-size:16px;color:var(--muted);text-align:center}
 .paper-pos b{color:var(--accent-2);font-size:18px;font-weight:600}
 .paper-lang{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:18px 0 8px;font-size:14px;color:var(--dim)}
@@ -93,7 +96,7 @@ main{flex:1}
 .paper-lang .paper-tick{border:1px solid #3A3645;border-radius:999px;padding:0 14px 0 10px;min-height:40px}
 .paper-lang .paper-tick[aria-pressed="true"]{border-color:var(--accent)}
 .paper-sec{display:flex;gap:12px;align-items:center;margin:40px 0 14px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);border-bottom:1px solid #2F2B3A;padding-bottom:10px}
-.paper-sec span{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 6px;border-radius:8px;background:#13243A;color:var(--accent-2);font-family:Unbounded,sans-serif;font-size:12px;letter-spacing:0}
+.paper-sec span{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 6px;border-radius:8px;background:#13243A;color:var(--accent-2);font-family:Unbounded,'Unbounded MN',sans-serif;font-size:12px;letter-spacing:0}
 .paper-form{display:block!important;flex:none!important}
 .paper-grid{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:4px}
 .pf{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;padding:8px 0;min-width:0}
@@ -137,7 +140,7 @@ main{flex:1}
 .paper-btn.ghost{background:transparent;color:#fff;border:1px solid #4A4556}
 .paper-btn:disabled{opacity:.6;cursor:default}
 .paper-done{text-align:center;padding:40px 0 10px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.paper-done h2{margin:0;font-family:Unbounded,sans-serif;font-size:26px;color:#fff}.paper-done p{margin:0;color:var(--muted)}
+.paper-done h2{margin:0;font-family:Unbounded,'Unbounded MN',sans-serif;font-size:26px;color:#fff}.paper-done p{margin:0;color:var(--muted)}
 .stamp{border:2px solid #2E5A40;background:#15201A;color:#9FE0B4;font-weight:700;letter-spacing:.14em;font-size:13px;padding:8px 16px;border-radius:999px;margin-bottom:6px}
 .paper-note{text-align:center;margin:40px 0;color:var(--muted)}
 @media (max-width:640px){.paper{padding:32px 18px 40px;border-radius:18px}.paper-meta{align-items:flex-start}}
@@ -190,7 +193,7 @@ dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
 .section h2{font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.15}
 .tile{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px;color:var(--text);text-decoration:none;transition:border-color .2s}
 .tile:hover{border-color:#3B5A80;color:var(--text)}
-.tile strong{font-family:Unbounded,sans-serif;font-weight:700;font-size:24px;color:#fff;line-height:1.2}
+.tile strong{font-family:Unbounded,'Unbounded MN',sans-serif;font-weight:700;font-size:24px;color:#fff;line-height:1.2}
 .tile span.t{color:var(--dim);font-size:15px;line-height:1.55}
 .tile span.c{margin-top:8px;color:var(--accent-2);font-weight:600}
 .game{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
@@ -211,7 +214,7 @@ dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
 #games-list.single .game-body{flex:2 1 320px;min-width:0;padding:36px;justify-content:center;gap:14px}
 #games-list.single .game h3{font-size:30px}
 .game-body{padding:24px;display:flex;flex-direction:column;gap:10px}
-.game h3{font-family:Unbounded,sans-serif;font-weight:700;font-size:22px;color:#fff;margin:0}
+.game h3{font-family:Unbounded,'Unbounded MN',sans-serif;font-weight:700;font-size:22px;color:#fff;margin:0}
 .game p{margin:0;color:var(--muted);white-space:pre-line}
 .tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#13243A;color:#A9D4FF}
 .tag.rel{background:#1E2630;color:#9CC7F0}.tag.soon{background:#2E2416;color:#F2D08A}
@@ -224,7 +227,7 @@ dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
 .stats{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
 .stat{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:20px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .stat span{order:1;color:#DCD8E4;font-size:17px;font-weight:500}
-.stat strong{order:2;font-family:Unbounded,sans-serif;font-weight:700;font-size:26px;line-height:1.2;color:var(--accent-2)}
+.stat strong{order:2;font-family:Unbounded,'Unbounded MN',sans-serif;font-weight:700;font-size:26px;line-height:1.2;color:var(--accent-2)}
 .cta{background:linear-gradient(160deg,#0E1828 0%,#15131B 70%);border:1px solid #1E3350;border-radius:20px;padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 .cta p{margin:0;font-size:18px;color:#fff;font-weight:500;flex:1 1 320px}
 .cta > div p{flex:none}
