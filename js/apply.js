@@ -48,7 +48,9 @@ const STATUS_FIELDS = [
   { id: 'status', type: 'radio', label: 'Та', label_en: 'You are', required: true, options: 'ЕБС-ийн ахлах ангийн сурагч | High school student\nОюутан | University student\nБусад | Other' },
   { id: 'status_other', type: 'text', label: 'Тодруулна уу', label_en: 'Please specify', dependsOn: 'status', dependsValue: 'Бусад' },
 ];
-function withStatus(list0) {
+const ABOUT_FIELDS = [{"id": "s6", "type": "section", "label": "Өөрийн тухай", "label_en": "About you"}, {"id": "about_me", "type": "textarea", "label": "Өөрийнхөө тухай бичээрэй (заавал биш)", "label_en": "Tell us about yourself (optional)", "placeholder": "Сонирхол, мөрөөдөл, яагаад манай багт нэгдэхийг хүсэж байгаа, бусад зүйл…", "placeholder_en": "Your interests, goals, why you want to join us, anything else…"}];
+function withStatus(list0, job) {
+  if (job && job.id === 'digital-2d-artist' && !list0.some((f) => f.id === 'about_me')) list0 = [...list0, ...ABOUT_FIELDS];
   const list = list0.map((f) => {
     if (f.id === 'address' && f.type !== 'location') return { ...f, type: 'location' };
     if (f.id === 'gender' && f.options) return { ...f, options: String(f.options).split('\n').filter((o) => !/Хэлэхийг хүсэхгүй|Prefer not/i.test(o)).join('\n') };
@@ -94,7 +96,7 @@ async function compress(file) {
 export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBack, custom }) {
   let lang = siteLang === 'en' ? 'en' : 'mn';
   const C = custom || null;
-  const fields = C ? C.fields : withStatus((job && Array.isArray(job.form) && job.form.length) ? job.form : defaultForm(job));
+  const fields = C ? C.fields : withStatus((job && Array.isArray(job.form) && job.form.length) ? job.form : defaultForm(job), job);
   const state = {}; // id -> value (string | string[] | {list, other})
   const images = {}; // id -> [{name, url}]
   if (user) { state.name = user.displayName || ''; state.email = user.email || ''; }
@@ -220,11 +222,9 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
     });
     flush();
 
-    // declaration + signature
-    const sigId = 'f___sign';
+    // declaration
     if (!C || C.sign) form.append(el('div', { class: 'paper-sign' },
-      el('button', { type: 'button', class: 'paper-tick sq', 'aria-pressed': String(!!state.__confirm), role: 'checkbox', 'aria-checked': String(!!state.__confirm), onclick: () => { state.__confirm = !state.__confirm; draw(false); focusField('__confirm'); }, 'data-id': '__confirm' }, el('i', { 'aria-hidden': 'true' }, state.__confirm ? '✓' : ''), t.confirm, el('abbr', { class: 'req', title: t.req }, '*')),
-      el('div', { class: 'pf sig', 'data-id': '__sign' }, el('label', { for: sigId }, t.sign, el('abbr', { class: 'req', title: t.req }, '*')), (() => { const s = el('input', { id: sigId, type: 'text', value: state.__sign || '' }); s.oninput = () => { state.__sign = s.value; }; return s; })())));
+      el('button', { type: 'button', class: 'paper-tick sq', 'aria-pressed': String(!!state.__confirm), role: 'checkbox', 'aria-checked': String(!!state.__confirm), onclick: () => { state.__confirm = !state.__confirm; draw(false); focusField('__confirm'); }, 'data-id': '__confirm' }, el('i', { 'aria-hidden': 'true' }, state.__confirm ? '✓' : ''), t.confirm, el('abbr', { class: 'req', title: t.req }, '*'))));
 
     const err = el('p', { class: 'paper-err big', role: 'alert' });
     const btn = el('button', { type: 'submit', class: 'paper-btn' }, C ? C.send[lang] : t.send);
@@ -241,7 +241,7 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
         if (empty) bad.push(f.id);
         if (!empty && f.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) bad.push(f.id);
       });
-      if (!C || C.sign) { if (!state.__confirm) bad.push('__confirm'); if (!String(state.__sign || '').trim()) bad.push('__sign'); }
+      if (!C || C.sign) { if (!state.__confirm) bad.push('__confirm'); }
       form.querySelectorAll('.invalid').forEach((n) => n.classList.remove('invalid'));
       if (bad.length) {
         bad.forEach((id) => { const n = form.querySelector(`[data-id="${id}"]`); if (n) n.classList.add('invalid'); });
@@ -271,13 +271,12 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
         }
         answers.push({ q: L(f, 'label', lang), a: String(v || '').slice(0, 4000) });
       });
-      if (!C || C.sign) answers.push({ q: t.sign, a: String(state.__sign).slice(0, 120) });
       const files = Object.values(images).flat();
       try {
-        if (C) { await C.submit({ lang, formNo, name: String(state.name || '').slice(0, 120), email: String(state.email || '').slice(0, 200), answers }); draw(true); window.scrollTo(0, 0); return; }
+        if (C) { await C.submit({ lang, formNo, name: String(state.name || (user && (user.displayName || user.email)) || state.email || '—').slice(0, 120), email: String(state.email || '').slice(0, 200), answers }); draw(true); window.scrollTo(0, 0); return; }
         await FB.submitApplication({
           job: job ? L(job, 'title', 'mn') : T.mn.general, jobId: String(jobKey || 'general').slice(0, 80), lang, formNo,
-          name: String(state.name || state.__sign || '').slice(0, 120), email: String(state.email || '').slice(0, 200), answers,
+          name: String(state.name || (user && (user.displayName || user.email)) || state.email || '—').slice(0, 120), email: String(state.email || '').slice(0, 200), answers,
         }, files);
         draw(true); window.scrollTo(0, 0);
       } catch (x) { console.error(x); err.textContent = t.fail; btn.disabled = false; btn.textContent = C ? C.send[lang] : t.send; }

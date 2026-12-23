@@ -153,6 +153,20 @@
           "label_en": "Attach your drawings (1–6 images)",
           "required": true,
           "max": 6
+        },
+        {
+          "id": "s6",
+          "type": "section",
+          "label": "Өөрийн тухай",
+          "label_en": "About you"
+        },
+        {
+          "id": "about_me",
+          "type": "textarea",
+          "label": "Өөрийнхөө тухай бичээрэй (заавал биш)",
+          "label_en": "Tell us about yourself (optional)",
+          "placeholder": "Сонирхол, мөрөөдөл, яагаад манай багт нэгдэхийг хүсэж байгаа, бусад зүйл…",
+          "placeholder_en": "Your interests, goals, why you want to join us, anything else…"
         }
       ]
     },
