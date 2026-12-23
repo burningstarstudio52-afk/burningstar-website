@@ -29,7 +29,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{if(!localStorage.getItem('bs-content-v1'))document.documentElement.classList.add('cl')}catch(e){}</script>
 <style>
+html.cl [data-i18n^="hero"],html.cl #games-list,html.cl #about-title,html.cl #about-body,html.cl #stats-list,html.cl #values-list,html.cl #jobs-list{visibility:hidden}
 :root{--bg:#0B0A0F;--card:#15131B;--line:#26232F;--text:#EDEAF2;--muted:#B9B4C4;--dim:#A9A4B4;--accent:#3B9EFF;--accent-2:#7CC0FF;--on-accent:#06101C}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -856,21 +858,34 @@ function onUser(u) {
 
 // ---------- Boot ----------
 const load = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
+function applyContent(c) {
+  setSizes(c.sizes);
+  if (c.home) ['mn', 'en'].forEach((l) => ['heroKicker', 'heroTitle', 'heroSub', 'heroCta1', 'heroCta2'].forEach((k) => { const v = c.home[l === 'en' ? k + '_en' : k]; if (v && String(v).trim()) TEXT[l][k] = String(v).trim(); }));
+  if (c.support) data.support = c.support;
+  data.fromDb = true; dataReady = true; data.games = c.games || []; data.about = c.about || null; data.jobs = c.jobs || [];
+  Object.keys(commentCache).forEach((k) => delete commentCache[k]);
+}
+const CACHE_KEY = 'bs-content-v1';
+function saveCache(c) { try { const { updatedAt, ...rest } = c; localStorage.setItem(CACHE_KEY, JSON.stringify(rest)); } catch (e) {} }
+function contentShown() { document.documentElement.classList.remove('cl'); }
+try { const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); if (cached) applyContent(cached); } catch (e) {}
+setTimeout(contentShown, 3000);
 applyLang(); route();
 Promise.all([load('/content/games.json'), load('/content/about.json'), load('/content/jobs.json'), load('/content/support.json')]).then(([g, a, j, sp]) => {
   if (!data.support) data.support = sp;
   if (!data.fromDb) { data.games = (g && g.games) || []; data.about = a; data.jobs = (j && j.jobs) || []; dataReady = true; applyLang(); if (applyKey) route(); }
 });
 initFirebase(firebaseConfig, ADMIN_EMAILS).then(async (fb) => {
-  if (!fb) return;
+  if (!fb) { contentShown(); return; }
   FB = fb;
   FB.onUser(onUser);
   try {
     const c = await FB.getContent();
-    if (c) { setSizes(c.sizes); if (c.home) ['mn', 'en'].forEach((l) => ['heroKicker', 'heroTitle', 'heroSub', 'heroCta1', 'heroCta2'].forEach((k) => { const v = c.home[l === 'en' ? k + '_en' : k]; if (v && String(v).trim()) TEXT[l][k] = String(v).trim(); })); if (c.support) data.support = c.support; data.fromDb = true; dataReady = true; data.games = c.games || []; data.about = c.about || null; data.jobs = c.jobs || []; Object.keys(commentCache).forEach((k) => delete commentCache[k]); applyLang(); }
+    if (c) { applyContent(c); saveCache(c); applyLang(); }
   } catch (e) {}
+  contentShown();
   renderAccount(); renderComments(); if ((applyKey && location.hash.startsWith('#/apply')) || location.hash.startsWith('#/contact')) route();
-}).catch(() => {});
+}).catch(() => { contentShown(); });
 
 </script>
 <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Зураг">
