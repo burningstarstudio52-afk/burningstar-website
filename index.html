@@ -317,12 +317,12 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <div class="hero-glow" aria-hidden="true"></div>
 <div class="wrap hero-inner">
 <div class="hero-text">
-<p class="kicker" data-i18n="heroKicker"></p>
-<h1 class="display" data-i18n="heroTitle"></h1>
-<p class="hero-sub" data-i18n="heroSub"></p>
+<p class="kicker" data-i18n="heroKicker" data-fs="home.heroKicker"></p>
+<h1 class="display" data-i18n="heroTitle" data-fs="home.heroTitle"></h1>
+<p class="hero-sub" data-i18n="heroSub" data-fs="home.heroSub"></p>
 <div class="row">
-<a class="btn btn-primary" href="#/games" data-i18n="heroCta1"></a>
-<a class="btn btn-ghost" href="#/careers" data-i18n="heroCta2"></a>
+<a class="btn btn-primary" href="#/games" data-i18n="heroCta1" data-fs="home.heroCta"></a>
+<a class="btn btn-ghost" href="#/careers" data-i18n="heroCta2" data-fs="home.heroCta"></a>
 </div>
 </div>
 <img class="hero-logo" src="/assets/logo.png" alt="Burning Star Studio logo">
@@ -352,8 +352,8 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <div class="wrap section about" style="padding-bottom:64px">
 <div class="about-text">
 <p class="kicker" data-i18n="aboutKicker"></p>
-<h2 class="display" id="about-title"></h2>
-<p id="about-body"></p>
+<h2 class="display" id="about-title" data-fs="about.title"></h2>
+<p id="about-body" data-fs="about.body"></p>
 </div>
 <div class="values" id="values-list"></div>
 </div>
@@ -507,6 +507,13 @@ function renderMedia(g) {
   if (g.cover) { const img = el('img', 'cover'); img.src = g.cover; img.alt = pick(g, 'title'); img.loading = 'lazy'; return img; }
   const ph = el('div', 'cover cover-empty'); const i = el('img'); i.src = '/assets/logo.png'; i.alt = ''; ph.append(i, el('span', null, TEXT[lang].trailer)); return ph;
 }
+function fs(node, key) { node.dataset.fs = key; return node; }
+function setSizes(sizes) {
+  let st = document.getElementById('fs-style');
+  if (!st) { st = document.createElement('style'); st.id = 'fs-style'; document.head.append(st); }
+  st.textContent = Object.entries(sizes || {}).filter(([k, v]) => /^[a-z.A-Z]+$/.test(k) && +v >= 50 && +v <= 300 && +v !== 100)
+    .map(([k, v]) => `[data-fs="${k}"]{zoom:${(+v / 100).toFixed(2)}}`).join('\n');
+}
 function renderGames() {
   const box = document.getElementById('games-list'); box.replaceChildren();
   box.classList.toggle('single', data.games.length === 1);
@@ -518,7 +525,7 @@ function renderGames() {
     if (g.platforms) tags.append(el('span', 'tag', g.platforms));
     const st = ['soon', 'demo'].includes(g.status) ? g.status : 'released';
     tags.append(el('span', 'tag ' + (st === 'released' ? 'rel' : st), TEXT[lang][st]));
-    body.append(tags, el('h3', null, pick(g, 'title')), el('p', null, pick(g, 'description')));
+    body.append(tags, fs(el('h3', null, pick(g, 'title')), 'game.title'), fs(el('p', null, pick(g, 'description')), 'game.description'));
     if (g.link) {
       const itch = /itch\.io/i.test(g.link);
       const a = el('a', itch ? 'btn btn-primary play' : null, itch ? TEXT[lang].play : TEXT[lang].more + ' →');
@@ -535,8 +542,8 @@ function renderAbout() {
   document.getElementById('about-body').textContent = pick(a, 'body');
   const box = document.getElementById('values-list'); box.replaceChildren();
   const sb = document.getElementById('stats-list'); sb.replaceChildren();
-  (a.stats || []).forEach((x) => { const d = el('div', 'stat'); d.append(el('strong', null, pick(x, 'value')), el('span', null, pick(x, 'label'))); sb.append(d); });
-  (a.values || []).forEach((v) => { const d = el('div', 'value'); d.append(el('h3', null, pick(v, 'title')), el('p', null, pick(v, 'text'))); box.append(d); });
+  (a.stats || []).forEach((x) => { const d = el('div', 'stat'); d.append(fs(el('strong', null, pick(x, 'value')), 'stat.value'), fs(el('span', null, pick(x, 'label')), 'stat.label')); sb.append(d); });
+  (a.values || []).forEach((v) => { const d = el('div', 'value'); d.append(fs(el('h3', null, pick(v, 'title')), 'value.title'), fs(el('p', null, pick(v, 'text')), 'value.text')); box.append(d); });
 }
 const openJobs = () => data.jobs.filter((j) => j.open !== false);
 const lines = (v) => String(v || '').split('\n').map((x) => x.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
@@ -574,7 +581,7 @@ function renderJobs() {
     if (pick(j, 'type')) tags.append(el('span', 'tag', pick(j, 'type')));
     tags.append(el('span', 'tag', pick(j, 'location') || TEXT[lang].location));
     if (j.deadline) tags.append(el('span', 'tag deadline', TEXT[lang].deadline + ': ' + fmtDate(j.deadline)));
-    info.append(el('h3', null, pick(j, 'title')), el('p', null, pick(j, 'description')), tags);
+    info.append(fs(el('h3', null, pick(j, 'title')), 'job.title'), fs(el('p', null, pick(j, 'description')), 'job.description'), tags);
     const duties = lines(pick(j, 'duties')), reqs = lines(pick(j, 'requirements'));
     if (duties.length || reqs.length) {
       const more = el('button', 'job-more', (openDetails.has(id) ? TEXT[lang].less : TEXT[lang].details) + (openDetails.has(id) ? ' ▴' : ' ▾'));
@@ -585,7 +592,7 @@ function renderJobs() {
     const b = el('a', 'btn-outline', TEXT[lang].applyBtn); b.href = '#/apply/' + encodeURIComponent(id); b.style.cssText = 'display:inline-flex;align-items:center;text-decoration:none';
     row.append(info, b);
     if (openDetails.has(id)) {
-      const d = el('div', 'job-detail');
+      const d = fs(el('div', 'job-detail'), 'job.details');
       [[TEXT[lang].duties, duties], [TEXT[lang].reqs, reqs]].forEach(([h, arr]) => {
         if (!arr.length) return; const c = el('div'); const ul = el('ul'); arr.forEach((x) => ul.append(el('li', null, x))); c.append(el('h4', null, h), ul); d.append(c);
       });
@@ -638,7 +645,7 @@ function renderContact(kind) {
   }
   renderApplication(host, { siteLang: lang, FB, user, custom: {
     ...cfg, back: '#/contact', backLabel: { mn: '← ' + TEXT.mn.toContact, en: '← ' + TEXT.en.toContact }, sign: false,
-    before: kind === 'donate' ? (l) => { const d = el('div', 'support-info'); const s = data.support || {}; d.append(el('h3', null, l === 'en' ? 'How to donate' : 'Хандив өгөх')); d.append(document.createTextNode((l === 'en' && s.text_en) ? s.text_en : (s.text || ''))); return d; } : null,
+    before: kind === 'donate' ? (l) => { const d = el('div', 'support-info'); const s = data.support || {}; d.append(el('h3', null, l === 'en' ? 'How to donate' : 'Хандив өгөх')); d.append(fs(el('div', null, (l === 'en' && s.text_en) ? s.text_en : (s.text || '')), 'support.text')); return d; } : null,
     submit: async (m) => { if (!FB) throw new Error('offline'); await FB.sendMessage(kind, m); },
   } });
 }
@@ -817,7 +824,7 @@ function renderMembers() {
   if (membersData && !posts.length) box.append(el('p', 'muted', TEXT[lang].postsEmpty));
   posts.forEach((p) => {
     const d = el('article', 'post panel'); const t = el('time', null, p.date ? fmtDate(p.date) : ''); if (p.date) t.dateTime = p.date;
-    d.append(t, el('h3', null, pick(p, 'title')), el('p', null, pick(p, 'text')));
+    d.append(t, fs(el('h3', null, pick(p, 'title')), 'post.title'), fs(el('p', null, pick(p, 'text')), 'post.text'));
     if (p.images && p.images.length) {
       const g = el('div', 'post-imgs' + (p.images.length === 1 ? ' one' : ''));
       p.images.forEach((id, i) => {
@@ -860,7 +867,7 @@ initFirebase(firebaseConfig, ADMIN_EMAILS).then(async (fb) => {
   FB.onUser(onUser);
   try {
     const c = await FB.getContent();
-    if (c) { if (c.home) ['mn', 'en'].forEach((l) => ['heroKicker', 'heroTitle', 'heroSub', 'heroCta1', 'heroCta2'].forEach((k) => { const v = c.home[l === 'en' ? k + '_en' : k]; if (v && String(v).trim()) TEXT[l][k] = String(v).trim(); })); if (c.support) data.support = c.support; data.fromDb = true; dataReady = true; data.games = c.games || []; data.about = c.about || null; data.jobs = c.jobs || []; Object.keys(commentCache).forEach((k) => delete commentCache[k]); applyLang(); }
+    if (c) { setSizes(c.sizes); if (c.home) ['mn', 'en'].forEach((l) => ['heroKicker', 'heroTitle', 'heroSub', 'heroCta1', 'heroCta2'].forEach((k) => { const v = c.home[l === 'en' ? k + '_en' : k]; if (v && String(v).trim()) TEXT[l][k] = String(v).trim(); })); if (c.support) data.support = c.support; data.fromDb = true; dataReady = true; data.games = c.games || []; data.about = c.about || null; data.jobs = c.jobs || []; Object.keys(commentCache).forEach((k) => delete commentCache[k]); applyLang(); }
   } catch (e) {}
   renderAccount(); renderComments(); if ((applyKey && location.hash.startsWith('#/apply')) || location.hash.startsWith('#/contact')) route();
 }).catch(() => {});

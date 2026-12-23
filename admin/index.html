@@ -61,6 +61,7 @@ textarea{min-height:80px;resize:vertical}
 .ans{display:grid;grid-template-columns:minmax(160px,1fr) 2fr;gap:6px 18px;margin:12px 0}
 .ans dt{color:var(--muted);font-size:13px}.ans dd{margin:0;white-space:pre-wrap;color:#fff}
 .ans dt.sec{grid-column:1/-1;color:var(--accent-2);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.fs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px;color:var(--muted);font-weight:400}.fs-btn{min-width:34px;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:#16151C;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.fs-btn:hover{border-color:#3B82F6}.fs-val{min-width:44px;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
 .gal{display:flex;flex-wrap:wrap;gap:10px}.pimg{position:relative}.pimg .pdel{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid #3A3645;background:rgba(11,10,15,.85);color:#fff;cursor:pointer;font-size:13px;line-height:1}.pimg .pdel:hover{border-color:#C0504D;color:#FF8A86}.gal button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px}.gal img{width:160px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.gal button:hover img,.gal button:focus-visible img{border-color:var(--accent,#3B82F6)}
 #viewer{position:fixed;inset:0;z-index:1000;background:#07070B;display:none;flex-direction:column}
 #viewer.open{display:flex}
@@ -129,20 +130,20 @@ const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag)
 // ---- field schemas ----
 const F = (key, label, type = 'text', extra = {}) => ({ key, label, type, ...extra });
 const GAME = [
-  F('title', 'Нэр (монгол)'), F('title_en', 'Name (English)'),
+  F('title', 'Нэр (монгол)', 'text', { size: 'game.title' }), F('title_en', 'Name (English)'),
   F('slug', 'Богино нэр (латин жижиг үсэг, жишээ: misheel)', 'text', { hint: 'Сэтгэгдлүүд энэ нэрээр хадгалагдана. Дараа нь бүү өөрчил.' }),
   F('status', 'Төлөв', 'select', { options: [['released', 'Гарсан'], ['demo', 'Демо'], ['soon', 'Удахгүй']] }),
-  F('description', 'Тайлбар (монгол)', 'textarea', { full: true }), F('description_en', 'Description (English)', 'textarea', { full: true }),
+  F('description', 'Тайлбар (монгол)', 'textarea', { full: true, size: 'game.description' }), F('description_en', 'Description (English)', 'textarea', { full: true }),
   F('platforms', 'Платформ (жишээ: PC · itch.io)'), F('link', 'Тоглох холбоос (itch.io, Steam…)'),
   F('trailer', 'Трэйлер (YouTube холбоос эсвэл /assets/… .mp4)'), F('cover', 'Нүүр зураг (холбоос эсвэл /assets/…)'),
 ];
 const JOB = [
-  F('title', 'Албан тушаал (монгол)'), F('title_en', 'Position (English)'),
+  F('title', 'Албан тушаал (монгол)', 'text', { size: 'job.title' }), F('title_en', 'Position (English)'),
   F('type', 'Цагийн төрөл'), F('type_en', 'Type (English)'),
   F('location', 'Байршил'), F('location_en', 'Location (English)'),
   F('deadline', 'Эцсийн хугацаа', 'date'),
-  F('description', 'Товч тайлбар (монгол)', 'textarea', { full: true }), F('description_en', 'Short description (English)', 'textarea', { full: true }),
-  F('duties', 'Гүйцэтгэх үүрэг (мөр бүрт нэг)', 'textarea'), F('duties_en', 'Responsibilities (one per line)', 'textarea'),
+  F('description', 'Товч тайлбар (монгол)', 'textarea', { full: true, size: 'job.description' }), F('description_en', 'Short description (English)', 'textarea', { full: true }),
+  F('duties', 'Гүйцэтгэх үүрэг (мөр бүрт нэг)', 'textarea', { size: 'job.details', sizeNote: 'үүрэг, шаардлага хоёуланд' }), F('duties_en', 'Responsibilities (one per line)', 'textarea'),
   F('requirements', 'Тавигдах шаардлага (мөр бүрт нэг)', 'textarea'), F('requirements_en', 'Requirements (one per line)', 'textarea'),
   F('id', 'Дотоод нэр (холбоосонд ашиглана, жишээ: digital-2d-artist)'),
 ];
@@ -157,9 +158,9 @@ const FIELD = [
   F('id', 'Дотоод нэр (өөрчлөх шаардлагагүй)'),
   F('dependsOn', 'Зөвхөн энэ асуултын (дотоод нэр)…'), F('dependsValue', '…хариулт нь ийм үед харуулах (жишээ: Тийм)'),
 ];
-const STAT = [F('value', 'Утга (монгол)'), F('value_en', 'Value (English)'), F('label', 'Тайлбар (монгол)'), F('label_en', 'Label (English)')];
-const VALUE = [F('title', 'Нэр (монгол)'), F('title_en', 'Name (English)'), F('text', 'Тайлбар (монгол)'), F('text_en', 'Description (English)')];
-const HOME = [F('heroKicker', 'Жижиг гарчиг (монгол)'), F('heroKicker_en', 'Small heading (English)'), F('heroTitle', 'Том гарчиг (монгол)'), F('heroTitle_en', 'Big heading (English)'), F('heroSub', 'Тайлбар (монгол)', 'textarea'), F('heroSub_en', 'Description (English)', 'textarea'), F('heroCta1', '1-р товч (монгол)'), F('heroCta1_en', 'Button 1 (English)'), F('heroCta2', '2-р товч (монгол)'), F('heroCta2_en', 'Button 2 (English)')];
+const STAT = [F('value', 'Утга (монгол)', 'text', { size: 'stat.value' }), F('value_en', 'Value (English)'), F('label', 'Тайлбар (монгол)', 'text', { size: 'stat.label' }), F('label_en', 'Label (English)')];
+const VALUE = [F('title', 'Нэр (монгол)', 'text', { size: 'value.title' }), F('title_en', 'Name (English)'), F('text', 'Тайлбар (монгол)', 'text', { size: 'value.text' }), F('text_en', 'Description (English)')];
+const HOME = [F('heroKicker', 'Жижиг гарчиг (монгол)', 'text', { size: 'home.heroKicker' }), F('heroKicker_en', 'Small heading (English)'), F('heroTitle', 'Том гарчиг (монгол)', 'text', { size: 'home.heroTitle' }), F('heroTitle_en', 'Big heading (English)'), F('heroSub', 'Тайлбар (монгол)', 'textarea', { size: 'home.heroSub' }), F('heroSub_en', 'Description (English)', 'textarea'), F('heroCta1', '1-р товч (монгол)', 'text', { size: 'home.heroCta', sizeNote: 'хоёр товчинд' }), F('heroCta1_en', 'Button 1 (English)'), F('heroCta2', '2-р товч (монгол)'), F('heroCta2_en', 'Button 2 (English)')];
 const HOME_DEFAULT = { heroKicker: 'Монголын тоглоом хөгжүүлэгч студи', heroKicker_en: 'Independent game studio from Mongolia', heroTitle: 'Зарим од нарнаас ч том.', heroTitle_en: 'Some stars are even bigger than the sun.', heroSub: 'Burning Star Studio бол Монгол Улсад төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг бүтээлч баг юм.', heroSub_en: 'Burning Star Studio is a creative team based in Mongolia, building games for PC and mobile.', heroCta1: 'Тоглоомууд үзэх', heroCta1_en: 'See our games', heroCta2: 'Манай багт нэгдэх', heroCta2_en: 'Join the team' };
 async function compressImg(file) {
   const bmp = await createImageBitmap(file);
@@ -202,7 +203,7 @@ function postImages(post, onChange) {
   draw();
   return box;
 }
-const POST = [F('date', 'Огноо', 'date'), F('link', 'Холбоос (заавал биш)'), F('title', 'Гарчиг (монгол)'), F('title_en', 'Title (English)'), F('text', 'Текст (монгол)', 'textarea'), F('text_en', 'Text (English)', 'textarea')];
+const POST = [F('date', 'Огноо', 'date'), F('link', 'Холбоос (заавал биш)'), F('title', 'Гарчиг (монгол)', 'text', { size: 'post.title' }), F('title_en', 'Title (English)'), F('text', 'Текст (монгол)', 'textarea', { size: 'post.text' }), F('text_en', 'Text (English)', 'textarea')];
 
 function fieldInput(f, obj, onChange) {
   const v = obj[f.key];
@@ -216,7 +217,25 @@ function fieldInput(f, obj, onChange) {
   const lab = el('label', { class: (f.type === 'check' ? 'check ' : '') + (f.full ? 'full' : '') });
   if (f.type === 'check') lab.append(input, f.label); else lab.append(f.label, input);
   if (f.hint) lab.append(el('span', { class: 'hint' }, f.hint));
+  if (f.size) lab.append(sizeControl(f.size, f.sizeNote));
   return lab;
+}
+// text size on the site, per kind of text (applies to both languages and every item of that kind)
+function sizeControl(key, note) {
+  content.sizes = content.sizes || {};
+  const val = el('output', { class: 'fs-val' });
+  const get = () => content.sizes[key] || 100;
+  const show = () => { val.textContent = get() + '%'; reset.hidden = get() === 100; };
+  const setv = (n) => { n = Math.max(50, Math.min(300, n)); if (n === 100) delete content.sizes[key]; else content.sizes[key] = n; show(); markDirty('content')(); document.querySelectorAll('[data-fskey="' + key + '"] output').forEach((o) => { o.textContent = get() + '%'; o.parentNode.querySelector('.fs-reset').hidden = get() === 100; }); };
+  const reset = el('button', { type: 'button', class: 'fs-btn fs-reset', title: 'Анхны хэмжээ', onclick: (e) => { e.preventDefault(); setv(100); } }, '↺');
+  const box = el('span', { class: 'fs', 'data-fskey': key },
+    el('span', { class: 'fs-lab' }, 'Сайт дээрх үсгийн хэмжээ' + (note ? ' (' + note + ')' : '') + ':'),
+    el('button', { type: 'button', class: 'fs-btn', 'aria-label': 'Жижигрүүлэх', title: 'Жижигрүүлэх', onclick: (e) => { e.preventDefault(); setv(get() - 10); } }, 'A−'),
+    val,
+    el('button', { type: 'button', class: 'fs-btn', 'aria-label': 'Томруулах', title: 'Томруулах', onclick: (e) => { e.preventDefault(); setv(get() + 10); } }, 'A+'),
+    reset);
+  show();
+  return box;
 }
 function objectEditor(schema, obj, onChange) { const g = el('div', { class: 'grid2' }); schema.forEach((f) => g.append(fieldInput(f, obj, onChange))); return g; }
 function listEditor({ items, schema, title, addLabel, blank, onChange, pill, extra }) {
@@ -424,7 +443,7 @@ async function drawPanel() {
   } else if (tab === 'support') {
     content.support = content.support || { text: '', text_en: '' };
     p.append(el('p', { class: 'hint', style: 'margin-bottom:16px' }, 'Энэ текст «Хандив өгөх» хуудасны дээд хэсэгт харагдана. Дансны дугаар, хүлээн авагчийн нэр, банк, QPay, гадаадаас хандив өгөх холбоос (Ko-fi, PayPal гэх мэт)-ийг бичнэ үү.'));
-    p.append(el('div', { class: 'card' }, objectEditor([F('text', 'Хандивын мэдээлэл (монгол)', 'textarea', { full: true }), F('text_en', 'Donation info (English)', 'textarea', { full: true })], content.support, markDirty('content'))));
+    p.append(el('div', { class: 'card' }, objectEditor([F('text', 'Хандивын мэдээлэл (монгол)', 'textarea', { full: true, size: 'support.text' }), F('text_en', 'Donation info (English)', 'textarea', { full: true })], content.support, markDirty('content'))));
     p.querySelectorAll('textarea').forEach((t) => { t.rows = 8; });
   } else if (tab === 'msgs') {
     p.append(el('p', { class: 'hint' }, 'Ачаалж байна…'));
@@ -484,7 +503,7 @@ function csv(name, rows) {
 $('save').onclick = async () => {
   $('save').disabled = true; status('Хадгалж байна…');
   try {
-    if (dirty.content) { await FB.saveContent({ home: content.home, games: content.games, about: content.about, jobs: content.jobs, support: content.support || null }); dirty.content = false; }
+    if (dirty.content) { await FB.saveContent({ sizes: content.sizes || {}, home: content.home, games: content.games, about: content.about, jobs: content.jobs, support: content.support || null }); dirty.content = false; }
     if (dirty.members) {
       await FB.saveMembers({ posts: members.posts }); dirty.members = false;
       const used = new Set(members.posts.flatMap((x) => x.images || []));
@@ -509,10 +528,10 @@ else {
     $('gate-msg').textContent = 'Ачаалж байна…'; $('gate-login').classList.add('hidden');
     const db = await FB.getContent().catch(() => null);
     const sp = await load('/content/support.json');
-    if (db) content = { home: { ...HOME_DEFAULT, ...(db.home || {}) }, games: db.games || [], about: db.about || {}, jobs: db.jobs || [], support: db.support || sp || { text: '', text_en: '' } };
+    if (db) content = { sizes: db.sizes || {}, home: { ...HOME_DEFAULT, ...(db.home || {}) }, games: db.games || [], about: db.about || {}, jobs: db.jobs || [], support: db.support || sp || { text: '', text_en: '' } };
     else {
       const [g, a, j] = await Promise.all([load('/content/games.json'), load('/content/about.json'), load('/content/jobs.json')]);
-      content = { home: { ...HOME_DEFAULT }, games: (g && g.games) || [], about: a || {}, jobs: (j && j.jobs) || [], support: sp || { text: '', text_en: '' } };
+      content = { sizes: {}, home: { ...HOME_DEFAULT }, games: (g && g.games) || [], about: a || {}, jobs: (j && j.jobs) || [], support: sp || { text: '', text_en: '' } };
     }
     members = await FB.getMembers().catch(() => ({ posts: [] }));
     if (!members.posts) members.posts = [];
