@@ -40,6 +40,10 @@ export async function initFirebase(config, adminEmails) {
     // members-only posts
     async getMembers() { const s = await F.getDoc(F.doc(db, 'site', 'members')); return s.exists() ? s.data() : { posts: [] }; },
     saveMembers(data) { return F.setDoc(F.doc(db, 'site', 'members'), { ...data, updatedAt: F.serverTimestamp() }); },
+    // pictures in members-only posts (compressed JPEG data URLs, one per document)
+    async addMemberImage(data) { const r = await F.addDoc(F.collection(db, 'memberImages'), { data, at: F.serverTimestamp() }); return r.id; },
+    async getMemberImage(id) { const s = await F.getDoc(F.doc(db, 'memberImages', id)); return s.exists() ? s.data().data : null; },
+    deleteMemberImage(id) { return F.deleteDoc(F.doc(db, 'memberImages', id)); },
 
     // comments
     async listComments(game) {
