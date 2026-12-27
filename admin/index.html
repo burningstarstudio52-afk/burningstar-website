@@ -62,6 +62,7 @@ textarea{min-height:80px;resize:vertical}
 .ans dt{color:var(--muted);font-size:13px}.ans dd{margin:0;white-space:pre-wrap;color:#fff}
 .ans dt.sec{grid-column:1/-1;color:var(--accent-2);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .fs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px;color:var(--muted);font-weight:400}.fs-btn{min-width:34px;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:#16151C;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.fs-btn:hover{border-color:#3B82F6}.fs-val{min-width:44px;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
+.utable-wrap{padding:0;overflow-x:auto}.utable{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}.utable th,.utable td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}.utable th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}.utable tr:last-child td{border-bottom:0}.utable a{color:#8EC1FF;text-decoration:none}
 .gal{display:flex;flex-wrap:wrap;gap:10px}.pimg{position:relative}.pimg .pdel{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid #3A3645;background:rgba(11,10,15,.85);color:#fff;cursor:pointer;font-size:13px;line-height:1}.pimg .pdel:hover{border-color:#C0504D;color:#FF8A86}.gal button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px}.gal img{width:160px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.gal button:hover img,.gal button:focus-visible img{border-color:var(--accent,#3B82F6)}
 #viewer{position:fixed;inset:0;z-index:1000;background:#07070B;display:none;flex-direction:column}
 #viewer.open{display:flex}
@@ -261,7 +262,7 @@ const markDirty = (k) => () => { dirty[k] = true; status('Хадгалаагүй
 function status(t, cls) { const s = $('status'); s.textContent = t; s.className = 'status ' + (cls || ''); }
 window.addEventListener('beforeunload', (e) => { if (dirty.content || dirty.members) { e.preventDefault(); e.returnValue = ''; } });
 
-const TABS = [['home', 'Нүүр хуудас'], ['games', 'Тоглоомууд'], ['about', 'Бидний тухай'], ['jobs', 'Ажлын байр'], ['members', 'Гишүүдийн мэдээ'], ['support', 'Хандивын мэдээлэл'], ['apps', 'Ирсэн анкетууд'], ['msgs', 'Санал, хандив, хамтын ажиллагаа'], ['subs', 'Мэдээ авагчид']];
+const TABS = [['home', 'Нүүр хуудас'], ['games', 'Тоглоомууд'], ['about', 'Бидний тухай'], ['jobs', 'Ажлын байр'], ['members', 'Гишүүдийн мэдээ'], ['support', 'Хандивын мэдээлэл'], ['apps', 'Ирсэн анкетууд'], ['msgs', 'Санал, хандив, хамтын ажиллагаа'], ['users', 'Бүртгэлтэй гишүүд'], ['subs', 'Мэдээ авагчид']];
 function setMenu(open) { document.body.classList.toggle('menu-open', open); $('menu-btn').setAttribute('aria-expanded', String(open)); $('menu-backdrop').hidden = !open; if (open) { const b = $('tabs').querySelector('[aria-selected="true"]'); if (b) b.focus(); } }
 $('menu-btn').onclick = () => setMenu(!document.body.classList.contains('menu-open'));
 $('menu-backdrop').onclick = () => setMenu(false);
@@ -470,6 +471,28 @@ async function drawPanel() {
       });
     };
     filter.onchange = drawList; drawList(); p.append(box);
+  } else if (tab === 'users') {
+    p.append(el('p', { class: 'hint' }, 'Ачаалж байна…'));
+    const all = await FB.listUsers().catch(() => null); p.replaceChildren();
+    const list = all && all.filter((u) => !ADMIN_EMAILS.map((x) => x.toLowerCase()).includes(String(u.email || '').toLowerCase()));
+    if (!list) { p.append(el('p', { class: 'status err' }, 'Жагсаалтыг уншиж чадсангүй. Firestore-ийн шинэ дүрмийг тавьсан эсэхээ шалгаарай.')); return; }
+    const d2 = (v) => { if (!v) return '—'; const d = new Date(v); return isNaN(d) ? '—' : d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); };
+    const prov = (x) => x === 'google.com' ? 'Google' : x === 'password' ? 'И-мэйл, нууц үг' : (x || '—');
+    list.sort((a, b) => (Date.parse(b.joined) || 0) - (Date.parse(a.joined) || 0));
+    p.append(el('div', { class: 'card-head' }, el('h3', {}, `Бүртгэлтэй ${list.length} гишүүн`), el('span', { class: 'sp' }),
+      el('button', { class: 'btn sm', type: 'button', onclick: () => csv('gishuud.csv', [['Нэр', 'Gmail', 'Нэвтэрсэн арга', 'Бүртгүүлсэн', 'Сүүлд орсон'], ...list.map((u) => [u.name, u.email, prov(u.provider), d2(u.joined), d2(u.lastLogin)])]) }, 'CSV татах')));
+    p.append(el('p', { class: 'hint', style: 'margin-bottom:12px' }, 'Шинэчлэлээс өмнө бүртгүүлсэн гишүүд сайт руу дараагийн удаа ороход энд нэмэгдэнэ. Бүх бүртгэлийг Firebase → Authentication → Users хэсгээс харж болно.'));
+    const q = el('input', { type: 'search', placeholder: 'Нэр эсвэл Gmail-ээр хайх…', style: 'width:100%;margin-bottom:12px' });
+    const tb = el('tbody');
+    const draw = () => {
+      const k = q.value.trim().toLowerCase();
+      const rows = list.filter((u) => !k || (u.name || '').toLowerCase().includes(k) || (u.email || '').toLowerCase().includes(k));
+      tb.replaceChildren(...rows.map((u, i) => el('tr', {}, el('td', {}, String(i + 1)), el('td', {}, u.name || '—'), el('td', {}, el('a', { href: 'mailto:' + u.email }, u.email || '—')), el('td', {}, prov(u.provider)), el('td', {}, d2(u.joined)), el('td', {}, d2(u.lastLogin)))));
+      if (!rows.length) tb.append(el('tr', {}, el('td', { colspan: '6', class: 'hint' }, list.length ? 'Олдсонгүй.' : 'Одоогоор бүртгэлтэй гишүүн алга.')));
+    };
+    q.oninput = draw;
+    p.append(q, el('div', { class: 'card utable-wrap' }, el('table', { class: 'utable' }, el('thead', {}, el('tr', {}, ...['#', 'Нэр', 'Gmail', 'Нэвтэрсэн арга', 'Бүртгүүлсэн', 'Сүүлд орсон'].map((h) => el('th', {}, h)))), tb)));
+    draw();
   } else if (tab === 'subs') {
     p.append(el('p', { class: 'hint' }, 'Ачаалж байна…'));
     const list = await FB.listSubs().catch(() => null); p.replaceChildren();

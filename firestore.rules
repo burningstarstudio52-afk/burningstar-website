@@ -47,6 +47,19 @@ service cloud.firestore {
     }
 
     // Newsletter subscriptions — one document per user
+    // Registered members (one small record per account) — the member writes their own, admin reads all
+    match /users/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'provider', 'joined', 'lastLogin'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.provider is string && request.resource.data.provider.size() <= 30
+        && request.resource.data.joined is string && request.resource.data.joined.size() <= 40
+        && request.resource.data.lastLogin == request.time;
+      allow delete: if isAdmin();
+    }
+
     match /subscribers/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create, update: if signedIn() && request.auth.uid == uid

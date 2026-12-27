@@ -22,7 +22,20 @@ export async function initFirebase(config, adminEmails) {
   return {
     get user() { return current; },
     isAdmin, name,
-    onUser(cb) { return A.onAuthStateChanged(auth, (u) => { current = u; cb(u); }); },
+    onUser(cb) {
+      return A.onAuthStateChanged(auth, (u) => {
+        current = u; cb(u);
+        if (u && u.email) {
+          // keep a small member record so the admin can see who has an account
+          F.setDoc(F.doc(db, 'users', u.uid), {
+            name: name(u), email: u.email,
+            provider: ((u.providerData && u.providerData[0] && u.providerData[0].providerId) || 'password').slice(0, 30),
+            joined: String((u.metadata && u.metadata.creationTime) || '').slice(0, 40),
+            lastLogin: F.serverTimestamp(),
+          }, { merge: true }).catch(() => {});
+        }
+      });
+    },
     signInGoogle() { return A.signInWithPopup(auth, new A.GoogleAuthProvider()); },
     signInEmail(email, pw) { return A.signInWithEmailAndPassword(auth, email, pw); },
     async signUpEmail(displayName, email, pw) {
@@ -66,6 +79,7 @@ export async function initFirebase(config, adminEmails) {
       const ref = F.doc(db, 'subscribers', current.uid);
       return on ? F.setDoc(ref, { name: name(), email: current.email || '', since: F.serverTimestamp() }) : F.deleteDoc(ref);
     },
+    async listUsers() { const s = await F.getDocs(F.collection(db, 'users')); return s.docs.map((d) => ({ id: d.id, ...d.data(), lastLogin: ts(d.data().lastLogin) })); },
     async listSubs() { const s = await F.getDocs(F.collection(db, 'subscribers')); return s.docs.map((d) => ({ id: d.id, ...d.data(), since: ts(d.data().since) })); },
 
     // feedback / donation / partnership messages
