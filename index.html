@@ -189,6 +189,19 @@ dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
 .hero h1{font-weight:800;font-size:clamp(40px,6vw,76px);line-height:1.05;max-width:900px}
 .hero-sub{margin:0;font-size:19px;color:var(--muted);max-width:620px}
 .hero-logo{flex:1 1 280px;width:100%;max-width:340px;height:auto;margin:0 auto}
+@media (max-width:860px){
+  .hero-inner{justify-content:center;padding-top:64px;padding-bottom:72px;gap:40px}
+  .hero-text{align-items:center;text-align:center;gap:22px}
+  .hero h1,.hero-sub{margin-left:auto;margin-right:auto}
+  .hero-sub{max-width:34ch}
+  .hero-text .row{justify-content:center;width:100%}
+  .hero-glow{left:50%;right:auto;transform:translateX(-50%);top:auto;bottom:-120px;width:520px;height:520px}
+  .hero-logo{max-width:240px}
+}
+@media (max-width:560px){
+  .hero-text .row{flex-direction:column;align-items:stretch;max-width:320px}
+  .hero-text .row .btn{justify-content:center;text-align:center}
+}
 .row{display:flex;flex-wrap:wrap;gap:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .section{padding-top:96px;padding-bottom:112px}
