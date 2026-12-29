@@ -49,7 +49,24 @@ const STATUS_FIELDS = [
   { id: 'status_other', type: 'text', label: 'Тодруулна уу', label_en: 'Please specify', dependsOn: 'status', dependsValue: 'Бусад' },
 ];
 const ABOUT_FIELDS = [{"id": "s6", "type": "section", "label": "Өөрийн тухай", "label_en": "About you"}, {"id": "about_me", "type": "textarea", "label": "Өөрийнхөө тухай бичээрэй", "label_en": "Tell us about yourself", "placeholder": "Сонирхол, мөрөөдөл, яагаад манай багт нэгдэхийг хүсэж байгаа, бусад зүйл…", "placeholder_en": "Your interests, goals, why you want to join us, anything else…"}];
+// question packs added later to the Digital 2D Artist form; each is added once, then the admin owns it
+const PACKS = { 'd2d-color-1': { after: 'device', fields: [{"id": "own_device", "type": "radio", "label": "Танд өөрийн гэсэн зураг зурах төхөөрөмж байгаа юу?", "label_en": "Do you have your own drawing device?", "required": true, "options": "Тийм | Yes\nҮгүй | No"}] },
+  'd2d-color-2': { after: 'software', fields: [{"id": "s_skill", "type": "section", "label": "Ур чадвар", "label_en": "Skills"}, {"id": "color_theory", "type": "radio", "label": "Та өнгөний онолын (Color Theory) мэдлэгээ хэрхэн үнэлэх вэ?", "label_en": "How would you rate your knowledge of color theory?", "required": true, "options": "Анхан шатны | Beginner\nДунд шатны | Intermediate\nАхисан шатны | Advanced\nМэргэжлийн түвшний | Professional"}, {"id": "color_harmony", "type": "textarea", "label": "Өнгөний зохицлыг бий болгохдоо та юуг хамгийн их анхаардаг вэ?", "label_en": "What do you pay the most attention to when creating color harmony?", "required": true}] } };
+function applyPacks(list, job) {
+  if (!job || job.id !== 'digital-2d-artist') return list;
+  const done = job.packs || [];
+  let out = list;
+  for (const [k, pk] of Object.entries(PACKS)) {
+    if (done.includes(k) || pk.fields.every((f) => out.some((x) => x.id === f.id))) continue;
+    const add = pk.fields.filter((f) => !out.some((x) => x.id === f.id));
+    const at = out.findIndex((x) => x.id === pk.after);
+    out = at >= 0 ? [...out.slice(0, at + 1), ...add, ...out.slice(at + 1)] : [...out, ...add];
+  }
+  return out;
+}
+export const PACK_IDS = Object.keys(PACKS);
 function withStatus(list0, job) {
+  list0 = applyPacks(list0, job);
   const edited = !!(job && job.formEdited);
   if (!edited && job && job.id === 'digital-2d-artist' && !list0.some((f) => f.id === 'about_me')) list0 = [...list0, ...ABOUT_FIELDS];
   const list = list0.map((f) => {

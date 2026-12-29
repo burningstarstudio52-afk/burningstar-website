@@ -107,6 +107,14 @@
           "other": true
         },
         {
+          "id": "own_device",
+          "type": "radio",
+          "label": "Танд өөрийн гэсэн зураг зурах төхөөрөмж байгаа юу?",
+          "label_en": "Do you have your own drawing device?",
+          "required": true,
+          "options": "Тийм | Yes\nҮгүй | No"
+        },
+        {
           "id": "software",
           "type": "checkbox",
           "label": "Ямар программ ашиглаж зурдаг вэ?",
@@ -114,6 +122,27 @@
           "required": true,
           "options": "Procreate | Procreate\nPhotoshop | Photoshop\nClip Studio Paint | Clip Studio Paint\nKrita | Krita\nIbis Paint | Ibis Paint\nAseprite | Aseprite",
           "other": true
+        },
+        {
+          "id": "s_skill",
+          "type": "section",
+          "label": "Ур чадвар",
+          "label_en": "Skills"
+        },
+        {
+          "id": "color_theory",
+          "type": "radio",
+          "label": "Та өнгөний онолын (Color Theory) мэдлэгээ хэрхэн үнэлэх вэ?",
+          "label_en": "How would you rate your knowledge of color theory?",
+          "required": true,
+          "options": "Анхан шатны | Beginner\nДунд шатны | Intermediate\nАхисан шатны | Advanced\nМэргэжлийн түвшний | Professional"
+        },
+        {
+          "id": "color_harmony",
+          "type": "textarea",
+          "label": "Өнгөний зохицлыг бий болгохдоо та юуг хамгийн их анхаардаг вэ?",
+          "label_en": "What do you pay the most attention to when creating color harmony?",
+          "required": true
         },
         {
           "id": "s4",

@@ -141,7 +141,7 @@ textarea{min-height:80px;resize:vertical}
 
 <script type="module">
 import { firebaseConfig, ADMIN_EMAILS } from '/js/firebase-config.js';
-import { effectiveForm } from '/js/apply.js';
+import { effectiveForm, PACK_IDS } from '/js/apply.js';
 import { initFirebase } from '/js/fb.js';
 
 const $ = (id) => document.getElementById(id);
@@ -183,7 +183,7 @@ const QTYPES = [['text', 'Богино хариулт'], ['textarea', 'Урт х
 const qid = () => 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 function questionEditor(p, job) {
   const form = structuredClone(effectiveForm(job));
-  const changed = () => { job.form = form; job.formEdited = true; markDirty('content')(); };
+  const changed = () => { job.form = form; job.formEdited = true; if (job.id === 'digital-2d-artist') job.packs = [...new Set([...(job.packs || []), ...PACK_IDS])]; markDirty('content')(); };
   const wrap = el('div', { class: 'qlist' });
   p.append(el('div', { class: 'card-head', style: 'margin-bottom:6px' },
     el('button', { class: 'btn sm', type: 'button', onclick: () => { editingJob = null; drawPanel(); } }, '← Ажлын байрууд'), el('span', { class: 'sp' }),
