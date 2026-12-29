@@ -163,8 +163,8 @@
         {
           "id": "about_me",
           "type": "textarea",
-          "label": "Өөрийнхөө тухай бичээрэй (заавал биш)",
-          "label_en": "Tell us about yourself (optional)",
+          "label": "Өөрийнхөө тухай бичээрэй",
+          "label_en": "Tell us about yourself",
           "placeholder": "Сонирхол, мөрөөдөл, яагаад манай багт нэгдэхийг хүсэж байгаа, бусад зүйл…",
           "placeholder_en": "Your interests, goals, why you want to join us, anything else…"
         }

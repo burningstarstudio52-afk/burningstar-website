@@ -48,15 +48,16 @@ const STATUS_FIELDS = [
   { id: 'status', type: 'radio', label: 'Та', label_en: 'You are', required: true, options: 'ЕБС-ийн ахлах ангийн сурагч | High school student\nОюутан | University student\nБусад | Other' },
   { id: 'status_other', type: 'text', label: 'Тодруулна уу', label_en: 'Please specify', dependsOn: 'status', dependsValue: 'Бусад' },
 ];
-const ABOUT_FIELDS = [{"id": "s6", "type": "section", "label": "Өөрийн тухай", "label_en": "About you"}, {"id": "about_me", "type": "textarea", "label": "Өөрийнхөө тухай бичээрэй (заавал биш)", "label_en": "Tell us about yourself (optional)", "placeholder": "Сонирхол, мөрөөдөл, яагаад манай багт нэгдэхийг хүсэж байгаа, бусад зүйл…", "placeholder_en": "Your interests, goals, why you want to join us, anything else…"}];
+const ABOUT_FIELDS = [{"id": "s6", "type": "section", "label": "Өөрийн тухай", "label_en": "About you"}, {"id": "about_me", "type": "textarea", "label": "Өөрийнхөө тухай бичээрэй", "label_en": "Tell us about yourself", "placeholder": "Сонирхол, мөрөөдөл, яагаад манай багт нэгдэхийг хүсэж байгаа, бусад зүйл…", "placeholder_en": "Your interests, goals, why you want to join us, anything else…"}];
 function withStatus(list0, job) {
-  if (job && job.id === 'digital-2d-artist' && !list0.some((f) => f.id === 'about_me')) list0 = [...list0, ...ABOUT_FIELDS];
+  const edited = !!(job && job.formEdited);
+  if (!edited && job && job.id === 'digital-2d-artist' && !list0.some((f) => f.id === 'about_me')) list0 = [...list0, ...ABOUT_FIELDS];
   const list = list0.map((f) => {
     if (f.id === 'address' && f.type !== 'location') return { ...f, type: 'location' };
     if (f.id === 'gender' && f.options) return { ...f, options: String(f.options).split('\n').filter((o) => !/Хэлэхийг хүсэхгүй|Prefer not/i.test(o)).join('\n') };
     return f;
   });
-  if (list.some((f) => f.id === 'status')) return list;
+  if (edited || list.some((f) => f.id === 'status')) return list;
   const out = [...list];
   let at = -1;
   ['age', 'name'].some((k) => { at = out.findIndex((f) => f.id === k); return at >= 0; });
@@ -64,6 +65,9 @@ function withStatus(list0, job) {
   out.splice(at + 1, 0, ...STATUS_FIELDS);
   return out;
 }
+
+// the questions a job's form shows right now (used by the admin question editor)
+export function effectiveForm(job) { return withStatus((job && Array.isArray(job.form) && job.form.length) ? job.form : defaultForm(job), job); }
 
 export function defaultForm(job) {
   const f = [
