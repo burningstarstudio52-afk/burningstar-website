@@ -114,7 +114,7 @@ async function compress(file) {
   return url;
 }
 
-export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBack, custom }) {
+export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBack, custom, preview }) {
   let lang = siteLang === 'en' ? 'en' : 'mn';
   const C = custom || null;
   const fields = C ? C.fields : withStatus((job && Array.isArray(job.form) && job.form.length) ? job.form : defaultForm(job), job);
@@ -135,7 +135,9 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
   function draw(sent) {
     const t = T[lang];
     host.replaceChildren();
-    const back = el('a', { href: C ? C.back : '#/careers', class: 'paper-back' }, C ? C.backLabel[lang] : t.back);
+    const back = preview
+      ? el('div', { class: 'preview-bar', role: 'note' }, el('b', {}, lang === 'en' ? 'Preview' : 'Урьдчилсан харагдац'), el('span', {}, lang === 'en' ? 'This is how applicants see the form. Nothing is sent from here. Changes not saved in the admin are shown too.' : 'Анкет бөглөх хүн яг ингэж харна. Эндээс юу ч илгээгдэхгүй. Админд хадгалаагүй засвар ч энд харагдана.'), el('button', { type: 'button', class: 'paper-btn ghost', onclick: () => window.close() }, lang === 'en' ? 'Close' : 'Хаах'))
+      : el('a', { href: C ? C.back : '#/careers', class: 'paper-back' }, C ? C.backLabel[lang] : t.back);
     const sheet = el('div', { class: 'paper', lang });
 
     // header
@@ -270,6 +272,7 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
         const first = form.querySelector('.invalid'); if (first) { first.scrollIntoView({ block: 'center' }); const i = first.querySelector('input,textarea,button'); if (i) i.focus({ preventScroll: true }); }
         return;
       }
+      if (preview) { err.className = 'paper-ok'; err.textContent = lang === 'en' ? '✓ Everything is filled in correctly. This is a preview, so nothing was sent.' : '✓ Бүх асуулт зөв бөглөгдлөө. Энэ бол урьдчилсан харагдац тул илгээгдээгүй.'; return; }
       if (!FB) { err.textContent = t.offline; return; }
       btn.disabled = true; btn.textContent = t.sending;
       // build answers in form language
