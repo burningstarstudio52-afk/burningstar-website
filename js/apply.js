@@ -277,6 +277,7 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
     if (!C || C.sign) form.append(el('div', { class: 'paper-sign' },
       el('button', { type: 'button', class: 'paper-tick sq', 'aria-pressed': String(!!state.__confirm), role: 'checkbox', 'aria-checked': String(!!state.__confirm), onclick: () => { state.__confirm = !state.__confirm; draw(false); focusField('__confirm'); }, 'data-id': '__confirm' }, el('i', { 'aria-hidden': 'true' }, state.__confirm ? '✓' : ''), t.confirm, el('abbr', { class: 'req', title: t.req }, '*'))));
 
+    form.append(el('p', { class: 'paper-privacy' }, lang === 'en' ? 'By sending, you agree to our ' : 'Илгээснээр та манай ', el('a', { href: '#/privacy', target: '_blank' }, lang === 'en' ? 'privacy policy' : 'нууцлалын бодлого'), lang === 'en' ? '.' : '-г зөвшөөрч байна.'));
     const err = el('p', { class: 'paper-err big', role: 'alert' });
     const btn = el('button', { type: 'submit', class: 'paper-btn' }, C ? C.send[lang] : t.send);
     form.append(el('div', { class: 'paper-foot' }, err, btn));

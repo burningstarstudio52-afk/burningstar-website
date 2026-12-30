@@ -57,6 +57,10 @@ export async function initFirebase(config, adminEmails) {
     async addMemberImage(data) { const r = await F.addDoc(F.collection(db, 'memberImages'), { data, at: F.serverTimestamp() }); return r.id; },
     async getMemberImage(id) { const s = await F.getDoc(F.doc(db, 'memberImages', id)); return s.exists() ? s.data().data : null; },
     deleteMemberImage(id) { return F.deleteDoc(F.doc(db, 'memberImages', id)); },
+    // public pictures (game screenshots, devlog) — anyone can see, only admin adds
+    async addSiteImage(data) { const r = await F.addDoc(F.collection(db, 'siteImages'), { data, at: F.serverTimestamp() }); return r.id; },
+    async getSiteImage(id) { const s = await F.getDoc(F.doc(db, 'siteImages', id)); return s.exists() ? s.data().data : null; },
+    deleteSiteImage(id) { return F.deleteDoc(F.doc(db, 'siteImages', id)); },
 
     // comments
     async listComments(game) {

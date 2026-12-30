@@ -268,8 +268,35 @@ dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
 .job-info{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:6px}
 .job h3{margin:0;font-size:20px;font-weight:600;color:#fff}.job p{margin:0;color:var(--dim);font-size:15px}
 .job .tag{background:#22202B;color:#C9C5D3}
+.glink{color:inherit;text-decoration:none}.glink:hover{color:var(--accent)}
+.devlog{display:flex;flex-direction:column;gap:20px;max-width:820px}
+.dl-post{display:flex;flex-direction:column;gap:12px}.dl-post .post-imgs.one button,.dl-post .post-imgs.one img{max-height:380px}.dl-post h3{margin:0;font-size:22px;color:#fff}
+.rich p{margin:0 0 12px;color:var(--dim);line-height:1.65}.rich h3{margin:22px 0 8px;font-size:19px;color:#fff}.rich ul{margin:0 0 12px;padding-left:22px;color:var(--dim);line-height:1.65}.rich li{margin:4px 0}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;align-self:flex-start;min-height:32px}
+.news-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:20px;padding:18px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--text)}
+.news-strip strong{color:#fff;font-size:17px;flex:1 1 240px}.news-strip .c{color:var(--accent);font-weight:600}.news-strip:hover{border-color:var(--accent)}
+.gp-head{display:flex;flex-direction:column;gap:14px;margin:18px 0 24px}.gp-head h1{margin:0}
+.gp-media{border-radius:20px;overflow:hidden;border:1px solid var(--line);max-height:560px}
+.gp-cols{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px;align-items:flex-start}
+.gp-main{flex:2 1 420px;min-width:0;display:flex;flex-direction:column;gap:8px}.gp-main .rich p{font-size:17px}
+.gp-side{flex:1 1 260px;min-width:0}.gp-side h3{margin:0 0 12px;font-size:17px;color:#fff}.gp-side h4{margin:18px 0 6px;font-size:14px;color:#fff}
+.gp-side dl,.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}.gp-side dt,.facts dt{color:var(--muted);font-size:14px}.gp-side dd,.facts dd{margin:0;color:#fff}
+.gp-side ul{margin:0;padding-left:18px;color:var(--dim);font-size:14px;line-height:1.6}
+h2.gp-h2{font-size:22px!important;line-height:1.3;letter-spacing:0;color:#fff;margin:44px 0 16px}
+#game-comments .comments{margin-top:40px}
+.press-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}.press-grid h3,.press-game h3{margin:0 0 14px;color:#fff;font-size:18px}.press-grid h4{margin:20px 0 8px;font-size:14px;color:#fff}
+.facts a{color:var(--accent)}
+.press-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}
+.pfile{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0F0E14;text-decoration:none;color:var(--dim);font-size:13px}
+.pfile img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#16151C;border-radius:8px}.pfile:hover{border-color:var(--accent);color:#fff}
+.press-game{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.legal{max-width:760px}.legal .rich p,.legal .rich li{font-size:16px}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px}.foot-links a{color:#9A95A6}
+.socials{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}.socials:empty{display:none}
+.soc{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:#C9C5D3;text-decoration:none;font-size:14px}.soc:hover{border-color:var(--accent);color:#fff}
 .preview-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 auto 18px;max-width:880px;padding:14px 18px;border:1px dashed var(--accent);border-radius:14px;background:#0F1A2B;color:#C9DBF5;font-size:14px}.preview-bar b{color:#fff;font-size:15px}.preview-bar span{flex:1 1 280px}.preview-bar .paper-btn{min-height:40px;padding:0 16px}
 .paper-ok{color:#7FE0A3!important}
+.paper-privacy{margin:14px 0 0;font-size:13px;color:var(--muted)}.paper-privacy a{color:var(--accent)}
 .post-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:6px}
 .post-imgs.one{grid-template-columns:1fr}
 .post-imgs button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0F0E14;cursor:zoom-in;aspect-ratio:4/3}
@@ -323,6 +350,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <div class="menu" id="site-menu">
 <a href="#/" data-page="home" data-i18n="navHome">Нүүр</a>
 <a href="#/games" data-page="games" data-i18n="navGames">Тоглоомууд</a>
+<a href="#/devlog" data-page="devlog" data-i18n="navDevlog">Мэдээ</a>
 <a href="#/about" data-page="about" data-i18n="navAbout">Бидний тухай</a>
 <a href="#/careers" data-page="careers" data-i18n="navCareers">Ажлын байр</a>
 <a href="#/members" data-page="members" data-i18n="navMembers">Гишүүд</a>
@@ -363,6 +391,7 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <a class="tile" href="#/about"><span class="kicker" data-i18n="aboutKicker"></span><strong data-i18n="navAbout"></strong><span class="t" data-i18n="tileAbout"></span><span class="c"><span data-i18n="open"></span> →</span></a>
 <a class="tile" href="#/careers"><span class="kicker" data-i18n="jobsKicker"></span><strong data-i18n="jobsTitle"></strong><span class="t" data-i18n="tileJobs"></span><span class="c"><span data-i18n="open"></span> →</span></a>
 </div>
+<div id="home-news"></div>
 </div>
 </section>
 
@@ -375,6 +404,25 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <div id="games-comments"></div>
 </div>
 </section>
+
+<!-- GAME DETAIL -->
+<section class="page" id="page-game"><div class="wrap section" id="game-host"></div></section>
+
+<!-- DEVLOG -->
+<section class="page" id="page-devlog">
+<div class="wrap section">
+<p class="kicker" data-i18n="devlogKicker" style="margin-bottom:12px"></p>
+<h2 class="display" data-i18n="devlogTitle" style="margin-bottom:12px"></h2>
+<p class="muted" data-i18n="devlogSub" style="font-size:17px;margin:0 0 40px;max-width:640px"></p>
+<div id="devlog-list" class="devlog"></div>
+</div>
+</section>
+
+<!-- PRESS KIT -->
+<section class="page" id="page-press"><div class="wrap section" id="press-host"></div></section>
+
+<!-- PRIVACY -->
+<section class="page" id="page-privacy"><div class="wrap section"><article class="legal" id="privacy-host"></article></div></section>
 
 <!-- ABOUT -->
 <section class="page" id="page-about">
@@ -465,7 +513,8 @@ footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;ju
 <footer>
 <div class="wrap">
 <span>© <span id="year">2026</span> Burning Star Studio · <span data-i18n="location"></span></span>
-<span style="display:flex;flex-wrap:wrap;gap:16px"><a href="#/contact" style="color:#9A95A6" data-i18n="navContact"></a><a href="mailto:burningstarstudio52@gmail.com" style="color:#9A95A6">burningstarstudio52@gmail.com</a></span>
+<span class="foot-links"><a href="#/contact" data-i18n="navContact"></a><a href="#/press" data-i18n="navPress"></a><a href="#/privacy" data-i18n="navPrivacy"></a><a href="mailto:burningstarstudio52@gmail.com">burningstarstudio52@gmail.com</a></span>
+<span class="socials" id="socials" aria-label="Social"></span>
 </div>
 </footer>
 
@@ -474,6 +523,7 @@ import { firebaseConfig, ADMIN_EMAILS } from '/js/firebase-config.js';
 import { initFirebase } from '/js/fb.js';
 import { renderApplication } from '/js/apply.js';
 import { CONTACT } from '/js/contact.js';
+import { PRIVACY_DEFAULT } from '/js/privacy.js';
 const TEXT = {
   mn: {
     navHome:'Нүүр', navContact:'Бидэнтэй холбогдох', navFeedback:'Санал, гомдол', navDonate:'Хандив өгөх', navPartner:'Хамтран ажиллах', contactTitle:'Бидэнтэй холбогдох', contactSub:'Санал хүсэлт, дэмжлэг, хамтын ажиллагаа — бид таныг сонсоход үргэлж бэлэн.', toContact:'Бүх сонголт руу буцах', navGames:'Тоглоомууд', navMembers:'Гишүүд', google:'Google-ээр нэвтрэх', or:'эсвэл', password:'Нууц үг', forgot:'Нууц үгээ мартсан', toSignup:'Шинээр бүртгүүлэх', toLogin:'Бүртгэлтэй юу? Нэвтрэх', loginSub:'Сэтгэгдэл үлдээх, мэдээ авахын тулд нэвтэрнэ үү.', signupSub:'Үнэгүй бүртгүүлээрэй.', resetSent:'Нууц үг сэргээх холбоосыг и-мэйлээр илгээлээ.', authErr:'И-мэйл эсвэл нууц үг буруу байна.', authErrUsed:'Энэ и-мэйлээр бүртгэл аль хэдийн байна. Нэвтэрнэ үү.', authErrWeak:'Нууц үг дор хаяж 6 тэмдэгт байх ёстой.', authErrEmail:'И-мэйлээ зөв оруулна уу.', authOff:'Нэвтрэх систем удахгүй нээгдэнэ.', login:'Нэвтрэх', signup:'Бүртгүүлэх', logout:'Гарах', admin:'Админ',
@@ -484,12 +534,13 @@ const TEXT = {
     heroKicker:'Монголын тоглоом хөгжүүлэгч студи', heroTitle:'Зарим од нарнаас ч том.',
     heroSub:'Burning Star Studio бол Монгол Улсад төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг бүтээлч баг юм.',
     heroCta1:'Тоглоомууд үзэх', heroCta2:'Манай багт нэгдэх',
+    navDevlog:'Мэдээ', navPress:'Хэвлэлд', navPrivacy:'Нууцлалын бодлого', devlogKicker:'Хөгжүүлэлтийн тэмдэглэл', devlogTitle:'Мэдээ', devlogSub:'Манай тоглоомуудын хөгжүүлэлтийн явц, шинэчлэл, студийн мэдээ.', noPosts:'Одоогоор мэдээ алга. Удахгүй!', latestNews:'Сүүлийн мэдээ', allNews:'Бүх мэдээ', readMore:'Цааш унших', showLess:'Хураах', backGames:'Тоглоомууд руу буцах', screenshots:'Дэлгэцийн зургууд', gInfo:'Тоглоомын мэдээлэл', gGenre:'Төрөл', gPlatforms:'Платформ', gStatus:'Төлөв', gReq:'Системийн шаардлага', gNotFound:'Энэ тоглоом олдсонгүй.', pressKicker:'Хэвлэл мэдээлэлд', pressTitle:'Press kit', pressSub:'Сэтгүүлч, блогер, стримерүүдэд зориулсан студи болон тоглоомын мэдээлэл, лого, зургууд. Чөлөөтэй ашиглаарай.', pFacts:'Студийн мэдээлэл', pName:'Нэр', pFounded:'Байгуулагдсан', pBased:'Байршил', pTeam:'Баг', pContact:'Холбоо барих', pWeb:'Вэбсайт', pAbout:'Танилцуулга', pLogos:'Лого', pGames:'Тоглоомууд', pDownload:'Татах', pTrailer:'Трэйлер', pSocial:'Сошиал', updatedOn:'Шинэчилсэн',
     gamesKicker:'Бидний бүтээл', gamesTitle:'Манай тоглоомууд', released:'Гарсан', soon:'Удахгүй', demo:'Демо', more:'Дэлгэрэнгүй', play:'itch.io дээр тоглох', trailer:'Трэйлер удахгүй',
     tileGames:'Манай гаргасан болон хөгжүүлж буй тоглоомуудтай танилцаарай.', tileAbout:'Студийн түүх, баг болон бидний үнэт зүйлс.', tileJobs:'Манай багт нэгдэх хүсэлтэй бол өөрийгөө танилцуулаарай.',
     aboutKicker:'Бидний тухай', jobsKicker:'Ажлын байр', jobsTitle:'Манай багт нэгдээрэй',
     myAppsT:'Миний анкетууд', myAppsSub:'Таны илгээсэн анкетын хариу энд харагдана. Дэлгэрэнгүйг Gmail рүү тань илгээнэ.', stNew:'Хянагдаж байна', stStage1:'1-р шатанд тэнцсэн', stHired:'Сонгогдсон', stRejected:'Сонгогдоогүй', msgRejected:'Анкет илгээсэнд баярлалаа. Харамсалтай нь энэ удаад таныг сонгох боломжгүй боллоо. Дараагийн ажлын байрны заруудад дахин хүсэлт гаргахыг урьж байна.', msgNew:'Анкетыг тань хүлээн авсан. Удахгүй хариу өгнө.', msgStage1:'Баяр хүргэе! Та 1-р шатанд тэнцлээ. Дараагийн шатны мэдээллийг Gmail рүү тань илгээнэ.', msgHired:'Баяр хүргэе! Та манай {role} боллоо. Бусад мэдээллийг Gmail рүү тань илгээнэ.', sentOn:'Илгээсэн', generalApp:'Ерөнхий анкет',
     jobsSub:'Бид тоглоомд дуртай, авьяаслаг хүмүүстэй хамтран ажиллахыг үргэлж хүсдэг.', noJobs:'Одоогоор нээлттэй ажлын байр байхгүй байна. Гэхдээ та доорх маягтаар өөрийгөө танилцуулж болно — шинэ ажлын байр нээгдэхэд бид тантай холбогдоно.',
-    location:'Улаанбаатар', applyBtn:'Анкет бөглөх', generalBtn:'Ерөнхий анкет бөглөх', details:'Дэлгэрэнгүй', less:'Хураах', duties:'Гүйцэтгэх үүрэг', reqs:'Тавигдах шаардлага', deadline:'Хүлээн авах эцсийн хугацаа', extraQ:'Энэ ажлын байрны нэмэлт асуулт', formTitle:'Өөрийгөө танилцуулаарай',
+    location:'Монгол Улс', applyBtn:'Анкет бөглөх', generalBtn:'Ерөнхий анкет бөглөх', details:'Дэлгэрэнгүй', less:'Хураах', duties:'Гүйцэтгэх үүрэг', reqs:'Тавигдах шаардлага', deadline:'Хүлээн авах эцсийн хугацаа', extraQ:'Энэ ажлын байрны нэмэлт асуулт', formTitle:'Өөрийгөө танилцуулаарай',
     formSub:'Зарлагдсан ажлын байр байхгүй байсан ч та өөрийн танилцуулга, портфолиогоо илгээж болно. Бид бүх анкетыг уншдаг.',
     formMail:'Эсвэл и-мэйлээр:', fName:'Овог нэр', fEmail:'И-мэйл', fPhone:'Утас', fRole:'Сонирхож буй ажлын байр',
     fPortfolio:'Портфолио / CV холбоос', fAbout:'Өөрийн тухай товч', openRole:'Бусад / Ерөнхий анкет',
@@ -506,12 +557,13 @@ const TEXT = {
     heroKicker:'Independent game studio from Mongolia', heroTitle:'Some stars are even bigger than the sun.',
     heroSub:'Burning Star Studio is a creative team based in Mongolia, building games for PC and mobile.',
     heroCta1:'See our games', heroCta2:'Join the team',
+    navDevlog:'Devlog', navPress:'Press kit', navPrivacy:'Privacy policy', devlogKicker:'Development log', devlogTitle:'News', devlogSub:'Progress on our games, updates and studio news.', noPosts:'No posts yet. Coming soon!', latestNews:'Latest news', allNews:'All news', readMore:'Read more', showLess:'Show less', backGames:'Back to games', screenshots:'Screenshots', gInfo:'Game info', gGenre:'Genre', gPlatforms:'Platforms', gStatus:'Status', gReq:'System requirements', gNotFound:'This game was not found.', pressKicker:'For press', pressTitle:'Press kit', pressSub:'Studio and game facts, logos and pictures for journalists, bloggers and streamers. Free to use.', pFacts:'Studio facts', pName:'Name', pFounded:'Founded', pBased:'Based in', pTeam:'Team', pContact:'Contact', pWeb:'Website', pAbout:'About', pLogos:'Logos', pGames:'Games', pDownload:'Download', pTrailer:'Trailer', pSocial:'Social', updatedOn:'Updated',
     gamesKicker:'Our work', gamesTitle:'Our games', released:'Released', soon:'Coming soon', demo:'Demo', more:'Learn more', play:'Play on itch.io', trailer:'Trailer coming soon',
     tileGames:'Explore the games we have released and are building now.', tileAbout:'Our story, our team and what we value.', tileJobs:'Want to join the team? Introduce yourself.',
     aboutKicker:'About us', jobsKicker:'Careers', jobsTitle:'Join our team',
     myAppsT:'My applications', myAppsSub:'Answers to the applications you sent appear here. Details are sent to your Gmail.', stNew:'Under review', stStage1:'Passed stage 1', stHired:'Selected', stRejected:'Not selected', msgRejected:'Thank you for applying. Unfortunately we cannot move forward with your application this time. We warmly invite you to apply for our future openings.', msgNew:'We received your application and will reply soon.', msgStage1:'Congratulations! You passed the first stage. We will email you about the next step.', msgHired:'Congratulations! You are now our {role}. We will email you the details.', sentOn:'Sent', generalApp:'General application',
     jobsSub:'We are always glad to meet talented people who love games.', noJobs:'There are no open positions right now. You can still introduce yourself with the form below — we will reach out when a role opens up.',
-    location:'Ulaanbaatar', applyBtn:'Apply', generalBtn:'Fill in a general application', details:'Details', less:'Show less', duties:'Responsibilities', reqs:'Requirements', deadline:'Apply by', extraQ:'Questions for this role', formTitle:'Introduce yourself',
+    location:'Mongolia', applyBtn:'Apply', generalBtn:'Fill in a general application', details:'Details', less:'Show less', duties:'Responsibilities', reqs:'Requirements', deadline:'Apply by', extraQ:'Questions for this role', formTitle:'Introduce yourself',
     formSub:'Even if there is no open role for you, send us your introduction and portfolio. We read every application.',
     formMail:'Or by email:', fName:'Full name', fEmail:'Email', fPhone:'Phone', fRole:'Position of interest',
     fPortfolio:'Portfolio / CV link', fAbout:'A short note about you', openRole:'Other / General application',
@@ -523,7 +575,7 @@ const TEXT = {
 
 let lang = 'mn';
 try { lang = localStorage.getItem('lang') || 'mn'; } catch (e) {}
-const data = { games: [], about: null, jobs: [] };
+const data = { games: [], about: null, jobs: [], devlog: [], social: {}, press: {}, privacy: null };
 const pick = (o, k) => (lang === 'en' && o[k + '_en']) ? o[k + '_en'] : (o[k] || '');
 const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 
@@ -554,14 +606,18 @@ function renderGames() {
     if (g.platforms) tags.append(el('span', 'tag', g.platforms));
     const st = ['soon', 'demo'].includes(g.status) ? g.status : 'released';
     tags.append(el('span', 'tag ' + (st === 'released' ? 'rel' : st), TEXT[lang][st]));
-    body.append(tags, fs(el('h3', null, pick(g, 'title')), 'game.title'), fs(el('p', null, pick(g, 'description')), 'game.description'));
+    const h3 = fs(el('h3'), 'game.title'); if (g.slug) { const ta = el('a', 'glink', pick(g, 'title')); ta.href = '#/games/' + encodeURIComponent(g.slug); h3.append(ta); } else h3.textContent = pick(g, 'title');
+    body.append(tags, h3, fs(el('p', null, pick(g, 'description')), 'game.description'));
+    const acts = el('div', 'row'); acts.style.gap = '12px'; acts.style.alignItems = 'center';
     if (g.link) {
       const itch = /itch\.io/i.test(g.link);
       const a = el('a', itch ? 'btn btn-primary play' : null, itch ? TEXT[lang].play : TEXT[lang].more + ' →');
       a.href = g.link; a.target = '_blank'; a.rel = 'noopener';
       if (!itch) { a.style.fontWeight = '600'; a.style.textDecoration = 'none'; }
-      body.append(a);
+      acts.append(a);
     }
+    if (g.slug) { const m = el('a', 'btn btn-ghost', TEXT[lang].more + ' →'); m.href = '#/games/' + encodeURIComponent(g.slug); acts.append(m); }
+    body.append(acts);
     card.append(body); box.append(card);
   });
 }
@@ -635,16 +691,20 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = TEXT[lang][n.dataset.i18n]; });
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   renderGames(); renderAbout(); renderJobs(); renderMyApps(); renderAccount(); renderComments(); renderMembers();
+  renderDevlog(); renderSocials(); renderRoutePage();
 }
 function route() {
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
   const p = parts[0];
-  const page = ['home', 'games', 'about', 'careers', 'members', 'apply', 'contact'].includes(p) ? p : 'home';
+  let page = ['home', 'games', 'about', 'careers', 'members', 'apply', 'contact', 'devlog', 'press', 'privacy'].includes(p) ? p : 'home';
+  if (page === 'games' && parts[1]) page = 'game';
+  routeParts = parts;
+  if (['game', 'press', 'privacy'].includes(page)) renderRoutePage();
   if (page === 'apply') renderApply(decodeURIComponent(parts[1] || 'general'));
   if (page === 'contact') renderContact(parts[1] || '');
   if (page === 'careers' && user) loadMyApps(true);
   document.querySelectorAll('.page').forEach((s) => s.classList.toggle('active', s.id === 'page-' + page));
-  document.querySelectorAll('.menu a[data-page]').forEach((a) => { if (a.dataset.page === (page === 'apply' ? 'careers' : page === 'contact' ? 'contact/' + (parts[1] || '') : page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('.menu a[data-page]').forEach((a) => { if (a.dataset.page === (page === 'apply' ? 'careers' : page === 'game' ? 'games' : page === 'contact' ? 'contact/' + (parts[1] || '') : page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
 }
 let applyKey = null;
@@ -780,11 +840,16 @@ async function loadComments(slug) {
 function fmtDate(iso) { try { const d = new Date(iso); if (isNaN(d)) return ''; if (lang === 'mn') return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
 const loadingComments = new Set();
 function renderComments() {
+  const gh = document.getElementById('game-comments');
+  if (gh) { gh.replaceChildren(); const g = data.games.find((x) => x.slug === gh.dataset.slug); if (g && FB) commentBlock(g, gh, true); }
   const host = document.getElementById('games-comments'); if (!host) return; host.replaceChildren();
   if (!FB) return;
-  data.games.filter((g) => g.slug).forEach((g) => {
+  data.games.filter((g) => g.slug).forEach((g) => commentBlock(g, host, false));
+}
+function commentBlock(g, host, single) {
+  {
     const wrap = el('div', 'comments panel');
-    wrap.append(el('h3', null, TEXT[lang].commentsTitle + (data.games.length > 1 ? ' · ' + pick(g, 'title') : '')));
+    wrap.append(el('h3', null, TEXT[lang].commentsTitle + (!single && data.games.length > 1 ? ' · ' + pick(g, 'title') : '')));
     if (user) {
       const f = el('form', 'c-form'); f.noValidate = true;
       const lab = el('label'); const sr = el('span', 'hidden', TEXT[lang].commentsTitle); const ta = el('textarea'); ta.maxLength = 1000; ta.placeholder = TEXT[lang].commentPh; lab.append(sr, ta);
@@ -812,7 +877,7 @@ function renderComments() {
       it.append(h, el('p', null, c.text)); wrap.append(it);
     });
     host.append(wrap);
-  });
+  }
 }
 
 // ---------- Members ----------
@@ -825,13 +890,13 @@ async function loadMembers() {
 }
 const memberImgs = {};
 let LB = { ids: [], i: 0 };
-function openLightbox(ids, i) {
-  LB = { ids, i }; const box = document.getElementById('lightbox');
+function openLightbox(ids, i, pub) {
+  LB = { ids, i, pub: !!pub }; const box = document.getElementById('lightbox');
   box.hidden = false; document.body.style.overflow = 'hidden'; showLB(); document.getElementById('lb-close').focus();
 }
 function showLB() {
   const id = LB.ids[LB.i]; const im = document.getElementById('lb-img');
-  im.src = memberImgs[id] || ''; if (!memberImgs[id] && FB) FB.getMemberImage(id).then((x) => { if (x) { memberImgs[id] = x; if (LB.ids[LB.i] === id) im.src = x; } });
+  im.src = memberImgs[id] || ''; if (!memberImgs[id] && FB) (LB.pub ? FB.getSiteImage(id) : FB.getMemberImage(id)).then((x) => { if (x) { memberImgs[id] = x; if (LB.ids[LB.i] === id) im.src = x; } });
   document.getElementById('lb-count').textContent = LB.ids.length > 1 ? (LB.i + 1) + ' / ' + LB.ids.length : '';
   document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = LB.ids.length < 2;
 }
@@ -845,6 +910,165 @@ document.addEventListener('keydown', (e) => { if (document.getElementById('light
 let lbx = null;
 document.getElementById('lightbox').addEventListener('touchstart', (e) => { lbx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
 document.getElementById('lightbox').addEventListener('touchend', (e) => { if (lbx === null) return; const dx = e.changedTouches[0].clientX - lbx; lbx = null; if (Math.abs(dx) > 40) stepLB(dx < 0 ? 1 : -1); });
+
+// ---------- public pictures ----------
+function siteImg(id, cls) {
+  const b = el('button', cls || null); b.type = 'button';
+  const im = el('img'); im.alt = ''; im.loading = 'lazy';
+  if (memberImgs[id]) im.src = memberImgs[id];
+  else if (FB) FB.getSiteImage(id).then((x) => { if (x) { memberImgs[id] = x; im.src = x; } }).catch(() => {});
+  b.append(im); return b;
+}
+function imgGrid(ids, label) {
+  const g = el('div', 'post-imgs' + (ids.length === 1 ? ' one' : ''));
+  ids.forEach((id, i) => { const b = siteImg(id); b.setAttribute('aria-label', label + ' ' + (i + 1)); b.onclick = () => openLightbox(ids, i, true); g.append(b); });
+  return g;
+}
+// paragraphs from plain text: "## " headings, "- " list items
+function richText(text) {
+  const frag = el('div', 'rich'); let ul = null;
+  String(text || '').split('\n').forEach((ln) => {
+    const t = ln.trim();
+    if (!t) { ul = null; return; }
+    if (t.startsWith('## ')) { ul = null; frag.append(el('h3', null, t.slice(3))); }
+    else if (/^[-•]\s+/.test(t)) { if (!ul) { ul = el('ul'); frag.append(ul); } ul.append(el('li', null, t.replace(/^[-•]\s+/, ''))); }
+    else { ul = null; frag.append(el('p', null, t)); }
+  });
+  return frag;
+}
+
+// ---------- Devlog ----------
+const devlogOpen = new Set();
+const sortedPosts = () => [...(data.devlog || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+function renderDevlog() {
+  const box = document.getElementById('devlog-list');
+  const posts = sortedPosts();
+  if (box) {
+    box.replaceChildren();
+    if (!posts.length) box.append(el('p', 'muted', TEXT[lang].noPosts));
+    posts.forEach((p) => {
+      const art = el('article', 'dl-post panel'); art.id = 'post-' + (p.id || '');
+      const t = el('time', 'kicker', fmtDate(p.date)); if (p.date) t.dateTime = p.date;
+      const body = pick(p, 'text'); const long = body.length > 420;
+      const isOpen = devlogOpen.has(p.id) || !long;
+      art.append(t, fs(el('h3', null, pick(p, 'title')), 'devlog.title'));
+      const txt = fs(richText(isOpen ? body : body.slice(0, 380).replace(/\s+\S*$/, '') + '…'), 'devlog.text'); art.append(txt);
+      if (long) { const b = el('button', 'linkbtn', isOpen ? TEXT[lang].showLess : TEXT[lang].readMore + ' →'); b.type = 'button'; b.onclick = () => { if (devlogOpen.has(p.id)) devlogOpen.delete(p.id); else devlogOpen.add(p.id); renderDevlog(); }; art.append(b); }
+      if (p.images && p.images.length) art.append(imgGrid(p.images, TEXT[lang].screenshots));
+      if (p.link) { const a = el('a', 'btn btn-ghost', TEXT[lang].more + ' →'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; a.style.alignSelf = 'flex-start'; art.append(a); }
+      box.append(art);
+    });
+  }
+  const hn = document.getElementById('home-news');
+  if (hn) {
+    hn.replaceChildren();
+    const p = posts[0];
+    if (p) {
+      const a = el('a', 'news-strip'); a.href = '#/devlog';
+      a.append(el('span', 'kicker', TEXT[lang].latestNews), el('strong', null, pick(p, 'title')), el('span', 'muted', fmtDate(p.date)), el('span', 'c', TEXT[lang].allNews + ' →'));
+      hn.append(a);
+    }
+  }
+}
+
+// ---------- Game page, press kit, privacy ----------
+let routeParts = [];
+function renderRoutePage() {
+  const page = routeParts[0];
+  if (page === 'games' && routeParts[1]) renderGamePage(decodeURIComponent(routeParts[1]));
+  if (page === 'press') renderPress();
+  if (page === 'privacy') renderPrivacy();
+}
+function renderGamePage(slug) {
+  const host = document.getElementById('game-host'); if (!host) return;
+  host.replaceChildren();
+  const back = el('a', 'paper-back', '← ' + TEXT[lang].backGames); back.href = '#/games'; host.append(back);
+  const g = data.games.find((x) => x.slug === slug);
+  if (!g) { host.append(el('p', 'muted', dataReady ? TEXT[lang].gNotFound : '…')); return; }
+  document.title = pick(g, 'title') + ' — Burning Star Studio';
+  const st = ['soon', 'demo'].includes(g.status) ? g.status : 'released';
+  const head = el('div', 'gp-head');
+  const tags = el('div', 'row'); tags.style.gap = '8px';
+  tags.append(el('span', 'tag ' + (st === 'released' ? 'rel' : st), TEXT[lang][st])); if (g.platforms) tags.append(el('span', 'tag', g.platforms));
+  head.append(tags, fs(el('h1', 'display', pick(g, 'title')), 'game.title'));
+  host.append(head);
+  const media = renderMedia(g); media.classList.add('gp-media'); host.append(media);
+  const cols = el('div', 'gp-cols');
+  const main = el('div', 'gp-main'); main.append(fs(richText(pick(g, 'description')), 'game.description'));
+  if (g.link) { const itch = /itch\.io/i.test(g.link); const a = el('a', 'btn btn-primary', itch ? TEXT[lang].play : TEXT[lang].more + ' →'); a.href = g.link; a.target = '_blank'; a.rel = 'noopener'; a.style.alignSelf = 'flex-start'; main.append(a); }
+  const side = el('aside', 'gp-side panel'); side.append(el('h3', null, TEXT[lang].gInfo));
+  const dl = el('dl');
+  const add = (k, v) => { if (v) dl.append(el('dt', null, k), el('dd', null, v)); };
+  add(TEXT[lang].gGenre, pick(g, 'genre')); add(TEXT[lang].gPlatforms, g.platforms); add(TEXT[lang].gStatus, TEXT[lang][st]);
+  side.append(dl);
+  const req = pick(g, 'requirements');
+  if (req) { side.append(el('h4', null, TEXT[lang].gReq)); const ul = el('ul'); lines(req).forEach((x) => ul.append(el('li', null, x))); side.append(ul); }
+  cols.append(main, side); host.append(cols);
+  if (g.screenshots && g.screenshots.length) { host.append(el('h2', 'gp-h2', TEXT[lang].screenshots), imgGrid(g.screenshots, TEXT[lang].screenshots)); }
+  const ch = el('div'); ch.id = 'game-comments'; ch.dataset.slug = g.slug; host.append(ch);
+  if (FB) commentBlock(g, ch, true);
+}
+function renderPress() {
+  const host = document.getElementById('press-host'); if (!host) return; host.replaceChildren();
+  const T = TEXT[lang], P = data.press || {};
+  host.append(el('p', 'kicker', T.pressKicker)); const h = el('h2', 'display', T.pressTitle); h.style.margin = '12px 0 12px'; host.append(h);
+  const sub = el('p', 'muted', T.pressSub); sub.style.cssText = 'font-size:17px;max-width:640px;margin:0 0 40px'; host.append(sub);
+  const grid = el('div', 'press-grid');
+  const facts = el('div', 'panel'); facts.append(el('h3', null, T.pFacts));
+  const dl = el('dl', 'facts');
+  const add = (k, v, href) => { if (!v) return; const dd = el('dd'); if (href) { const a = el('a', null, v); a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } dd.append(a); } else dd.textContent = v; dl.append(el('dt', null, k), dd); };
+  add(T.pName, 'Burning Star Studio'); add(T.pFounded, pick(P, 'founded') || (lang === 'en' ? 'September 2026' : '2026 оны 9-р сар'));
+  add(T.pBased, pick(P, 'based') || (lang === 'en' ? 'Mongolia' : 'Монгол Улс')); add(T.pTeam, pick(P, 'team') || 'X');
+  add(T.pContact, 'burningstarstudio52@gmail.com', 'mailto:burningstarstudio52@gmail.com'); add(T.pWeb, location.host, location.origin);
+  facts.append(dl);
+  const soc = socialList(); if (soc.length) { facts.append(el('h4', null, T.pSocial)); const r = el('div', 'socials'); soc.forEach((a) => r.append(a)); facts.append(r); }
+  const about = el('div', 'panel'); about.append(el('h3', null, T.pAbout), richText(pick(P, 'about') || (data.about ? pick(data.about, 'body') : '')));
+  grid.append(facts, about); host.append(grid);
+  host.append(el('h2', 'gp-h2', T.pLogos));
+  const logos = el('div', 'press-files');
+  [['logo.png', '/assets/logo.png'], ['logo-square-512.png', '/assets/logo-square-512.png'], ['share.png', '/assets/share.png']].forEach(([n, u]) => { const a = el('a', 'pfile'); a.href = u; a.download = 'burning-star-' + n; const im = el('img'); im.src = u; im.alt = n; im.loading = 'lazy'; a.append(im, el('span', null, T.pDownload + ' · ' + n)); logos.append(a); });
+  host.append(logos);
+  if (data.games.length) host.append(el('h2', 'gp-h2', T.pGames));
+  data.games.forEach((g) => {
+    const card = el('div', 'panel press-game');
+    const t = el('h3'); if (g.slug) { const a = el('a', 'glink', pick(g, 'title')); a.href = '#/games/' + encodeURIComponent(g.slug); t.append(a); } else t.textContent = pick(g, 'title');
+    card.append(t, richText(pick(g, 'description')));
+    const r = el('div', 'row'); r.style.gap = '10px';
+    if (g.link) { const a = el('a', 'btn btn-ghost', 'itch.io →'); a.href = g.link; a.target = '_blank'; a.rel = 'noopener'; r.append(a); }
+    if (g.trailer) { const a = el('a', 'btn btn-ghost', T.pTrailer + ' ⤓'); a.href = g.trailer; if (!ytId(g.trailer)) a.download = (g.slug || 'game') + '-trailer.mp4'; else { a.target = '_blank'; a.rel = 'noopener'; } r.append(a); }
+    if (g.cover) { const a = el('a', 'btn btn-ghost', 'Cover ⤓'); a.href = g.cover; a.download = (g.slug || 'game') + '-cover.jpg'; r.append(a); }
+    card.append(r);
+    if (g.screenshots && g.screenshots.length) {
+      const fl = el('div', 'press-files');
+      g.screenshots.forEach((id, i) => { const a = el('a', 'pfile'); const im = el('img'); im.alt = ''; im.loading = 'lazy'; a.append(im, el('span', null, T.pDownload + ' · ' + (i + 1))); a.download = (g.slug || 'game') + '-screenshot-' + (i + 1) + '.jpg';
+        const set = (x) => { im.src = x; a.href = x; }; if (memberImgs[id]) set(memberImgs[id]); else if (FB) FB.getSiteImage(id).then((x) => { if (x) { memberImgs[id] = x; set(x); } }).catch(() => {}); fl.append(a); });
+      card.append(fl);
+    }
+    host.append(card);
+  });
+}
+function renderPrivacy() {
+  const host = document.getElementById('privacy-host'); if (!host) return; host.replaceChildren();
+  const P = (data.privacy && (data.privacy.text || data.privacy.text_en)) ? data.privacy : PRIVACY_DEFAULT;
+  const h = el('h1', 'display', TEXT[lang].navPrivacy); h.style.margin = '0 0 10px';
+  host.append(h, el('p', 'muted', TEXT[lang].updatedOn + ': ' + fmtDate(P.updated || PRIVACY_DEFAULT.updated)), richText(pick(P, 'text') || pick(PRIVACY_DEFAULT, 'text')));
+}
+
+// ---------- social links & analytics ----------
+const SOCIAL = [['discord', 'Discord'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['x', 'X'], ['itch', 'itch.io']];
+function socialList() {
+  const s = data.social || {};
+  return SOCIAL.filter(([k]) => /^https:\/\//.test(String(s[k] || ''))).map(([k, n]) => { const a = el('a', 'soc', n); a.href = s[k]; a.target = '_blank'; a.rel = 'noopener me'; return a; });
+}
+function renderSocials() { const box = document.getElementById('socials'); if (box) box.replaceChildren(...socialList()); }
+let analyticsOn = false;
+function setAnalytics(a) {
+  const tok = a && String(a.cfToken || '').trim();
+  if (analyticsOn || !tok || !/^[a-f0-9]{32}$/i.test(tok)) return;
+  analyticsOn = true;
+  const s = document.createElement('script'); s.defer = true; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: tok })); document.head.append(s);
+}
 
 function renderMembers() {
   document.getElementById('members-out').classList.toggle('hidden', !!user);
@@ -895,6 +1119,7 @@ function applyContent(c) {
   if (c.home) ['mn', 'en'].forEach((l) => ['heroKicker', 'heroTitle', 'heroSub', 'heroCta1', 'heroCta2'].forEach((k) => { const v = c.home[l === 'en' ? k + '_en' : k]; if (v && String(v).trim()) TEXT[l][k] = String(v).trim(); }));
   if (c.support) data.support = c.support;
   data.fromDb = true; dataReady = true; data.games = c.games || []; data.about = c.about || null; data.jobs = c.jobs || [];
+  data.devlog = c.devlog || []; data.social = c.social || {}; data.press = c.press || {}; data.privacy = c.privacy || null; setAnalytics(c.analytics);
   Object.keys(commentCache).forEach((k) => delete commentCache[k]);
 }
 const CACHE_KEY = 'bs-content-v1';

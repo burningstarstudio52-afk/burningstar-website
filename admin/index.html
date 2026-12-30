@@ -144,6 +144,7 @@ textarea{min-height:80px;resize:vertical}
 <script type="module">
 import { firebaseConfig, ADMIN_EMAILS } from '/js/firebase-config.js';
 import { effectiveForm, PACK_IDS } from '/js/apply.js';
+import { PRIVACY_DEFAULT } from '/js/privacy.js';
 import { initFirebase } from '/js/fb.js';
 
 const $ = (id) => document.getElementById(id);
@@ -158,6 +159,8 @@ const GAME = [
   F('description', 'Тайлбар (монгол)', 'textarea', { full: true, size: 'game.description' }), F('description_en', 'Description (English)', 'textarea', { full: true }),
   F('platforms', 'Платформ (жишээ: PC · itch.io)'), F('link', 'Тоглох холбоос (itch.io, Steam…)'),
   F('trailer', 'Трэйлер (YouTube холбоос эсвэл /assets/… .mp4)'), F('cover', 'Нүүр зураг (холбоос эсвэл /assets/…)'),
+  F('genre', 'Төрөл (монгол, жишээ: Адал явдалт)'), F('genre_en', 'Genre (English)'),
+  F('requirements', 'Системийн шаардлага (монгол, мөр бүрт нэг)', 'textarea'), F('requirements_en', 'System requirements (English, one per line)', 'textarea'),
 ];
 const JOB = [
   F('title', 'Албан тушаал (монгол)', 'text', { size: 'job.title' }), F('title_en', 'Position (English)'),
@@ -271,42 +274,47 @@ async function compressImg(file) {
 }
 const imgCache = {};
 const removedImgs = new Set();
-function postImages(post, onChange) {
-  post.images = post.images || [];
+const removedSite = new Set();
+function postImages(post, onChange) { return imagesEditor(post, 'images', onChange, false); }
+function imagesEditor(post, key, onChange, pub, heading) {
+  post[key] = post[key] || [];
+  const getI = (id) => pub ? FB.getSiteImage(id) : FB.getMemberImage(id);
+  const addI = (d) => pub ? FB.addSiteImage(d) : FB.addMemberImage(d);
   const box = el('div', { class: 'pimgs' });
   const grid = el('div', { class: 'gal' });
   const msg = el('p', { class: 'hint' });
   const draw = () => {
-    grid.replaceChildren(...post.images.map((id, i) => {
+    grid.replaceChildren(...post[key].map((id, i) => {
       const img = el('img', { alt: 'Зураг ' + (i + 1) });
       const set = (d) => { img.src = d; };
-      if (imgCache[id]) set(imgCache[id]); else FB.getMemberImage(id).then((d) => { if (d) { imgCache[id] = d; set(d); } }).catch(() => {});
+      if (imgCache[id]) set(imgCache[id]); else getI(id).then((d) => { if (d) { imgCache[id] = d; set(d); } }).catch(() => {});
       return el('div', { class: 'pimg' },
-        el('button', { type: 'button', title: 'Томоор харах', onclick: () => { const list = post.images.map((x, k) => ({ name: 'zurag-' + (k + 1) + '.jpg', data: imgCache[x] || '' })); openViewer(list, i, post.title || 'medee'); } }, img),
-        el('button', { class: 'pdel', type: 'button', 'aria-label': 'Зураг хасах', title: 'Хасах', onclick: () => { removedImgs.add(id); post.images.splice(i, 1); onChange(); draw(); } }, '✕'));
+        el('button', { type: 'button', title: 'Томоор харах', onclick: () => { const list = post[key].map((x, k) => ({ name: 'zurag-' + (k + 1) + '.jpg', data: imgCache[x] || '' })); openViewer(list, i, post.title || 'medee'); } }, img),
+        el('button', { class: 'pdel', type: 'button', 'aria-label': 'Зураг хасах', title: 'Хасах', onclick: () => { (pub ? removedSite : removedImgs).add(id); post[key].splice(i, 1); onChange(); draw(); } }, '✕'));
     }));
   };
   const input = el('input', { type: 'file', accept: 'image/*', multiple: '', hidden: '' });
   input.onchange = async () => {
-    const files = [...input.files].slice(0, Math.max(0, 10 - post.images.length)); input.value = '';
+    const files = [...input.files].slice(0, Math.max(0, 10 - post[key].length)); input.value = '';
     for (const [k, f] of files.entries()) {
       msg.textContent = `Зураг хуулж байна… (${k + 1}/${files.length})`; msg.className = 'hint';
-      try { const d = await compressImg(f); const id = await FB.addMemberImage(d); imgCache[id] = d; post.images.push(id); onChange(); draw(); }
+      try { const d = await compressImg(f); const id = await addI(d); imgCache[id] = d; post[key].push(id); onChange(); draw(); }
       catch (e) { msg.textContent = 'Зураг хуулж чадсангүй: ' + (e.code || e.message); msg.className = 'status err'; return; }
     }
-    msg.textContent = files.length ? 'Зураг нэмэгдлээ — «Хадгалах» дарна уу.' : 'Нэг мэдээнд 10 хүртэл зураг нэмнэ.';
+    msg.textContent = files.length ? 'Зураг нэмэгдлээ — «Хадгалах» дарна уу.' : 'Нэг дор 10 хүртэл зураг нэмнэ.';
   };
-  box.append(el('div', { class: 'card-head', style: 'margin-top:14px' }, el('h3', { style: 'font-size:15px' }, 'Зургууд'), el('span', { class: 'sp' }),
+  box.append(el('div', { class: 'card-head', style: 'margin-top:14px' }, el('h3', { style: 'font-size:15px' }, heading || 'Зургууд'), el('span', { class: 'sp' }),
     el('button', { class: 'btn sm', type: 'button', onclick: () => input.click() }, '+ Зураг нэмэх')), input, grid, msg);
   draw();
   return box;
 }
+const DEVLOG = [F('date', 'Огноо', 'date'), F('link', 'Холбоос (заавал биш)'), F('title', 'Гарчиг (монгол)', 'text', { size: 'devlog.title' }), F('title_en', 'Title (English)'), F('text', 'Текст (монгол)', 'textarea', { full: true, rows: 8, size: 'devlog.text' }), F('text_en', 'Text (English)', 'textarea', { full: true, rows: 8 })];
 const POST = [F('date', 'Огноо', 'date'), F('link', 'Холбоос (заавал биш)'), F('title', 'Гарчиг (монгол)', 'text', { size: 'post.title' }), F('title_en', 'Title (English)'), F('text', 'Текст (монгол)', 'textarea', { size: 'post.text' }), F('text_en', 'Text (English)', 'textarea')];
 
 function fieldInput(f, obj, onChange) {
   const v = obj[f.key];
   let input;
-  if (f.type === 'textarea') { input = el('textarea', { rows: 3 }); input.value = v || ''; }
+  if (f.type === 'textarea') { input = el('textarea', { rows: f.rows || 3 }); input.value = v || ''; }
   else if (f.type === 'select') { input = el('select', {}, ...f.options.map(([val, lab]) => el('option', { value: val }, lab))); input.value = v || f.options[0][0]; }
   else if (f.type === 'check') { input = el('input', { type: 'checkbox' }); input.checked = !!v; }
   else { input = el('input', { type: f.type === 'date' ? 'date' : 'text' }); input.value = v || ''; }
@@ -359,7 +367,7 @@ const markDirty = (k) => () => { dirty[k] = true; status('Хадгалаагүй
 function status(t, cls) { const s = $('status'); s.textContent = t; s.className = 'status ' + (cls || ''); }
 window.addEventListener('beforeunload', (e) => { if (dirty.content || dirty.members) { e.preventDefault(); e.returnValue = ''; } });
 
-const TABS = [['home', 'Нүүр хуудас'], ['games', 'Тоглоомууд'], ['about', 'Бидний тухай'], ['jobs', 'Ажлын байр'], ['members', 'Гишүүдийн мэдээ'], ['support', 'Хандивын мэдээлэл'], ['apps', 'Ирсэн анкетууд'], ['msgs', 'Санал, хандив, хамтын ажиллагаа'], ['users', 'Бүртгэлтэй гишүүд'], ['subs', 'Мэдээ авагчид']];
+const TABS = [['home', 'Нүүр хуудас'], ['games', 'Тоглоомууд'], ['devlog', 'Мэдээ (Devlog)'], ['about', 'Бидний тухай'], ['jobs', 'Ажлын байр'], ['members', 'Гишүүдийн мэдээ'], ['support', 'Хандивын мэдээлэл'], ['apps', 'Ирсэн анкетууд'], ['msgs', 'Санал, хандив, хамтын ажиллагаа'], ['users', 'Бүртгэлтэй гишүүд'], ['subs', 'Мэдээ авагчид'], ['privacy', 'Нууцлалын бодлого'], ['settings', 'Сошиал, Press kit, статистик']];
 function setMenu(open) { document.body.classList.toggle('menu-open', open); $('menu-btn').setAttribute('aria-expanded', String(open)); $('menu-backdrop').hidden = !open; if (open) { const b = $('tabs').querySelector('[aria-selected="true"]'); if (b) b.focus(); } }
 $('menu-btn').onclick = () => setMenu(!document.body.classList.contains('menu-open'));
 $('menu-backdrop').onclick = () => setMenu(false);
@@ -430,10 +438,10 @@ function drawTabs() {
 }
 async function drawPanel() {
   const p = $('panel'); p.replaceChildren();
-  $('bar').classList.toggle('hidden', !['home', 'games', 'about', 'jobs', 'members', 'support'].includes(tab));
+  $('bar').classList.toggle('hidden', !['home', 'devlog', 'privacy', 'settings', 'games', 'about', 'jobs', 'members', 'support'].includes(tab));
   if (tab === 'games') {
     p.append(el('p', { class: 'hint', style: 'margin-bottom:16px' }, 'Шинэ зураг, видео оруулах бол файлаа Claude-д илгээгээрэй — /assets/… хаягийг нь өгнө.'));
-    p.append(listEditor({ items: content.games, schema: GAME, title: (g) => g.title || 'Шинэ тоглоом', addLabel: 'Тоглоом нэмэх', blank: { title: '', slug: '', status: 'soon' }, onChange: markDirty('content') }));
+    p.append(listEditor({ items: content.games, schema: GAME, title: (g) => g.title || 'Шинэ тоглоом', addLabel: 'Тоглоом нэмэх', blank: { title: '', slug: '', status: 'soon' }, onChange: markDirty('content'), extra: (g) => imagesEditor(g, 'screenshots', markDirty('content'), true, 'Дэлгэцийн зургууд (тоглоомын хуудсанд харагдана)') }));
   } else if (tab === 'about') {
     content.about = content.about || {}; const a = content.about; a.stats = a.stats || []; a.values = a.values || [];
     p.append(el('div', { class: 'card' }, el('div', { class: 'card-head' }, el('h3', {}, 'Танилцуулга')), objectEditor([F('title', 'Гарчиг (монгол)', 'text', { full: true }), F('title_en', 'Title (English)', 'text', { full: true }), F('body', 'Танилцуулга (монгол)', 'textarea', { full: true }), F('body_en', 'Introduction (English)', 'textarea', { full: true })], a, markDirty('content'))));
@@ -485,6 +493,27 @@ async function drawPanel() {
         }));
     });
     p.append(adv);
+  } else if (tab === 'devlog') {
+    content.devlog = content.devlog || [];
+    p.append(el('p', { class: 'hint', style: 'margin-bottom:16px' }, 'Хүн бүрт харагдах мэдээ. Хамгийн сүүлийн огноотой мэдээ нүүр хуудсанд «Сүүлийн мэдээ» болж гарна. Текстэд «## » гэж эхэлсэн мөр гарчиг, «- » гэж эхэлсэн мөр жагсаалт болно.'));
+    p.append(listEditor({ items: content.devlog, schema: DEVLOG, title: (x) => (x.date ? x.date + ' · ' : '') + (x.title || 'Шинэ мэдээ'), addLabel: 'Мэдээ нэмэх',
+      blank: { id: 'p' + Date.now().toString(36), date: new Date().toISOString().slice(0, 10), title: '', text: '', images: [] }, onChange: markDirty('content'),
+      extra: (x) => { x.id = x.id || 'p' + Date.now().toString(36); const w = el('div'); w.append(imagesEditor(x, 'images', markDirty('content'), true, 'Зургууд'),
+        el('div', { class: 'card-head', style: 'margin-top:14px' }, el('button', { class: 'btn sm', type: 'button', onclick: () => newsletter(x) }, '✉ Энэ мэдээг мэдээ авагчдад илгээх'), el('span', { class: 'hint' }, 'Эхлээд «Хадгалах» дарна уу.'))); return w; } }));
+  } else if (tab === 'privacy') {
+    content.privacy = content.privacy || { ...PRIVACY_DEFAULT };
+    p.append(el('p', { class: 'hint', style: 'margin-bottom:16px' }, 'Сайтын «Нууцлалын бодлого» хуудасны текст. «## » гэж эхэлсэн мөр гарчиг, «- » гэж эхэлсэн мөр жагсаалт болно. Өөрчилсөн бол огноог шинэчилнэ үү.'));
+    p.append(el('div', { class: 'card' }, objectEditor([F('updated', 'Шинэчилсэн огноо', 'date'), F('text', 'Текст (монгол)', 'textarea', { full: true, rows: 22 }), F('text_en', 'Text (English)', 'textarea', { full: true, rows: 22 })], content.privacy, markDirty('content'))));
+    p.append(el('div', { class: 'card-head', style: 'margin-top:12px' }, el('a', { class: 'btn sm', href: '/#/privacy', target: '_blank', rel: 'noopener' }, 'Сайт дээр харах ↗'), el('button', { class: 'btn sm', type: 'button', onclick: () => { if (confirm('Анхны текст рүү буцаах уу?')) { content.privacy = { ...PRIVACY_DEFAULT }; markDirty('content')(); drawPanel(); } } }, '↺ Анхны текст')));
+  } else if (tab === 'settings') {
+    content.social = content.social || {}; content.press = content.press || {}; content.analytics = content.analytics || {};
+    p.append(el('h3', { style: 'margin:0 0 6px' }, 'Сошиал холбоосууд'), el('p', { class: 'hint', style: 'margin-bottom:12px' }, 'https:// гэж эхэлсэн бүтэн хаягийг тавина. Хоосон орхисон нь сайт дээр харагдахгүй. Хуудасны доод хэсэг болон Press kit дээр гарна.'));
+    p.append(el('div', { class: 'card' }, objectEditor([F('discord', 'Discord (урилгын холбоос)'), F('instagram', 'Instagram'), F('facebook', 'Facebook'), F('tiktok', 'TikTok'), F('youtube', 'YouTube'), F('x', 'X (Twitter)'), F('itch', 'itch.io хуудас')], content.social, markDirty('content'))));
+    p.append(el('h3', { style: 'margin:28px 0 6px' }, 'Press kit'), el('p', { class: 'hint', style: 'margin-bottom:12px' }, 'Хоосон орхивол анхны утгаараа гарна (2026 оны 9-р сар, Монгол Улс, X). Танилцуулгыг хоосон орхивол «Бидний тухай»-гаас авна.'));
+    p.append(el('div', { class: 'card' }, objectEditor([F('founded', 'Байгуулагдсан (монгол)'), F('founded_en', 'Founded (English)'), F('based', 'Байршил (монгол)'), F('based_en', 'Based in (English)'), F('team', 'Баг (монгол)'), F('team_en', 'Team (English)'), F('about', 'Танилцуулга (монгол)', 'textarea', { full: true }), F('about_en', 'About (English)', 'textarea', { full: true })], content.press, markDirty('content'))));
+    p.append(el('div', { class: 'card-head', style: 'margin-top:12px' }, el('a', { class: 'btn sm', href: '/#/press', target: '_blank', rel: 'noopener' }, 'Press kit харах ↗')));
+    p.append(el('h3', { style: 'margin:28px 0 6px' }, 'Зочдын статистик'), el('p', { class: 'hint', style: 'margin-bottom:12px' }, 'Cloudflare Web Analytics (үнэгүй, cookie ашигладаггүй). Cloudflare → Analytics & Logs → Web Analytics → Add a site хийж авсан 32 тэмдэгттэй «token»-ыг энд тавина. Статистикаа Cloudflare дээрээ харна.'));
+    p.append(el('div', { class: 'card' }, objectEditor([F('cfToken', 'Cloudflare Web Analytics token')], content.analytics, markDirty('content'))));
   } else if (tab === 'home') {
     p.append(el('p', { class: 'hint', style: 'margin-bottom:16px' }, 'Нүүр хуудасны хамгийн дээд хэсэгт харагдах бичвэр. Засаад «Хадгалах» дарна уу.'));
     p.append(el('div', { class: 'card' }, objectEditor(HOME, content.home, markDirty('content'))));
@@ -602,7 +631,8 @@ async function drawPanel() {
     const list = await FB.listSubs().catch(() => null); p.replaceChildren();
     if (!list) { p.append(el('p', { class: 'status err' }, 'Жагсаалтыг уншиж чадсангүй.')); return; }
     p.append(el('div', { class: 'card-head' }, el('h3', {}, `Мэдээ авах ${list.length} хүн`), el('span', { class: 'sp' }), el('button', { class: 'btn sm', type: 'button', onclick: () => csv('medee-avagchid.csv', [['Нэр', 'И-мэйл', 'Огноо'], ...list.map((s) => [s.name, s.email, s.since])]) }, 'CSV татах')));
-    p.append(el('p', { class: 'hint', style: 'margin-bottom:12px' }, 'Шинэ мэдээ илгээхдээ эдгээр и-мэйлийг Gmail-ийн «Bcc» талбарт хуулж оруулаарай.'));
+    p.append(el('div', { class: 'card-head', style: 'margin:4px 0 12px' }, el('button', { class: 'btn primary', type: 'button', disabled: list.length ? null : '', onclick: () => newsletter(null, list) }, '✉ Бүх мэдээ авагчдад захидал бичих'), el('span', { class: 'hint' }, 'Gmail нээгдэж, бүх хаяг «Bcc»-д орно (бие биенийхээ хаягийг харахгүй).')));
+    p.append(el('p', { class: 'hint', style: 'margin-bottom:12px' }, 'Gmail нээгдэхгүй эсвэл хаяг их олон бол доорх хаягуудыг хуулж Gmail-ийн «Bcc» талбарт тавина уу.'));
     const ta = el('textarea', { readonly: '', rows: 4, style: 'width:100%' }); ta.value = list.map((s) => s.email).filter(Boolean).join(', ');
     p.append(ta);
   }
@@ -622,10 +652,21 @@ const MAIL = {
   },
 };
 const STATUS = { stage1: '1-р шатанд тэнцсэн', hired: 'Сонгогдсон', rejected: 'Хасагдсан' };
-function gmailCompose(to, su, body) {
-  const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
+function gmailCompose(to, su, body, bcc) {
+  const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + (bcc ? '&bcc=' + encodeURIComponent(bcc) : '') + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
   const w = window.open(url, '_blank');
   if (!w) location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
+}
+async function newsletter(post, list) {
+  list = list || await FB.listSubs().catch(() => null);
+  if (!list) { alert('Мэдээ авагчдын жагсаалтыг уншиж чадсангүй.'); return; }
+  const emails = [...new Set(list.map((s) => s.email).filter(Boolean))];
+  if (!emails.length) { alert('Одоогоор мэдээ авагч алга.'); return; }
+  const site = location.origin + '/#/devlog';
+  const su = post ? 'Burning Star Studio — ' + (post.title || 'Шинэ мэдээ') : 'Burning Star Studio — Шинэ мэдээ';
+  const body = post ? `${post.title || ''}\n\n${String(post.text || '').replace(/^## /gm, '').trim()}\n\nДэлгэрэнгүй: ${site}\n\n—\nBurning Star Studio\nМэдээ авахаа болих бол энэ захидалд хариу бичнэ үү.` : `Сайн байна уу!\n\n\n\nДэлгэрэнгүй: ${site}\n\n—\nBurning Star Studio\nМэдээ авахаа болих бол энэ захидалд хариу бичнэ үү.`;
+  if (emails.join(',').length > 1800) { try { await navigator.clipboard.writeText(emails.join(', ')); } catch (e) {} alert(emails.length + ' хаяг байна. Хаягууд хуулагдлаа — Gmail нээгдмэгц «Bcc» талбарт Ctrl+V дарж тавина уу.'); gmailCompose('burningstarstudio52@gmail.com', su, body); return; }
+  gmailCompose('burningstarstudio52@gmail.com', su, body, emails.join(','));
 }
 function csv(name, rows) {
   const t = '\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
@@ -634,7 +675,11 @@ function csv(name, rows) {
 $('save').onclick = async () => {
   $('save').disabled = true; status('Хадгалж байна…');
   try {
-    if (dirty.content) { await FB.saveContent({ sizes: content.sizes || {}, home: content.home, games: content.games, about: content.about, jobs: content.jobs, support: content.support || null }); dirty.content = false; }
+    if (dirty.content) { await FB.saveContent({ devlog: content.devlog || [], privacy: content.privacy || null, social: content.social || {}, press: content.press || {}, analytics: content.analytics || {}, sizes: content.sizes || {}, home: content.home, games: content.games, about: content.about, jobs: content.jobs, support: content.support || null }); dirty.content = false; }
+    if (removedSite.size) {
+      const used = new Set([...(content.games || []).flatMap((g) => g.screenshots || []), ...(content.devlog || []).flatMap((x) => x.images || [])]);
+      for (const id of [...removedSite]) { if (!used.has(id)) await FB.deleteSiteImage(id).catch(() => {}); removedSite.delete(id); }
+    }
     if (dirty.members) {
       await FB.saveMembers({ posts: members.posts }); dirty.members = false;
       const used = new Set(members.posts.flatMap((x) => x.images || []));
@@ -659,10 +704,10 @@ else {
     $('gate-msg').textContent = 'Ачаалж байна…'; $('gate-login').classList.add('hidden');
     const db = await FB.getContent().catch(() => null);
     const sp = await load('/content/support.json');
-    if (db) content = { sizes: db.sizes || {}, home: { ...HOME_DEFAULT, ...(db.home || {}) }, games: db.games || [], about: db.about || {}, jobs: db.jobs || [], support: db.support || sp || { text: '', text_en: '' } };
+    if (db) content = { devlog: db.devlog || [], privacy: db.privacy || null, social: db.social || {}, press: db.press || {}, analytics: db.analytics || {}, sizes: db.sizes || {}, home: { ...HOME_DEFAULT, ...(db.home || {}) }, games: db.games || [], about: db.about || {}, jobs: db.jobs || [], support: db.support || sp || { text: '', text_en: '' } };
     else {
       const [g, a, j] = await Promise.all([load('/content/games.json'), load('/content/about.json'), load('/content/jobs.json')]);
-      content = { sizes: {}, home: { ...HOME_DEFAULT }, games: (g && g.games) || [], about: a || {}, jobs: (j && j.jobs) || [], support: sp || { text: '', text_en: '' } };
+      content = { devlog: [], privacy: null, social: {}, press: {}, analytics: {}, sizes: {}, home: { ...HOME_DEFAULT }, games: (g && g.games) || [], about: a || {}, jobs: (j && j.jobs) || [], support: sp || { text: '', text_en: '' } };
     }
     members = await FB.getMembers().catch(() => ({ posts: [] }));
     if (!members.posts) members.posts = [];
