@@ -63,6 +63,7 @@ textarea{min-height:80px;resize:vertical}
 .ans dt.sec{grid-column:1/-1;color:var(--accent-2);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .fs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px;color:var(--muted);font-weight:400}.fs-btn{min-width:34px;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:#16151C;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.fs-btn:hover{border-color:#3B82F6}.fs-val{min-width:44px;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
 .utable-wrap{padding:0;overflow-x:auto}.utable{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}.utable th,.utable td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}.utable th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}.utable tr:last-child td{border-bottom:0}.utable a{color:#8EC1FF;text-decoration:none}
+.pill.off{background:#3A1A1C;color:#FF9C97}.btn.reject{border-color:#5A2A2C;color:#FF9C97}.btn.reject:hover{border-color:#C0504D}
 .gal{display:flex;flex-wrap:wrap;gap:10px}.pimg{position:relative}.pimg .pdel{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid #3A3645;background:rgba(11,10,15,.85);color:#fff;cursor:pointer;font-size:13px;line-height:1}.pimg .pdel:hover{border-color:#C0504D;color:#FF8A86}.gal button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px}.gal img{width:160px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.gal button:hover img,.gal button:focus-visible img{border-color:var(--accent,#3B82F6)}
 #viewer{position:fixed;inset:0;z-index:1000;background:#07070B;display:none;flex-direction:column}
 #viewer.open{display:flex}
@@ -497,9 +498,10 @@ async function drawPanel() {
     const jobsSeen = [...new Set(list.map((x) => x.job || 'Ерөнхий'))];
     const filter = el('select', { 'aria-label': 'Ажлын байраар шүүх' }, el('option', { value: '' }, 'Бүх ажлын байр'), ...jobsSeen.map((j) => el('option', { value: j }, j)));
     const box = el('div');
-    const csvRows = (arr) => { const qs = [...new Set(arr.flatMap((x) => (x.answers || []).filter((q) => !q.q.startsWith('§')).map((q) => q.q)))]; return [['Огноо', 'Маягт №', 'Ажлын байр', 'Хэл', 'Нэр', 'И-мэйл', 'Зургийн тоо', ...qs], ...arr.map((x) => { const m = Object.fromEntries((x.answers || []).map((q) => [q.q, q.a])); return [x.at, x.formNo, x.job, x.lang, x.name, x.email, x.files || 0, ...qs.map((q) => m[q] || '')]; })]; };
-    const shown = () => list.filter((x) => !filter.value || (x.job || 'Ерөнхий') === filter.value);
-    p.append(el('div', { class: 'card-head' }, el('h3', {}, `Нийт ${list.length} анкет`), el('span', { class: 'sp' }), filter, el('button', { class: 'btn sm', type: 'button', onclick: () => csv('anketuud.csv', csvRows(shown())) }, 'CSV татах')));
+    const csvRows = (arr) => { const qs = [...new Set(arr.flatMap((x) => (x.answers || []).filter((q) => !q.q.startsWith('§')).map((q) => q.q)))]; return [['Огноо', 'Маягт №', 'Ажлын байр', 'Хэл', 'Нэр', 'И-мэйл', 'Төлөв', 'Зургийн тоо', ...qs], ...arr.map((x) => { const m = Object.fromEntries((x.answers || []).map((q) => [q.q, q.a])); return [x.at, x.formNo, x.job, x.lang, x.name, x.email, STATUS[x.status] || 'Шинэ', x.files || 0, ...qs.map((q) => m[q] || '')]; })]; };
+    const stf = el('select', { 'aria-label': 'Төлөвөөр шүүх' }, el('option', { value: '' }, 'Бүх төлөв'), el('option', { value: 'new' }, 'Шинэ'), ...Object.entries(STATUS).map(([k, v]) => el('option', { value: k }, v)));
+    const shown = () => list.filter((x) => (!filter.value || (x.job || 'Ерөнхий') === filter.value) && (!stf.value || (stf.value === 'new' ? !x.status : x.status === stf.value)));
+    p.append(el('div', { class: 'card-head' }, el('h3', {}, `Нийт ${list.length} анкет`), el('span', { class: 'sp' }), filter, stf, el('button', { class: 'btn sm', type: 'button', onclick: () => csv('anketuud.csv', csvRows(shown())) }, 'CSV татах')));
     const drawList = () => {
       box.replaceChildren();
       const arr = shown();
@@ -509,7 +511,7 @@ async function drawPanel() {
         (x.answers || []).forEach((q) => { if (q.q.startsWith('§')) rows.append(el('dt', { class: 'sec' }, q.q.slice(2))); else rows.append(el('dt', {}, q.q), el('dd', {}, q.a || '—')); });
         const gal = el('div', { class: 'gal' });
         const det = el('details', { class: 'app-item' },
-          el('summary', {}, el('b', {}, x.name || '—'), el('span', { class: 'pill' }, x.job || 'Ерөнхий'), el('span', { class: 'pill' }, (x.lang || 'mn').toUpperCase()), x.files ? el('span', { class: 'pill' }, `🖼 ${x.files}`) : null, x.status ? el('span', { class: 'pill on' }, '✓ ' + (STATUS[x.status] || x.status)) : null, el('span', { class: 'sp' }), el('span', { class: 'hint' }, x.at ? new Date(x.at).toLocaleString() : '')),
+          el('summary', {}, el('b', {}, x.name || '—'), el('span', { class: 'pill' }, x.job || 'Ерөнхий'), el('span', { class: 'pill' }, (x.lang || 'mn').toUpperCase()), x.files ? el('span', { class: 'pill' }, `🖼 ${x.files}`) : null, x.status ? el('span', { class: 'pill ' + (x.status === 'rejected' ? 'off' : 'on') }, (x.status === 'rejected' ? '✕ ' : '✓ ') + (STATUS[x.status] || x.status)) : el('span', { class: 'pill' }, 'Шинэ'), el('span', { class: 'sp' }), el('span', { class: 'hint' }, x.at ? new Date(x.at).toLocaleString() : '')),
           el('p', { class: 'hint' }, [x.formNo && `№ ${x.formNo}`, x.email && `✉ ${x.email}`].filter(Boolean).join('   ')),
           rows, gal,
           el('div', { class: 'reply-row' },
@@ -524,6 +526,12 @@ async function drawPanel() {
               const m = MAIL.hired[x.lang === 'en' ? 'en' : 'mn'](x, role.trim()); gmailCompose(x.email, m.su, m.body);
               await FB.setAppStatus(x.id, 'hired', role.trim()).then(() => { x.status = 'hired'; x.statusRole = role.trim(); drawList(); }).catch(() => {});
             } }, '✉ Сонгогдсон') : null,
+            el('button', { class: 'btn sm reject', type: 'button', onclick: async () => {
+              if (!confirm('«' + (x.name || 'Энэ хүн') + '»-ийн анкетыг «Хасагдсан» гэж тэмдэглэх үү?\n\nАнкет өгсөн хүн «Миний анкетууд» хэсгээс энэ хариуг харна.')) return;
+              await FB.setAppStatus(x.id, 'rejected').then(() => { x.status = 'rejected'; drawList(); }).catch(() => { alert('Хадгалж чадсангүй.'); return; });
+              if (x.email && confirm('Gmail-ээр мэдэгдэх захидал бичих үү?')) { const m = MAIL.rejected[x.lang === 'en' ? 'en' : 'mn'](x); gmailCompose(x.email, m.su, m.body); }
+            } }, '✕ Хасагдсан'),
+            x.status ? el('button', { class: 'btn sm', type: 'button', title: 'Төлөвийг арилгаж «Шинэ» болгох', onclick: async () => { await FB.setAppStatus(x.id, null).then(() => { x.status = null; drawList(); }).catch(() => {}); } }, '↺ Төлөв арилгах') : null,
             x.email ? el('a', { class: 'btn sm', href: 'mailto:' + x.email, style: 'display:inline-flex;align-items:center;text-decoration:none' }, 'Өөрөө бичих') : el('span', { class: 'hint' }, 'И-мэйл хаяг бичээгүй'),
             el('span', { class: 'sp' }),
             el('button', { class: 'btn sm danger', type: 'button', onclick: async () => { if (confirm('Энэ анкет болон хавсаргасан зургуудыг устгах уу? Буцаах боломжгүй.')) { await FB.deleteApplication(x.id).catch(() => {}); drawPanel(); } } }, 'Устгах')),
@@ -536,7 +544,7 @@ async function drawPanel() {
         box.append(det);
       });
     };
-    filter.onchange = drawList; drawList(); p.append(box);
+    filter.onchange = drawList; stf.onchange = drawList; drawList(); p.append(box);
   } else if (tab === 'support') {
     content.support = content.support || { text: '', text_en: '' };
     p.append(el('p', { class: 'hint', style: 'margin-bottom:16px' }, 'Энэ текст «Хандив өгөх» хуудасны дээд хэсэгт харагдана. Дансны дугаар, хүлээн авагчийн нэр, банк, QPay, гадаадаас хандив өгөх холбоос (Ko-fi, PayPal гэх мэт)-ийг бичнэ үү.'));
@@ -604,12 +612,16 @@ const MAIL = {
     mn: (x) => ({ su: 'Burning Star Studio — Сонгон шалгаруулалтын хариу', body: `Сайн байна уу, ${x.name || ''}!\n\nТа манай «${x.job || ''}» ажлын байрны сонгон шалгаруулалтын 1-р шатанд тэнцлээ. Баяр хүргэе!\n\nДараагийн шатны болон бусад мэдээллийг таны энэ Gmail хаяг руу удахгүй илгээнэ.\n\nХүндэтгэсэн,\nBurning Star Studio` }),
     en: (x) => ({ su: 'Burning Star Studio — Application update', body: `Hello ${x.name || ''},\n\nCongratulations! You have passed the first stage of our selection for the "${x.job || ''}" position.\n\nWe will send the next steps and other details to this email address soon.\n\nBest regards,\nBurning Star Studio` }),
   },
+  rejected: {
+    mn: (x) => ({ su: 'Burning Star Studio — Сонгон шалгаруулалтын хариу', body: `Сайн байна уу, ${x.name || ''}!\n\nМанай «${x.job || ''}» ажлын байранд анкет илгээсэнд баярлалаа. Харамсалтай нь энэ удаад таныг сонгох боломжгүй боллоо.\n\nТаны цаашдын ажилд амжилт хүсье. Дараагийн ажлын байрны зарууддаа дахин хүсэлт гаргахыг урьж байна.\n\nХүндэтгэсэн,\nBurning Star Studio` }),
+    en: (x) => ({ su: 'Burning Star Studio — Application update', body: `Hello ${x.name || ''},\n\nThank you for applying for the "${x.job || ''}" position. Unfortunately, we are not able to move forward with your application this time.\n\nWe wish you all the best, and we warmly invite you to apply for our future openings.\n\nBest regards,\nBurning Star Studio` }),
+  },
   hired: {
     mn: (x, role) => ({ su: 'Burning Star Studio — Баяр хүргэе!', body: `Сайн байна уу, ${x.name || ''}!\n\nТанд баяр хүргэе! Та манай ${role} боллоо.\n\nБусад мэдээллийг таны энэ Gmail хаяг руу удахгүй илгээнэ.\n\nХүндэтгэсэн,\nBurning Star Studio` }),
     en: (x, role) => ({ su: 'Burning Star Studio — Congratulations!', body: `Hello ${x.name || ''},\n\nCongratulations! You are now our ${role}.\n\nWe will send you the other details to this email address soon.\n\nBest regards,\nBurning Star Studio` }),
   },
 };
-const STATUS = { stage1: '1-р шатанд тэнцсэн', hired: 'Сонгогдсон' };
+const STATUS = { stage1: '1-р шатанд тэнцсэн', hired: 'Сонгогдсон', rejected: 'Хасагдсан' };
 function gmailCompose(to, su, body) {
   const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
   const w = window.open(url, '_blank');

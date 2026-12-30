@@ -291,7 +291,7 @@ dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
 .myapp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 0;border-top:1px solid var(--line)}
 .myapp .mj{flex:1 1 220px;min-width:0}.myapp .mj b{display:block;color:#fff;font-size:16px}.myapp .mj span{color:var(--muted);font-size:13px}
 .st{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;background:#22202B;color:#C9C5D3}
-.st.stage1{background:#14263F;color:#8EC1FF}.st.hired{background:#14301F;color:#7FE0A3}
+.st.stage1{background:#14263F;color:#8EC1FF}.st.rejected{background:#2A1D20;color:#E8A4A0}.st.hired{background:#14301F;color:#7FE0A3}
 .myapp .msg{flex-basis:100%;margin:0;color:var(--dim);font-size:15px}
 .btn-outline{min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--accent);color:var(--accent-2);background:transparent;font-weight:600;cursor:pointer;font-size:15px}
 .apply{background:linear-gradient(160deg,#0E1828 0%,#15131B 60%);border:1px solid #1E3350;border-radius:24px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:48px}
@@ -487,7 +487,7 @@ const TEXT = {
     gamesKicker:'Бидний бүтээл', gamesTitle:'Манай тоглоомууд', released:'Гарсан', soon:'Удахгүй', demo:'Демо', more:'Дэлгэрэнгүй', play:'itch.io дээр тоглох', trailer:'Трэйлер удахгүй',
     tileGames:'Манай гаргасан болон хөгжүүлж буй тоглоомуудтай танилцаарай.', tileAbout:'Студийн түүх, баг болон бидний үнэт зүйлс.', tileJobs:'Манай багт нэгдэх хүсэлтэй бол өөрийгөө танилцуулаарай.',
     aboutKicker:'Бидний тухай', jobsKicker:'Ажлын байр', jobsTitle:'Манай багт нэгдээрэй',
-    myAppsT:'Миний анкетууд', myAppsSub:'Таны илгээсэн анкетын хариу энд харагдана. Дэлгэрэнгүйг Gmail рүү тань илгээнэ.', stNew:'Хянагдаж байна', stStage1:'1-р шатанд тэнцсэн', stHired:'Сонгогдсон', msgNew:'Анкетыг тань хүлээн авсан. Удахгүй хариу өгнө.', msgStage1:'Баяр хүргэе! Та 1-р шатанд тэнцлээ. Дараагийн шатны мэдээллийг Gmail рүү тань илгээнэ.', msgHired:'Баяр хүргэе! Та манай {role} боллоо. Бусад мэдээллийг Gmail рүү тань илгээнэ.', sentOn:'Илгээсэн', generalApp:'Ерөнхий анкет',
+    myAppsT:'Миний анкетууд', myAppsSub:'Таны илгээсэн анкетын хариу энд харагдана. Дэлгэрэнгүйг Gmail рүү тань илгээнэ.', stNew:'Хянагдаж байна', stStage1:'1-р шатанд тэнцсэн', stHired:'Сонгогдсон', stRejected:'Сонгогдоогүй', msgRejected:'Анкет илгээсэнд баярлалаа. Харамсалтай нь энэ удаад таныг сонгох боломжгүй боллоо. Дараагийн ажлын байрны заруудад дахин хүсэлт гаргахыг урьж байна.', msgNew:'Анкетыг тань хүлээн авсан. Удахгүй хариу өгнө.', msgStage1:'Баяр хүргэе! Та 1-р шатанд тэнцлээ. Дараагийн шатны мэдээллийг Gmail рүү тань илгээнэ.', msgHired:'Баяр хүргэе! Та манай {role} боллоо. Бусад мэдээллийг Gmail рүү тань илгээнэ.', sentOn:'Илгээсэн', generalApp:'Ерөнхий анкет',
     jobsSub:'Бид тоглоомд дуртай, авьяаслаг хүмүүстэй хамтран ажиллахыг үргэлж хүсдэг.', noJobs:'Одоогоор нээлттэй ажлын байр байхгүй байна. Гэхдээ та доорх маягтаар өөрийгөө танилцуулж болно — шинэ ажлын байр нээгдэхэд бид тантай холбогдоно.',
     location:'Улаанбаатар', applyBtn:'Анкет бөглөх', generalBtn:'Ерөнхий анкет бөглөх', details:'Дэлгэрэнгүй', less:'Хураах', duties:'Гүйцэтгэх үүрэг', reqs:'Тавигдах шаардлага', deadline:'Хүлээн авах эцсийн хугацаа', extraQ:'Энэ ажлын байрны нэмэлт асуулт', formTitle:'Өөрийгөө танилцуулаарай',
     formSub:'Зарлагдсан ажлын байр байхгүй байсан ч та өөрийн танилцуулга, портфолиогоо илгээж болно. Бид бүх анкетыг уншдаг.',
@@ -509,7 +509,7 @@ const TEXT = {
     gamesKicker:'Our work', gamesTitle:'Our games', released:'Released', soon:'Coming soon', demo:'Demo', more:'Learn more', play:'Play on itch.io', trailer:'Trailer coming soon',
     tileGames:'Explore the games we have released and are building now.', tileAbout:'Our story, our team and what we value.', tileJobs:'Want to join the team? Introduce yourself.',
     aboutKicker:'About us', jobsKicker:'Careers', jobsTitle:'Join our team',
-    myAppsT:'My applications', myAppsSub:'Answers to the applications you sent appear here. Details are sent to your Gmail.', stNew:'Under review', stStage1:'Passed stage 1', stHired:'Selected', msgNew:'We received your application and will reply soon.', msgStage1:'Congratulations! You passed the first stage. We will email you about the next step.', msgHired:'Congratulations! You are now our {role}. We will email you the details.', sentOn:'Sent', generalApp:'General application',
+    myAppsT:'My applications', myAppsSub:'Answers to the applications you sent appear here. Details are sent to your Gmail.', stNew:'Under review', stStage1:'Passed stage 1', stHired:'Selected', stRejected:'Not selected', msgRejected:'Thank you for applying. Unfortunately we cannot move forward with your application this time. We warmly invite you to apply for our future openings.', msgNew:'We received your application and will reply soon.', msgStage1:'Congratulations! You passed the first stage. We will email you about the next step.', msgHired:'Congratulations! You are now our {role}. We will email you the details.', sentOn:'Sent', generalApp:'General application',
     jobsSub:'We are always glad to meet talented people who love games.', noJobs:'There are no open positions right now. You can still introduce yourself with the form below — we will reach out when a role opens up.',
     location:'Ulaanbaatar', applyBtn:'Apply', generalBtn:'Fill in a general application', details:'Details', less:'Show less', duties:'Responsibilities', reqs:'Requirements', deadline:'Apply by', extraQ:'Questions for this role', formTitle:'Introduce yourself',
     formSub:'Even if there is no open role for you, send us your introduction and portfolio. We read every application.',
@@ -591,10 +591,10 @@ function renderMyApps() {
   box.hidden = false; box.replaceChildren(el('h3', null, T.myAppsT), el('p', null, T.myAppsSub));
   myApps.forEach((a) => {
     const row = el('div', 'myapp'), info = el('div', 'mj');
-    info.append(el('b', null, a.job || T.generalApp), el('span', null, T.sentOn + ': ' + (a.at ? (() => { const d = new Date(a.at); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); })() : '') + (a.formNo ? ' · ' + a.formNo : '')));
-    const k = a.status === 'hired' ? 'hired' : a.status === 'stage1' ? 'stage1' : 'new';
-    const pill = el('span', 'st ' + k, (k === 'new' ? '⏳ ' : '✓ ') + (k === 'hired' ? T.stHired : k === 'stage1' ? T.stStage1 : T.stNew));
-    const msg = (k === 'hired' ? T.msgHired : k === 'stage1' ? T.msgStage1 : T.msgNew).replace('{role}', a.statusRole || a.job || '');
+    info.append(el('b', null, a.job || T.generalApp), el('span', null, T.sentOn + ': ' + (a.at && !isNaN(new Date(a.at)) ? (() => { const d = new Date(a.at); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); })() : '') + (a.formNo ? ' · ' + a.formNo : '')));
+    const k = a.status === 'hired' ? 'hired' : a.status === 'stage1' ? 'stage1' : a.status === 'rejected' ? 'rejected' : 'new';
+    const pill = el('span', 'st ' + k, (k === 'new' ? '⏳ ' : k === 'rejected' ? '' : '✓ ') + (k === 'hired' ? T.stHired : k === 'stage1' ? T.stStage1 : k === 'rejected' ? T.stRejected : T.stNew));
+    const msg = (k === 'hired' ? T.msgHired : k === 'stage1' ? T.msgStage1 : k === 'rejected' ? T.msgRejected : T.msgNew).replace('{role}', a.statusRole || a.job || '');
     row.append(info, pill, el('p', 'msg', msg)); box.append(row);
   });
 }
