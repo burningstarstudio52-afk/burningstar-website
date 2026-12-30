@@ -233,6 +233,7 @@ dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
 .tag.demo{background:#1B2E22;color:#9FE0B4}
 .play{align-self:flex-start;margin-top:6px}
 #games-list.single{grid-template-columns:1fr}
+#games-list .game.featured{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}#games-list .game.featured>.media,#games-list .game.featured>.cover{flex:3 1 520px;width:auto;min-width:0}#games-list .game.featured .game-body{flex:2 1 320px;min-width:0;padding:36px;justify-content:center;gap:14px}#games-list .game.featured h3{font-size:30px}
 #games-list.single .game{flex-direction:row;flex-wrap:wrap}
 #games-list.single .game>.media,#games-list.single .game>.cover{flex:3 1 520px;width:auto;min-width:0}
 #games-list.single .game>.media{background:#000}
@@ -275,7 +276,34 @@ dialog#auth-dlg::backdrop{background:rgba(5,5,10,.75)}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;align-self:flex-start;min-height:32px}
 .news-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:20px;padding:18px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--text)}
 .news-strip strong{color:#fff;font-size:17px;flex:1 1 240px}.news-strip .c{color:var(--accent);font-weight:600}.news-strip:hover{border-color:var(--accent)}
-.gp-head{display:flex;flex-direction:column;gap:14px;margin:18px 0 24px}.gp-head h1{margin:0}
+.gtags{gap:8px}
+.gtagline{color:#fff!important;font-size:17px;font-weight:500;white-space:normal}
+.game .gdesc{white-space:pre-line}
+.gfeat-mini{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;color:var(--dim);font-size:15px}
+.gfeat-mini li::before{content:'✦';color:var(--accent);margin-right:8px;font-size:12px}
+.gprog{display:flex;flex-direction:column;gap:8px;max-width:420px}.gprog .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);letter-spacing:.02em}.gprog .lbl b{color:#fff}
+.gprog .bar{height:8px;border-radius:999px;background:#22202B;overflow:hidden}.gprog .bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2F7BEA,var(--accent))}
+.gprog.sm{max-width:none}
+.gp-hero{position:relative;margin:18px 0 28px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 120% at 0% 0%,#13243A 0%,#0F0E14 60%)}
+.gp-bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) brightness(.45) saturate(1.1);transform:scale(1.05)}
+.gp-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,15,.92) 0%,rgba(11,10,15,.55) 70%,rgba(11,10,15,.35) 100%)}
+.gp-hero-in{position:relative;z-index:1;padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;gap:16px;max-width:760px}
+.gp-hero-in h1{margin:0;font-size:clamp(32px,6vw,60px);line-height:1.05}
+.gp-tagline{margin:0;color:#E4E1EA;font-size:clamp(17px,2.2vw,21px);line-height:1.5}
+.gp-hero-in .gprog{margin-top:6px}
+.gp-side-play{width:100%;margin-top:18px}
+h2.gp-h2.first{margin-top:0!important}
+.gp-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gp-feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.gp-feat .n{font-family:Unbounded,'Unbounded MN',sans-serif;font-size:13px;color:var(--accent);font-weight:700}.gp-feat b{color:#fff;font-size:17px}.gp-feat p{margin:0;color:var(--dim);font-size:15px;line-height:1.55}
+.gp-timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid #2B4A73;display:flex;flex-direction:column;gap:18px;max-width:720px}
+.gp-timeline li{position:relative;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.gp-timeline li::before{content:'';position:absolute;left:-30px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #0B0A0F}
+.gp-timeline time{font-weight:700;color:#fff;font-variant-numeric:tabular-nums;min-width:96px}.gp-timeline span{color:var(--dim)}
+.gp-news{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gp-news-item{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text);padding:22px}.gp-news-item b{color:#fff;font-size:17px}.gp-news-item:hover{border-color:var(--accent)}
+.gp-follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:44px;background:linear-gradient(120deg,#11223A,#15141C)}.gp-follow h3{margin:0 0 6px;color:#fff;font-size:20px}.gp-follow p{margin:0;max-width:560px}
+@media (max-width:640px){.gp-hero::after{background:linear-gradient(180deg,rgba(11,10,15,.75),rgba(11,10,15,.92))}.gp-hero-in .row .btn{flex:1 1 auto}}
 .gp-media{border-radius:20px;overflow:hidden;border:1px solid var(--line);max-height:560px}
 .gp-cols{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px;align-items:flex-start}
 .gp-main{flex:2 1 420px;min-width:0;display:flex;flex-direction:column;gap:8px}.gp-main .rich p{font-size:17px}
@@ -534,7 +562,7 @@ const TEXT = {
     heroKicker:'Монголын тоглоом хөгжүүлэгч студи', heroTitle:'Зарим од нарнаас ч том.',
     heroSub:'Burning Star Studio бол Монгол Улсад төвтэй, PC болон гар утасны тоглоом хөгжүүлдэг бүтээлч баг юм.',
     heroCta1:'Тоглоомууд үзэх', heroCta2:'Манай багт нэгдэх',
-    navDevlog:'Мэдээ', navPress:'Хэвлэлд', navPrivacy:'Нууцлалын бодлого', devlogKicker:'Хөгжүүлэлтийн тэмдэглэл', devlogTitle:'Мэдээ', devlogSub:'Манай тоглоомуудын хөгжүүлэлтийн явц, шинэчлэл, студийн мэдээ.', noPosts:'Одоогоор мэдээ алга. Удахгүй!', latestNews:'Сүүлийн мэдээ', allNews:'Бүх мэдээ', readMore:'Цааш унших', showLess:'Хураах', backGames:'Тоглоомууд руу буцах', screenshots:'Дэлгэцийн зургууд', gInfo:'Тоглоомын мэдээлэл', gGenre:'Төрөл', gPlatforms:'Платформ', gStatus:'Төлөв', gReq:'Системийн шаардлага', gNotFound:'Энэ тоглоом олдсонгүй.', pressKicker:'Хэвлэл мэдээлэлд', pressTitle:'Press kit', pressSub:'Сэтгүүлч, блогер, стримерүүдэд зориулсан студи болон тоглоомын мэдээлэл, лого, зургууд. Чөлөөтэй ашиглаарай.', pFacts:'Студийн мэдээлэл', pName:'Нэр', pFounded:'Байгуулагдсан', pBased:'Байршил', pTeam:'Баг', pContact:'Холбоо барих', pWeb:'Вэбсайт', pAbout:'Танилцуулга', pLogos:'Лого', pGames:'Тоглоомууд', pDownload:'Татах', pTrailer:'Трэйлер', pSocial:'Сошиал', updatedOn:'Шинэчилсэн',
+    navDevlog:'Мэдээ', navPress:'Хэвлэлд', navPrivacy:'Нууцлалын бодлого', devlogKicker:'Хөгжүүлэлтийн тэмдэглэл', devlogTitle:'Мэдээ', devlogSub:'Манай тоглоомуудын хөгжүүлэлтийн явц, шинэчлэл, студийн мэдээ.', noPosts:'Одоогоор мэдээ алга. Удахгүй!', latestNews:'Сүүлийн мэдээ', allNews:'Бүх мэдээ', readMore:'Цааш унших', showLess:'Хураах', backGames:'Тоглоомууд руу буцах', gProgress:'Хөгжүүлэлтийн явц', gShare:'Хуваалцах', gCopied:'Холбоос хуулагдлаа', gAbout:'Тоглоомын тухай', gStory:'Түүх', gRelease:'Гарах хугацаа', gLangs:'Хэл', gDev:'Хөгжүүлэгч', gFeatures:'Онцлог', gTimeline:'Хөгжүүлэлтийн түүх', gNews:'Холбоотой мэдээ', gFollowT:'Шинэ мэдээг хамгийн түрүүнд аваарай', gFollowSub:'Гишүүнээр бүртгүүлж, мэдээ авахыг сонговол шинэ хувилбар, тоглоомын мэдээг Gmail-ээрээ авна.', gFollowBtn:'Мэдээ авах', screenshots:'Дэлгэцийн зургууд', gInfo:'Тоглоомын мэдээлэл', gGenre:'Төрөл', gPlatforms:'Платформ', gStatus:'Төлөв', gReq:'Системийн шаардлага', gNotFound:'Энэ тоглоом олдсонгүй.', pressKicker:'Хэвлэл мэдээлэлд', pressTitle:'Press kit', pressSub:'Сэтгүүлч, блогер, стримерүүдэд зориулсан студи болон тоглоомын мэдээлэл, лого, зургууд. Чөлөөтэй ашиглаарай.', pFacts:'Студийн мэдээлэл', pName:'Нэр', pFounded:'Байгуулагдсан', pBased:'Байршил', pTeam:'Баг', pContact:'Холбоо барих', pWeb:'Вэбсайт', pAbout:'Танилцуулга', pLogos:'Лого', pGames:'Тоглоомууд', pDownload:'Татах', pTrailer:'Трэйлер', pSocial:'Сошиал', updatedOn:'Шинэчилсэн',
     gamesKicker:'Бидний бүтээл', gamesTitle:'Манай тоглоомууд', released:'Гарсан', soon:'Удахгүй', demo:'Демо', more:'Дэлгэрэнгүй', play:'itch.io дээр тоглох', trailer:'Трэйлер удахгүй',
     tileGames:'Манай гаргасан болон хөгжүүлж буй тоглоомуудтай танилцаарай.', tileAbout:'Студийн түүх, баг болон бидний үнэт зүйлс.', tileJobs:'Манай багт нэгдэх хүсэлтэй бол өөрийгөө танилцуулаарай.',
     aboutKicker:'Бидний тухай', jobsKicker:'Ажлын байр', jobsTitle:'Манай багт нэгдээрэй',
@@ -557,7 +585,7 @@ const TEXT = {
     heroKicker:'Independent game studio from Mongolia', heroTitle:'Some stars are even bigger than the sun.',
     heroSub:'Burning Star Studio is a creative team based in Mongolia, building games for PC and mobile.',
     heroCta1:'See our games', heroCta2:'Join the team',
-    navDevlog:'Devlog', navPress:'Press kit', navPrivacy:'Privacy policy', devlogKicker:'Development log', devlogTitle:'News', devlogSub:'Progress on our games, updates and studio news.', noPosts:'No posts yet. Coming soon!', latestNews:'Latest news', allNews:'All news', readMore:'Read more', showLess:'Show less', backGames:'Back to games', screenshots:'Screenshots', gInfo:'Game info', gGenre:'Genre', gPlatforms:'Platforms', gStatus:'Status', gReq:'System requirements', gNotFound:'This game was not found.', pressKicker:'For press', pressTitle:'Press kit', pressSub:'Studio and game facts, logos and pictures for journalists, bloggers and streamers. Free to use.', pFacts:'Studio facts', pName:'Name', pFounded:'Founded', pBased:'Based in', pTeam:'Team', pContact:'Contact', pWeb:'Website', pAbout:'About', pLogos:'Logos', pGames:'Games', pDownload:'Download', pTrailer:'Trailer', pSocial:'Social', updatedOn:'Updated',
+    navDevlog:'Devlog', navPress:'Press kit', navPrivacy:'Privacy policy', devlogKicker:'Development log', devlogTitle:'News', devlogSub:'Progress on our games, updates and studio news.', noPosts:'No posts yet. Coming soon!', latestNews:'Latest news', allNews:'All news', readMore:'Read more', showLess:'Show less', backGames:'Back to games', gProgress:'Development progress', gShare:'Share', gCopied:'Link copied', gAbout:'About the game', gStory:'Story', gRelease:'Release', gLangs:'Languages', gDev:'Developer', gFeatures:'Features', gTimeline:'Development history', gNews:'Related news', gFollowT:'Be the first to hear the news', gFollowSub:'Join as a member and subscribe to get new versions and game news in your inbox.', gFollowBtn:'Get updates', screenshots:'Screenshots', gInfo:'Game info', gGenre:'Genre', gPlatforms:'Platforms', gStatus:'Status', gReq:'System requirements', gNotFound:'This game was not found.', pressKicker:'For press', pressTitle:'Press kit', pressSub:'Studio and game facts, logos and pictures for journalists, bloggers and streamers. Free to use.', pFacts:'Studio facts', pName:'Name', pFounded:'Founded', pBased:'Based in', pTeam:'Team', pContact:'Contact', pWeb:'Website', pAbout:'About', pLogos:'Logos', pGames:'Games', pDownload:'Download', pTrailer:'Trailer', pSocial:'Social', updatedOn:'Updated',
     gamesKicker:'Our work', gamesTitle:'Our games', released:'Released', soon:'Coming soon', demo:'Demo', more:'Learn more', play:'Play on itch.io', trailer:'Trailer coming soon',
     tileGames:'Explore the games we have released and are building now.', tileAbout:'Our story, our team and what we value.', tileJobs:'Want to join the team? Introduce yourself.',
     aboutKicker:'About us', jobsKicker:'Careers', jobsTitle:'Join our team',
@@ -595,32 +623,53 @@ function setSizes(sizes) {
   st.textContent = Object.entries(sizes || {}).filter(([k, v]) => /^[a-z.A-Z]+$/.test(k) && +v >= 50 && +v <= 300 && +v !== 100)
     .map(([k, v]) => `[data-fs="${k}"]{zoom:${(+v / 100).toFixed(2)}}`).join('\n');
 }
+function gameTags(g) {
+  const tags = el('div', 'row gtags');
+  const st = ['soon', 'demo'].includes(g.status) ? g.status : 'released';
+  tags.append(el('span', 'tag ' + (st === 'released' ? 'rel' : st), TEXT[lang][st]));
+  if (pick(g, 'genre')) tags.append(el('span', 'tag', pick(g, 'genre')));
+  if (g.platforms) tags.append(el('span', 'tag', g.platforms));
+  return tags;
+}
+function playBtn(g, cls) {
+  if (!g.link) return null;
+  const itch = /itch\.io/i.test(g.link);
+  const a = el('a', cls || 'btn btn-primary', itch ? TEXT[lang].play : TEXT[lang].more + ' →');
+  a.href = g.link; a.target = '_blank'; a.rel = 'noopener'; return a;
+}
+function progressBar(g, compact) {
+  const v = Math.max(0, Math.min(100, parseInt(g.progress, 10) || 0));
+  if (!v || g.status === 'released') return null;
+  const w = el('div', 'gprog' + (compact ? ' sm' : ''));
+  const bar = el('div', 'bar'); const fill = el('i'); fill.style.width = v + '%'; bar.append(fill);
+  bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-valuenow', String(v)); bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100'); bar.setAttribute('aria-label', TEXT[lang].gProgress);
+  const lbl = el('div', 'lbl'); lbl.append(el('span', null, TEXT[lang].gProgress), el('b', null, v + '%')); w.append(lbl, bar);
+  return w;
+}
 function renderGames() {
   const box = document.getElementById('games-list'); box.replaceChildren();
   box.classList.toggle('single', data.games.length === 1);
-  data.games.forEach((g) => {
-    const card = el('article', 'game');
+  data.games.forEach((g, gi) => {
+    const featured = gi === 0;
+    const card = el('article', 'game' + (featured ? ' featured' : ''));
     card.append(renderMedia(g));
     const body = el('div', 'game-body');
-    const tags = el('div', 'row'); tags.style.gap = '8px';
-    if (g.platforms) tags.append(el('span', 'tag', g.platforms));
-    const st = ['soon', 'demo'].includes(g.status) ? g.status : 'released';
-    tags.append(el('span', 'tag ' + (st === 'released' ? 'rel' : st), TEXT[lang][st]));
     const h3 = fs(el('h3'), 'game.title'); if (g.slug) { const ta = el('a', 'glink', pick(g, 'title')); ta.href = '#/games/' + encodeURIComponent(g.slug); h3.append(ta); } else h3.textContent = pick(g, 'title');
-    body.append(tags, h3, fs(el('p', null, pick(g, 'description')), 'game.description'));
+    body.append(gameTags(g), h3);
+    if (pick(g, 'tagline')) body.append(el('p', 'gtagline', pick(g, 'tagline')));
+    const desc = pick(g, 'description');
+    body.append(fs(el('p', 'gdesc', featured ? desc : (desc.length > 180 ? desc.slice(0, 170).replace(/\s+\S*$/, '') + '…' : desc)), 'game.description'));
+    const feats = lines(pick(g, 'features'));
+    if (featured && feats.length) { const ul = el('ul', 'gfeat-mini'); feats.slice(0, 4).forEach((f) => ul.append(el('li', null, f))); body.append(ul); }
+    const pb = progressBar(g, true); if (pb) body.append(pb);
     const acts = el('div', 'row'); acts.style.gap = '12px'; acts.style.alignItems = 'center';
-    if (g.link) {
-      const itch = /itch\.io/i.test(g.link);
-      const a = el('a', itch ? 'btn btn-primary play' : null, itch ? TEXT[lang].play : TEXT[lang].more + ' →');
-      a.href = g.link; a.target = '_blank'; a.rel = 'noopener';
-      if (!itch) { a.style.fontWeight = '600'; a.style.textDecoration = 'none'; }
-      acts.append(a);
-    }
+    const pl = playBtn(g); if (pl) acts.append(pl);
     if (g.slug) { const m = el('a', 'btn btn-ghost', TEXT[lang].more + ' →'); m.href = '#/games/' + encodeURIComponent(g.slug); acts.append(m); }
     body.append(acts);
     card.append(body); box.append(card);
   });
 }
+
 function renderAbout() {
   const a = data.about; if (!a) return;
   document.getElementById('about-title').textContent = pick(a, 'title');
@@ -844,7 +893,8 @@ function renderComments() {
   if (gh) { gh.replaceChildren(); const g = data.games.find((x) => x.slug === gh.dataset.slug); if (g && FB) commentBlock(g, gh, true); }
   const host = document.getElementById('games-comments'); if (!host) return; host.replaceChildren();
   if (!FB) return;
-  data.games.filter((g) => g.slug).forEach((g) => commentBlock(g, host, false));
+  // comments now live on each game's own page; the list shows them only for games without a page
+  data.games.filter((g) => !g.slug).forEach((g) => commentBlock(g, host, false));
 }
 function commentBlock(g, host, single) {
   {
@@ -982,32 +1032,87 @@ function renderRoutePage() {
 function renderGamePage(slug) {
   const host = document.getElementById('game-host'); if (!host) return;
   host.replaceChildren();
-  const back = el('a', 'paper-back', '← ' + TEXT[lang].backGames); back.href = '#/games'; host.append(back);
+  const T = TEXT[lang];
+  const back = el('a', 'paper-back', '← ' + T.backGames); back.href = '#/games'; host.append(back);
   const g = data.games.find((x) => x.slug === slug);
-  if (!g) { host.append(el('p', 'muted', dataReady ? TEXT[lang].gNotFound : '…')); return; }
+  if (!g) { host.append(el('p', 'muted', dataReady ? T.gNotFound : '…')); return; }
   document.title = pick(g, 'title') + ' — Burning Star Studio';
   const st = ['soon', 'demo'].includes(g.status) ? g.status : 'released';
-  const head = el('div', 'gp-head');
-  const tags = el('div', 'row'); tags.style.gap = '8px';
-  tags.append(el('span', 'tag ' + (st === 'released' ? 'rel' : st), TEXT[lang][st])); if (g.platforms) tags.append(el('span', 'tag', g.platforms));
-  head.append(tags, fs(el('h1', 'display', pick(g, 'title')), 'game.title'));
-  host.append(head);
-  const media = renderMedia(g); media.classList.add('gp-media'); host.append(media);
+
+  // banner
+  const hero = el('header', 'gp-hero');
+  if (g.cover) { const bg = el('div', 'gp-bg'); bg.style.backgroundImage = 'url("' + String(g.cover).replace(/"/g, '') + '")'; hero.append(bg); }
+  const hin = el('div', 'gp-hero-in');
+  hin.append(gameTags(g), fs(el('h1', 'display', pick(g, 'title')), 'game.title'));
+  if (pick(g, 'tagline')) hin.append(el('p', 'gp-tagline', pick(g, 'tagline')));
+  const acts = el('div', 'row'); acts.style.gap = '12px';
+  const pl = playBtn(g); if (pl) acts.append(pl);
+  if (g.trailer) { const tb = el('button', 'btn btn-ghost', '▶ ' + T.pTrailer); tb.type = 'button'; tb.onclick = () => { const m = host.querySelector('.gp-media'); if (m) { m.scrollIntoView({ behavior: 'smooth', block: 'center' }); const v = m.querySelector('video'); if (v) v.play().catch(() => {}); } }; acts.append(tb); }
+  const sh = el('button', 'btn btn-ghost', '↗ ' + T.gShare); sh.type = 'button';
+  sh.onclick = async () => { const url = location.origin + '/#/games/' + encodeURIComponent(g.slug); try { if (navigator.share) await navigator.share({ title: pick(g, 'title'), url }); else { await navigator.clipboard.writeText(url); sh.textContent = '✓ ' + T.gCopied; setTimeout(() => { sh.textContent = '↗ ' + T.gShare; }, 2000); } } catch (e) {} };
+  acts.append(sh);
+  hin.append(acts);
+  const pb = progressBar(g); if (pb) hin.append(pb);
+  hero.append(hin); host.append(hero);
+
+  // trailer
+  if (g.trailer || g.cover) { const media = renderMedia(g); media.classList.add('gp-media'); host.append(media); }
+
+  // about + info
   const cols = el('div', 'gp-cols');
-  const main = el('div', 'gp-main'); main.append(fs(richText(pick(g, 'description')), 'game.description'));
-  if (g.link) { const itch = /itch\.io/i.test(g.link); const a = el('a', 'btn btn-primary', itch ? TEXT[lang].play : TEXT[lang].more + ' →'); a.href = g.link; a.target = '_blank'; a.rel = 'noopener'; a.style.alignSelf = 'flex-start'; main.append(a); }
-  const side = el('aside', 'gp-side panel'); side.append(el('h3', null, TEXT[lang].gInfo));
+  const main = el('div', 'gp-main');
+  main.append(el('h2', 'gp-h2 first', T.gAbout), fs(richText(pick(g, 'description')), 'game.description'));
+  if (pick(g, 'story')) main.append(el('h2', 'gp-h2', T.gStory), fs(richText(pick(g, 'story')), 'game.description'));
+  const side = el('aside', 'gp-side panel'); side.append(el('h3', null, T.gInfo));
   const dl = el('dl');
   const add = (k, v) => { if (v) dl.append(el('dt', null, k), el('dd', null, v)); };
-  add(TEXT[lang].gGenre, pick(g, 'genre')); add(TEXT[lang].gPlatforms, g.platforms); add(TEXT[lang].gStatus, TEXT[lang][st]);
+  add(T.gGenre, pick(g, 'genre')); add(T.gPlatforms, g.platforms); add(T.gStatus, T[st]); add(T.gRelease, pick(g, 'release')); add(T.gLangs, pick(g, 'languages')); add(T.gDev, 'Burning Star Studio');
   side.append(dl);
   const req = pick(g, 'requirements');
-  if (req) { side.append(el('h4', null, TEXT[lang].gReq)); const ul = el('ul'); lines(req).forEach((x) => ul.append(el('li', null, x))); side.append(ul); }
+  if (req) { side.append(el('h4', null, T.gReq)); const ul = el('ul'); lines(req).forEach((x) => ul.append(el('li', null, x))); side.append(ul); }
+  const pl2 = playBtn(g, 'btn btn-primary gp-side-play'); if (pl2) side.append(pl2);
   cols.append(main, side); host.append(cols);
-  if (g.screenshots && g.screenshots.length) { host.append(el('h2', 'gp-h2', TEXT[lang].screenshots), imgGrid(g.screenshots, TEXT[lang].screenshots)); }
+
+  // features
+  const feats = lines(pick(g, 'features'));
+  if (feats.length) {
+    host.append(el('h2', 'gp-h2', T.gFeatures));
+    const grid = el('div', 'gp-feats');
+    feats.forEach((f, i) => { const [a, ...b] = f.split(/\s[—–-]\s|:\s/); const c = el('div', 'gp-feat'); c.append(el('span', 'n', String(i + 1).padStart(2, '0')), el('b', null, a), b.length ? el('p', null, b.join(' — ')) : ''); grid.append(c); });
+    host.append(grid);
+  }
+
+  // screenshots
+  if (g.screenshots && g.screenshots.length) host.append(el('h2', 'gp-h2', T.screenshots), imgGrid(g.screenshots, T.screenshots));
+
+  // development timeline
+  const ms = lines(pick(g, 'milestones'));
+  if (ms.length) {
+    host.append(el('h2', 'gp-h2', T.gTimeline));
+    const ol = el('ol', 'gp-timeline');
+    ms.forEach((m) => { const [d, ...r] = m.split('|'); const li = el('li'); if (r.length) li.append(el('time', null, d.trim()), el('span', null, r.join('|').trim())); else li.append(el('span', null, d.trim())); ol.append(li); });
+    host.append(ol);
+  }
+
+  // related devlog posts
+  const rel = sortedPosts().filter((p) => p.game === g.slug).slice(0, 3);
+  if (rel.length) {
+    host.append(el('h2', 'gp-h2', T.gNews));
+    const grid = el('div', 'gp-news');
+    rel.forEach((p) => { const a = el('a', 'gp-news-item panel'); a.href = '#/devlog'; a.onclick = () => { devlogOpen.add(p.id); }; a.append(el('time', 'kicker', fmtDate(p.date)), el('b', null, pick(p, 'title')), el('span', 'muted', pick(p, 'text').replace(/^##\s*/gm, '').slice(0, 120) + (pick(p, 'text').length > 120 ? '…' : ''))); grid.append(a); });
+    host.append(grid);
+  }
+
+  // follow
+  const fol = el('div', 'gp-follow panel');
+  const ft = el('div'); ft.append(el('h3', null, T.gFollowT), el('p', 'muted', T.gFollowSub));
+  const fb = el('a', 'btn btn-primary', T.gFollowBtn); fb.href = '#/members';
+  fol.append(ft, fb); host.append(fol);
+
   const ch = el('div'); ch.id = 'game-comments'; ch.dataset.slug = g.slug; host.append(ch);
   if (FB) commentBlock(g, ch, true);
 }
+
 function renderPress() {
   const host = document.getElementById('press-host'); if (!host) return; host.replaceChildren();
   const T = TEXT[lang], P = data.press || {};

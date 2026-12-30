@@ -64,6 +64,7 @@ textarea{min-height:80px;resize:vertical}
 .fs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px;color:var(--muted);font-weight:400}.fs-btn{min-width:34px;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:#16151C;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.fs-btn:hover{border-color:#3B82F6}.fs-val{min-width:44px;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
 .utable-wrap{padding:0;overflow-x:auto}.utable{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}.utable th,.utable td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}.utable th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}.utable tr:last-child td{border-bottom:0}.utable a{color:#8EC1FF;text-decoration:none}
 .pill.off{background:#3A1A1C;color:#FF9C97}.btn.reject{border-color:#5A2A2C;color:#FF9C97}.btn.reject:hover{border-color:#C0504D}
+.rng{margin-left:10px;color:#fff;font-variant-numeric:tabular-nums}
 .gal{display:flex;flex-wrap:wrap;gap:10px}.pimg{position:relative}.pimg .pdel{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid #3A3645;background:rgba(11,10,15,.85);color:#fff;cursor:pointer;font-size:13px;line-height:1}.pimg .pdel:hover{border-color:#C0504D;color:#FF8A86}.gal button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px}.gal img{width:160px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.gal button:hover img,.gal button:focus-visible img{border-color:var(--accent,#3B82F6)}
 #viewer{position:fixed;inset:0;z-index:1000;background:#07070B;display:none;flex-direction:column}
 #viewer.open{display:flex}
@@ -159,7 +160,14 @@ const GAME = [
   F('description', 'Тайлбар (монгол)', 'textarea', { full: true, size: 'game.description' }), F('description_en', 'Description (English)', 'textarea', { full: true }),
   F('platforms', 'Платформ (жишээ: PC · itch.io)'), F('link', 'Тоглох холбоос (itch.io, Steam…)'),
   F('trailer', 'Трэйлер (YouTube холбоос эсвэл /assets/… .mp4)'), F('cover', 'Нүүр зураг (холбоос эсвэл /assets/…)'),
+  F('tagline', 'Уриа үг (монгол, нэг өгүүлбэр — тоглоомын хуудасны дээд хэсэгт)'), F('tagline_en', 'Tagline (English)'),
   F('genre', 'Төрөл (монгол, жишээ: Адал явдалт)'), F('genre_en', 'Genre (English)'),
+  F('features', 'Онцлогууд (монгол, мөр бүрт нэг)', 'textarea', { full: true, rows: 5, hint: 'Жишээ: «Монгол соёл — Уламжлалт гэр, хувцас, ахуйг амьдруулсан ертөнц». Зураасны өмнөх хэсэг гарчиг болно.' }), F('features_en', 'Features (English, one per line)', 'textarea', { full: true, rows: 5 }),
+  F('story', 'Түүх (монгол, заавал биш)', 'textarea', { full: true, rows: 5 }), F('story_en', 'Story (English)', 'textarea', { full: true, rows: 5 }),
+  F('release', 'Гарах хугацаа (монгол, жишээ: 2027 он)'), F('release_en', 'Release (English, e.g. 2027)'),
+  F('languages', 'Хэл (монгол, жишээ: Монгол, Англи)'), F('languages_en', 'Languages (English)'),
+  F('progress', 'Хөгжүүлэлтийн явц (%) — 0 бол харагдахгүй', 'range'),
+  F('milestones', 'Хөгжүүлэлтийн түүх (монгол, мөр бүрт «огноо | үйл явдал»)', 'textarea', { full: true, rows: 4, hint: 'Жишээ: 2026.12.10 | Хөгжүүлэлт эхэлсэн' }), F('milestones_en', 'Development history (English, «date | event»)', 'textarea', { full: true, rows: 4 }),
   F('requirements', 'Системийн шаардлага (монгол, мөр бүрт нэг)', 'textarea'), F('requirements_en', 'System requirements (English, one per line)', 'textarea'),
 ];
 const JOB = [
@@ -317,8 +325,9 @@ function fieldInput(f, obj, onChange) {
   if (f.type === 'textarea') { input = el('textarea', { rows: f.rows || 3 }); input.value = v || ''; }
   else if (f.type === 'select') { input = el('select', {}, ...f.options.map(([val, lab]) => el('option', { value: val }, lab))); input.value = v || f.options[0][0]; }
   else if (f.type === 'check') { input = el('input', { type: 'checkbox' }); input.checked = !!v; }
+  else if (f.type === 'range') { input = el('input', { type: 'range', min: '0', max: '100', step: '5' }); input.value = v || 0; const out = el('output', { class: 'rng' }, (v || 0) + '%'); input.addEventListener('input', () => { out.textContent = input.value + '%'; }); setTimeout(() => input.after(out)); }
   else { input = el('input', { type: f.type === 'date' ? 'date' : 'text' }); input.value = v || ''; }
-  const set = () => { obj[f.key] = f.type === 'check' ? input.checked : input.value; onChange(); };
+  const set = () => { obj[f.key] = f.type === 'check' ? input.checked : f.type === 'range' ? +input.value : input.value; onChange(); };
   input.addEventListener('input', set); input.addEventListener('change', set);
   const lab = el('label', { class: (f.type === 'check' ? 'check ' : '') + (f.full ? 'full' : '') });
   if (f.type === 'check') lab.append(input, f.label); else lab.append(f.label, input);
@@ -496,7 +505,8 @@ async function drawPanel() {
   } else if (tab === 'devlog') {
     content.devlog = content.devlog || [];
     p.append(el('p', { class: 'hint', style: 'margin-bottom:16px' }, 'Хүн бүрт харагдах мэдээ. Хамгийн сүүлийн огноотой мэдээ нүүр хуудсанд «Сүүлийн мэдээ» болж гарна. Текстэд «## » гэж эхэлсэн мөр гарчиг, «- » гэж эхэлсэн мөр жагсаалт болно.'));
-    p.append(listEditor({ items: content.devlog, schema: DEVLOG, title: (x) => (x.date ? x.date + ' · ' : '') + (x.title || 'Шинэ мэдээ'), addLabel: 'Мэдээ нэмэх',
+    const DSCHEMA = [...DEVLOG, F('game', 'Аль тоглоомын мэдээ вэ (тоглоомын хуудсанд «Холбоотой мэдээ» болж гарна)', 'select', { options: [['', '— Ерөнхий мэдээ —'], ...(content.games || []).filter((g) => g.slug).map((g) => [g.slug, g.title || g.slug])] })];
+    p.append(listEditor({ items: content.devlog, schema: DSCHEMA, title: (x) => (x.date ? x.date + ' · ' : '') + (x.title || 'Шинэ мэдээ'), addLabel: 'Мэдээ нэмэх',
       blank: { id: 'p' + Date.now().toString(36), date: new Date().toISOString().slice(0, 10), title: '', text: '', images: [] }, onChange: markDirty('content'),
       extra: (x) => { x.id = x.id || 'p' + Date.now().toString(36); const w = el('div'); w.append(imagesEditor(x, 'images', markDirty('content'), true, 'Зургууд'),
         el('div', { class: 'card-head', style: 'margin-top:14px' }, el('button', { class: 'btn sm', type: 'button', onclick: () => newsletter(x) }, '✉ Энэ мэдээг мэдээ авагчдад илгээх'), el('span', { class: 'hint' }, 'Эхлээд «Хадгалах» дарна уу.'))); return w; } }));
