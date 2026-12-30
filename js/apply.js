@@ -178,49 +178,32 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
       const wrap = el('div', { class: cls, 'data-id': f.id });
 
       if (f.type === 'date') {
-        // one field: year / month / day typed in (month 1–12, day 1–31)
+        // three dropdowns: year / month / day (same look on every phone and browser)
         const now = new Date();
         const [y0, m0, d0] = String(state[f.id] || '').split('-');
         const parts = state[f.id + '__p'] = state[f.id + '__p'] || { y: y0 || '', m: m0 || '', d: d0 || '' };
+        const MON = lang === 'en' ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : Array.from({ length: 12 }, (_, i) => String(i + 1));
         const isBirth = f.id === 'birthdate';
-        const yTop = now.getFullYear() - (isBirth ? 5 : 0), yLow = isBirth ? 1940 : now.getFullYear() - 80;
-        const box = (k, ph, len) => el('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: String(len), placeholder: ph, value: parts[k], class: 'dpart d' + k, 'aria-label': ph });
-        const iy = box('y', lang === 'en' ? 'Year' : 'Он', 4), im = box('m', lang === 'en' ? 'MM' : 'Сар', 2), idd = box('d', lang === 'en' ? 'DD' : 'Өдөр', 2);
-        iy.id = id; im.id = id + '_m'; idd.id = id + '_d';
-        const order = [iy, im, idd], keys = ['y', 'm', 'd'];
+        const yTop = now.getFullYear() - (isBirth ? 10 : 0), yLow = isBirth ? 1950 : now.getFullYear() - 60;
+        const opt = (v, lab, cur) => el('option', { value: v, selected: cur === v || null }, lab);
+        const sy = el('select', { id, class: 'pf-sel', 'aria-label': (lang === 'en' ? 'Year' : 'Он') }, opt('', lang === 'en' ? 'Year' : 'Он', parts.y), ...Array.from({ length: yTop - yLow + 1 }, (_, i) => String(yTop - i)).map((y) => opt(y, y, parts.y)));
+        const sm = el('select', { id: id + '_m', class: 'pf-sel', 'aria-label': (lang === 'en' ? 'Month' : 'Сар') }, opt('', lang === 'en' ? 'Month' : 'Сар', parts.m), ...MON.map((n, i) => opt(String(i + 1).padStart(2, '0'), n, parts.m)));
+        const sd = el('select', { id: id + '_d', class: 'pf-sel', 'aria-label': (lang === 'en' ? 'Day' : 'Өдөр') }, opt('', lang === 'en' ? 'Day' : 'Өдөр', parts.d), ...Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0')).map((d) => opt(d, String(+d), parts.d)));
         const sync = () => {
-          const y = +parts.y, m = +parts.m, d = +parts.d;
-          const ok = parts.y.length === 4 && y >= yLow && y <= yTop && m >= 1 && m <= 12 && d >= 1 && d <= 31 && new Date(y, m - 1, d).getDate() === d;
-          state[f.id] = ok ? parts.y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0') : '';
+          parts.y = sy.value; parts.m = sm.value; parts.d = sd.value;
+          const ok = parts.y && parts.m && parts.d && new Date(+parts.y, +parts.m - 1, +parts.d).getDate() === +parts.d;
+          state[f.id] = ok ? parts.y + '-' + parts.m + '-' + parts.d : '';
           // fill in the age from the birth date when the age is still empty
           if (isBirth && ok && !String(state.age || '').trim()) {
-            let a = now.getFullYear() - y;
-            if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) a--;
+            let a = now.getFullYear() - +parts.y;
+            if (now.getMonth() + 1 < +parts.m || (now.getMonth() + 1 === +parts.m && now.getDate() < +parts.d)) a--;
             const ageIn = host.querySelector('#f_age'); if (a > 0 && a < 120 && ageIn) { state.age = String(a); ageIn.value = String(a); }
           }
         };
-        const limit = { m: 12, d: 31 };
-        order.forEach((inp, i) => {
-          const k = keys[i];
-          inp.oninput = () => {
-            let v = inp.value.replace(/\D/g, '');
-            if (k !== 'y') {
-              // never above 12 for the month, 31 for the day
-              while (v && +v > limit[k]) v = v.slice(0, -1);
-              if (v === '00') v = '0';
-              // a first digit that can't start a two-digit value finishes the part
-              if (v.length === 1 && +v > (k === 'm' ? 1 : 3)) v = '0' + v;
-            }
-            inp.value = v; parts[k] = v; sync();
-            if (v.length === (k === 'y' ? 4 : 2) && order[i + 1]) { order[i + 1].focus(); order[i + 1].select(); }
-          };
-          inp.onkeydown = (e) => {
-            if (e.key === 'Backspace' && !inp.value && order[i - 1]) { e.preventDefault(); order[i - 1].focus(); }
-            if ((e.key === '/' || e.key === '.' || e.key === '-') && order[i + 1]) { e.preventDefault(); if (inp.value.length === 1 && k !== 'y') { inp.value = parts[k] = '0' + inp.value; sync(); } order[i + 1].focus(); }
-          };
-          inp.onblur = () => { if (k !== 'y' && inp.value.length === 1 && inp.value !== '0') { inp.value = parts[k] = '0' + inp.value; sync(); } };
-        });
-        wrap.append(el('label', { for: id }, label, reqMark), el('div', { class: 'dsel', onclick: (e) => { if (e.target.classList.contains('dsel')) (order.find((x) => !x.value) || idd).focus(); } }, iy, el('span', { class: 'dsep', 'aria-hidden': 'true' }, '/'), im, el('span', { class: 'dsep', 'aria-hidden': 'true' }, '/'), idd));
+        const tint = () => [sy, sm, sd].forEach((x) => x.classList.toggle('empty', !x.value));
+        sy.onchange = sm.onchange = sd.onchange = () => { sync(); tint(); };
+        tint();
+        wrap.append(el('label', { for: id }, label, reqMark), el('div', { class: 'dsel' }, sy, el('span', { class: 'dsep', 'aria-hidden': 'true' }, '/'), sm, el('span', { class: 'dsep', 'aria-hidden': 'true' }, '/'), sd));
       } else if (['text', 'email', 'tel', 'number'].includes(f.type)) {
         const inp = el('input', { id, type: f.type, value: state[f.id] || '', placeholder: L(f, 'placeholder', lang) || null, autocomplete: { name: 'name', email: 'email', phone: 'tel', address: 'street-address' }[f.id] || null, min: f.type === 'number' ? '10' : null, max: f.type === 'number' ? '99' : null, inputmode: f.type === 'number' ? 'numeric' : null });
         inp.oninput = () => { state[f.id] = inp.value; };
