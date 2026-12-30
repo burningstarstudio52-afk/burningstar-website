@@ -50,7 +50,8 @@ const STATUS_FIELDS = [
 ];
 const ABOUT_FIELDS = [{"id": "s6", "type": "section", "label": "Өөрийн тухай", "label_en": "About you"}, {"id": "about_me", "type": "textarea", "label": "Өөрийнхөө тухай бичээрэй", "label_en": "Tell us about yourself", "placeholder": "Сонирхол, мөрөөдөл, яагаад манай багт нэгдэхийг хүсэж байгаа, бусад зүйл…", "placeholder_en": "Your interests, goals, why you want to join us, anything else…"}];
 // question packs added later to the Digital 2D Artist form; each is added once, then the admin owns it
-const PACKS = { 'd2d-color-1': { after: 'device', fields: [{"id": "own_device", "type": "radio", "label": "Танд өөрийн гэсэн зураг зурах төхөөрөмж байгаа юу?", "label_en": "Do you have your own drawing device?", "required": true, "options": "Тийм | Yes\nҮгүй | No"}] },
+const PACKS = { 'd2d-birth-1': { after: 'age', fields: [{"id": "birthdate", "type": "date", "label": "Төрсөн он, сар, өдөр", "label_en": "Date of birth", "required": true}] },
+  'd2d-color-1': { after: 'device', fields: [{"id": "own_device", "type": "radio", "label": "Танд өөрийн гэсэн зураг зурах төхөөрөмж байгаа юу?", "label_en": "Do you have your own drawing device?", "required": true, "options": "Тийм | Yes\nҮгүй | No"}] },
   'd2d-color-2': { after: 'software', fields: [{"id": "s_skill", "type": "section", "label": "Ур чадвар", "label_en": "Skills"}, {"id": "color_theory", "type": "radio", "label": "Та өнгөний онолын (Color Theory) мэдлэгээ хэрхэн үнэлэх вэ?", "label_en": "How would you rate your knowledge of color theory?", "required": true, "options": "Анхан шатны | Beginner\nДунд шатны | Intermediate\nАхисан шатны | Advanced\nМэргэжлийн түвшний | Professional"}, {"id": "color_harmony", "type": "textarea", "label": "Өнгөний зохицлыг бий болгохдоо та юуг хамгийн их анхаардаг вэ?", "label_en": "What do you pay the most attention to when creating color harmony?", "required": true}] } };
 function applyPacks(list, job) {
   if (!job || job.id !== 'digital-2d-artist') return list;
@@ -173,10 +174,35 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
       const id = 'f_' + f.id;
       const label = L(f, 'label', lang);
       const reqMark = f.required ? el('abbr', { title: t.req, class: 'req' }, '*') : null;
-      const cls = 'pf ' + (f.half ? 'half ' : '') + (f.small ? 'small ' : '') + (['radio', 'checkbox', 'images', 'textarea'].includes(f.type) ? 'wide ' : '');
+      const cls = 'pf ' + (f.half ? 'half ' : '') + (f.small ? 'small ' : '') + (f.type === 'date' ? 'date ' : '') + (['radio', 'checkbox', 'images', 'textarea'].includes(f.type) ? 'wide ' : '');
       const wrap = el('div', { class: cls, 'data-id': f.id });
 
-      if (['text', 'email', 'tel', 'number'].includes(f.type)) {
+      if (f.type === 'date') {
+        // three dropdowns: year / month / day (same look on every phone and browser)
+        const now = new Date();
+        const [y0, m0, d0] = String(state[f.id] || '').split('-');
+        const parts = state[f.id + '__p'] = state[f.id + '__p'] || { y: y0 || '', m: m0 || '', d: d0 || '' };
+        const MON = lang === 'en' ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : Array.from({ length: 12 }, (_, i) => String(i + 1));
+        const isBirth = f.id === 'birthdate';
+        const yTop = now.getFullYear() - (isBirth ? 10 : 0), yLow = isBirth ? 1950 : now.getFullYear() - 60;
+        const opt = (v, lab, cur) => el('option', { value: v, selected: cur === v || null }, lab);
+        const sy = el('select', { id, class: 'pf-sel', 'aria-label': (lang === 'en' ? 'Year' : 'Он') }, opt('', lang === 'en' ? 'Year' : 'Он', parts.y), ...Array.from({ length: yTop - yLow + 1 }, (_, i) => String(yTop - i)).map((y) => opt(y, y, parts.y)));
+        const sm = el('select', { id: id + '_m', class: 'pf-sel', 'aria-label': (lang === 'en' ? 'Month' : 'Сар') }, opt('', lang === 'en' ? 'Month' : 'Сар', parts.m), ...MON.map((n, i) => opt(String(i + 1).padStart(2, '0'), n, parts.m)));
+        const sd = el('select', { id: id + '_d', class: 'pf-sel', 'aria-label': (lang === 'en' ? 'Day' : 'Өдөр') }, opt('', lang === 'en' ? 'Day' : 'Өдөр', parts.d), ...Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0')).map((d) => opt(d, String(+d), parts.d)));
+        const sync = () => {
+          parts.y = sy.value; parts.m = sm.value; parts.d = sd.value;
+          const ok = parts.y && parts.m && parts.d && new Date(+parts.y, +parts.m - 1, +parts.d).getDate() === +parts.d;
+          state[f.id] = ok ? parts.y + '-' + parts.m + '-' + parts.d : '';
+          // fill in the age from the birth date when the age is still empty
+          if (isBirth && ok && !String(state.age || '').trim()) {
+            let a = now.getFullYear() - +parts.y;
+            if (now.getMonth() + 1 < +parts.m || (now.getMonth() + 1 === +parts.m && now.getDate() < +parts.d)) a--;
+            const ageIn = host.querySelector('#f_age'); if (a > 0 && a < 120 && ageIn) { state.age = String(a); ageIn.value = String(a); }
+          }
+        };
+        sy.onchange = sm.onchange = sd.onchange = sync;
+        wrap.append(el('label', { for: id }, label, reqMark), el('div', { class: 'dsel' }, sy, sm, sd));
+      } else if (['text', 'email', 'tel', 'number'].includes(f.type)) {
         const inp = el('input', { id, type: f.type, value: state[f.id] || '', placeholder: L(f, 'placeholder', lang) || null, autocomplete: { name: 'name', email: 'email', phone: 'tel', address: 'street-address' }[f.id] || null, min: f.type === 'number' ? '10' : null, max: f.type === 'number' ? '99' : null, inputmode: f.type === 'number' ? 'numeric' : null });
         inp.oninput = () => { state[f.id] = inp.value; };
         wrap.append(el('label', { for: id }, label, reqMark), inp);
@@ -281,7 +307,9 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
         if (f.type === 'section') { answers.push({ q: '§ ' + L(f, 'label', lang), a: '' }); return; }
         if (!visible(f) || f.type === 'images') return;
         let v = state[f.id];
-        if (f.type === 'location') {
+        if (f.type === 'date') {
+          v = v ? String(v).replace(/-/g, '.') : '';
+        } else if (f.type === 'location') {
           const x = v || {};
           if (x.region === 'ub') v = (lang === 'en' ? 'Ulaanbaatar, ' : 'Улаанбаатар хот, ') + (lang === 'en' ? ((MN_PLACES.ub.districts.find((d) => d.mn === x.sub) || {}).en || x.sub) + ' ' + t.districtSuffix : x.sub + ' ' + t.districtSuffix);
           else if (x.region) { const a = MN_PLACES.aimags.find((q) => q.mn === x.region) || {}; v = (lang === 'en' ? (a.en || x.region) + ' ' + t.aimagSuffix : x.region + ' ' + t.aimagSuffix) + ', ' + x.sub + ' ' + t.soumSuffix; }

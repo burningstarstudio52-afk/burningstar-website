@@ -40,6 +40,13 @@
           "small": true
         },
         {
+          "id": "birthdate",
+          "type": "date",
+          "label": "Төрсөн он, сар, өдөр",
+          "label_en": "Date of birth",
+          "required": true
+        },
+        {
           "id": "gender",
           "type": "radio",
           "label": "Хүйс",

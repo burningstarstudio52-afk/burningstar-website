@@ -104,6 +104,11 @@ main{flex:1}
 .pf{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;padding:8px 0;min-width:0}
 .pf.half{flex:1 1 calc(50% - 10px);min-width:220px}
 .pf.small{flex:0 1 140px}
+.pf.date{flex:1 1 260px;min-width:0}
+.pf.half:has(+ .pf.small + .pf.date){flex-basis:100%}
+.pf.small:has(+ .pf.date){flex:0 0 120px}
+.dsel{display:grid;grid-template-columns:1.1fr 1.3fr .9fr;gap:8px}.dsel .pf-sel{padding:0 8px}
+@media (max-width:640px){.pf.small:has(+ .pf.date){flex:0 0 72px}.pf.date{flex:1 1 0}.dsel{gap:6px;grid-template-columns:1.25fr 1fr 1fr}.dsel .pf-sel{padding:0 2px;font-size:16px;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center}}
 .pf label,.pf legend,.pf .lbl{display:block;font-size:14px;font-weight:500;color:#DCD8E4;margin:0;padding:0}
 .pf fieldset{border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .pf input[type=text],.pf input[type=email],.pf input[type=tel],.pf input[type=number],.pf textarea{width:100%;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid #3A3645;background:#0F0E14;color:#fff;font:inherit;font-size:16px}
