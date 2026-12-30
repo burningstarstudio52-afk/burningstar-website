@@ -200,8 +200,10 @@ export function renderApplication(host, { job, jobKey, siteLang, FB, user, onBac
             const ageIn = host.querySelector('#f_age'); if (a > 0 && a < 120 && ageIn) { state.age = String(a); ageIn.value = String(a); }
           }
         };
-        sy.onchange = sm.onchange = sd.onchange = sync;
-        wrap.append(el('label', { for: id }, label, reqMark), el('div', { class: 'dsel' }, sy, sm, sd));
+        const tint = () => [sy, sm, sd].forEach((x) => x.classList.toggle('empty', !x.value));
+        sy.onchange = sm.onchange = sd.onchange = () => { sync(); tint(); };
+        tint();
+        wrap.append(el('label', { for: id }, label, reqMark), el('div', { class: 'dsel' }, sy, el('span', { class: 'dsep', 'aria-hidden': 'true' }, '/'), sm, el('span', { class: 'dsep', 'aria-hidden': 'true' }, '/'), sd));
       } else if (['text', 'email', 'tel', 'number'].includes(f.type)) {
         const inp = el('input', { id, type: f.type, value: state[f.id] || '', placeholder: L(f, 'placeholder', lang) || null, autocomplete: { name: 'name', email: 'email', phone: 'tel', address: 'street-address' }[f.id] || null, min: f.type === 'number' ? '10' : null, max: f.type === 'number' ? '99' : null, inputmode: f.type === 'number' ? 'numeric' : null });
         inp.oninput = () => { state[f.id] = inp.value; };
