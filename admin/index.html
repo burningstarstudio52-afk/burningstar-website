@@ -94,6 +94,13 @@ textarea{min-height:80px;resize:vertical}
 .qrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .qrow label,.qopts{display:flex;flex-direction:column;gap:5px}.qrow label>span,.qlab{font-size:12px;color:var(--muted)}
 .qopts{gap:8px}.qopt{display:grid;grid-template-columns:18px 1fr 36px;align-items:center;gap:8px}.qrow.one{grid-template-columns:1fr}
+.qopt.with-en{grid-template-columns:18px 1fr 1fr 36px}
+.en-box{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding:10px 12px;border:1px dashed #2B4A73;border-radius:10px;background:#0F1A2B}
+.en-head{display:flex;align-items:center;gap:8px}.en-tag{font-size:11px;font-weight:700;letter-spacing:.08em;color:#8EC1FF;background:#14263F;border-radius:6px;padding:2px 7px}
+.en-re{background:none;border:0;color:#8EC1FF;font:inherit;font-size:12px;cursor:pointer;padding:4px 0}.en-re:disabled{opacity:.6}
+.en-opt{border-style:dashed!important;border-color:#2B4A73!important;background:#0F1A2B!important}
+.btn.en-toggle[aria-pressed=true]{background:#14263F;border-color:#3B82F6;color:#fff}
+@media (max-width:640px){.qopt.with-en{grid-template-columns:18px 1fr 36px}.qopt.with-en .en-opt{grid-column:2/3;grid-row:2}}
 .qopt .dot{width:16px;height:16px;border-radius:50%;border:2px solid #5B5768}.qopt .dot.sq{border-radius:4px}
 .qopt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.chk{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer}
 .chk input{width:18px!important;height:18px;min-height:0!important;margin:0;flex:none}
@@ -140,13 +147,13 @@ textarea{min-height:80px;resize:vertical}
 <h1 id="tab-title" style="font-size:22px;margin:4px 0 18px;color:#fff"></h1>
 <section id="panel"></section>
 </main>
-<div class="bar hidden" id="bar"><span class="status" id="status" role="status"></span><button class="btn primary" id="save" type="button">Хадгалах</button></div>
+<div class="bar hidden" id="bar"><span class="status" id="status" role="status"></span><button class="btn en-toggle" id="en-toggle" type="button" aria-pressed="false" title="Англи орчуулгыг харах, засах">EN харах</button><button class="btn primary" id="save" type="button">Хадгалах</button></div>
 
 <script type="module">
 import { firebaseConfig, ADMIN_EMAILS } from '/js/firebase-config.js';
 import { effectiveForm, PACK_IDS } from '/js/apply.js';
 import { PRIVACY_DEFAULT } from '/js/privacy.js';
-import { seed as seedTr, translateTree } from '/js/translate.js';
+import { seed as seedTr, translateTree, remember as rememberTr, retranslate } from '/js/translate.js';
 import { initFirebase } from '/js/fb.js';
 
 const $ = (id) => document.getElementById(id);
@@ -226,14 +233,16 @@ function questionEditor(p, job) {
         el('button', { class: 'ibtn del', type: 'button', title: 'Устгах', 'aria-label': 'Асуулт устгах', onclick: () => { if (!confirm('«' + (f.label || 'Энэ асуулт') + '»-ыг устгах уу?')) return; form.splice(i, 1); changed(); draw(); } }, '🗑'));
       card.append(head);
       const inp = (key, ph, area) => { const x = el(area ? 'textarea' : 'input', area ? { rows: 2, placeholder: ph } : { type: 'text', placeholder: ph }); x.value = f[key] || ''; x.oninput = () => { if (x.value) f[key] = x.value; else delete f[key]; changed(); }; return x; };
-      card.append(el('div', { class: 'qrow one' }, el('label', {}, el('span', {}, isSec ? 'Гарчиг' : 'Асуулт'), inp('label', isSec ? 'Жишээ: Ур чадвар' : 'Асуултаа бичнэ үү'))));
+      card.append(el('div', { class: 'qrow one' }, el('label', {}, el('span', {}, isSec ? 'Гарчиг' : 'Асуулт'), inp('label', isSec ? 'Жишээ: Ур чадвар' : 'Асуултаа бичнэ үү'), showEn ? enEditor(f, 'label', false, changed) : null)));
       if (f.type === 'radio' || f.type === 'checkbox') {
         const list = String(f.options || '').split('\n').filter((s) => s.trim()).map((s) => { const [a, b] = s.split('|'); return [String(a || '').trim(), String(b || '').trim()]; });
         const save = () => { f.options = list.map(([a, b]) => a + (b ? ' | ' + b : '')).join('\n'); changed(); };
         const box = el('div', { class: 'qopts' }, el('span', { class: 'qlab' }, f.type === 'radio' ? 'Сонголтууд (хариулагч нэгийг сонгоно)' : 'Сонголтууд (хэдийг ч сонгож болно)'));
         list.forEach((o, k) => {
           const a = el('input', { type: 'text', placeholder: 'Сонголт', value: o[0] }); a.oninput = () => { o[0] = a.value; save(); };
-          box.append(el('div', { class: 'qopt' }, el('span', { class: 'dot' + (f.type === 'checkbox' ? ' sq' : '') }), a,
+          const b = showEn ? el('input', { type: 'text', class: 'en-opt', placeholder: 'EN — хадгалахад орчуулагдана', value: o[1] }) : null;
+          if (b) b.oninput = () => { o[1] = b.value; rememberTr(o[0], b.value); save(); };
+          box.append(el('div', { class: 'qopt' + (b ? ' with-en' : '') }, el('span', { class: 'dot' + (f.type === 'checkbox' ? ' sq' : '') }), a, b,
             el('button', { class: 'ibtn', type: 'button', 'aria-label': 'Сонголт хасах', title: 'Хасах', disabled: list.length < 2 ? '' : null, onclick: () => { list.splice(k, 1); save(); draw(); } }, '✕')));
         });
         const oth = el('input', { type: 'checkbox' }); oth.checked = !!f.other; oth.onchange = () => { if (oth.checked) f.other = true; else delete f.other; changed(); };
@@ -353,7 +362,32 @@ function sizeControl(key, note) {
   return box;
 }
 // English fields are filled automatically when saving, so they are not shown
-function objectEditor(schema, obj, onChange) { const g = el('div', { class: 'grid2' }); schema.filter((f) => !/_en$/.test(f.key)).forEach((f) => g.append(fieldInput(f, obj, onChange))); return g; }
+function objectEditor(schema, obj, onChange) {
+  const g = el('div', { class: 'grid2' });
+  const keys = new Set(schema.map((f) => f.key));
+  schema.filter((f) => !/_en$/.test(f.key)).forEach((f) => {
+    const lab = fieldInput(f, obj, onChange);
+    if (showEn && keys.has(f.key + '_en')) lab.append(enEditor(obj, f.key, f.type === 'textarea', onChange, f.rows));
+    g.append(lab);
+  });
+  return g;
+}
+// English translation under a Mongolian field: see it, fix it by hand, or translate again
+let showEn = false;
+try { showEn = localStorage.getItem('bs-admin-en') === '1'; } catch (e) {}
+function enEditor(obj, key, area, onChange, rows) {
+  const k = key + '_en';
+  const box = el('div', { class: 'en-box' });
+  const inp = area ? el('textarea', { rows: rows || 3, placeholder: 'Хадгалахад автоматаар орчуулагдана' }) : el('input', { type: 'text', placeholder: 'Хадгалахад автоматаар орчуулагдана' });
+  inp.value = obj[k] || '';
+  inp.oninput = () => { obj[k] = inp.value; rememberTr(obj[key], inp.value); onChange(); };
+  const re = el('button', { class: 'en-re', type: 'button', title: 'Монгол текстээс дахин орчуулах' }, '⟳ Дахин орчуулах');
+  re.onclick = async (e) => { e.preventDefault(); if (!String(obj[key] || '').trim()) return; re.disabled = true; re.textContent = 'Орчуулж байна…'; try { const t = await retranslate(obj[key]); obj[k] = t; inp.value = t; rememberTr(obj[key], t); onChange(); } catch (x) { status('Орчуулж чадсангүй. Дахин оролдоно уу.', 'err'); } re.disabled = false; re.textContent = '⟳ Дахин орчуулах'; };
+  box.append(el('div', { class: 'en-head' }, el('span', { class: 'en-tag' }, 'EN'), el('span', { class: 'sp' }), re), inp);
+  // stop clicks inside from toggling a parent <label>
+  box.addEventListener('click', (e) => { if (e.target !== re) e.stopPropagation(); });
+  return box;
+}
 function listEditor({ items, schema, title, addLabel, blank, onChange, pill, extra }) {
   const box = el('div');
   const draw = () => {
@@ -683,6 +717,9 @@ function csv(name, rows) {
   const t = '\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
   const a = el('a', { href: URL.createObjectURL(new Blob([t], { type: 'text/csv' })), download: name }); document.body.append(a); a.click(); a.remove();
 }
+function syncEnBtn() { $('en-toggle').setAttribute('aria-pressed', String(showEn)); $('en-toggle').textContent = showEn ? 'EN нуух' : 'EN харах'; }
+$('en-toggle').onclick = () => { showEn = !showEn; try { localStorage.setItem('bs-admin-en', showEn ? '1' : '0'); } catch (e) {} syncEnBtn(); drawPanel(); };
+syncEnBtn();
 $('save').onclick = async () => {
   $('save').disabled = true; status('Хадгалж байна…');
   let trNote = '';
@@ -701,6 +738,7 @@ $('save').onclick = async () => {
       const used = new Set(members.posts.flatMap((x) => x.images || []));
       for (const id of [...removedImgs]) { if (!used.has(id)) await FB.deleteMemberImage(id).catch(() => {}); removedImgs.delete(id); }
     }
+    if (showEn) { const y = window.scrollY; await drawPanel(); window.scrollTo(0, y); }
     status('Хадгаллаа ✓ Сайт дээр шууд харагдана. Англи хувилбар автоматаар орчуулагдлаа.' + trNote, trNote ? 'err' : 'ok');
   } catch (e) { status('Хадгалж чадсангүй: ' + (e.code || e.message), 'err'); }
   $('save').disabled = false;

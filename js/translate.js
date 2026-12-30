@@ -75,6 +75,10 @@ async function line(ln) {
   const r = outs.join(' ').replace(/\s+/g, ' ').trim();
   cache.set(t, r); return r;
 }
+// the admin wrote this English by hand: keep it for this Mongolian text
+export function remember(mn, en) { if (typeof mn === 'string' && mn.trim()) { if (en && String(en).trim()) cache.set(mn.trim(), en); else cache.delete(mn.trim()); } }
+// translate again now, ignoring what was remembered
+export async function retranslate(mn) { const t = String(mn || '').trim(); cache.delete(t); splitLines(t).forEach((x) => cache.delete(x.trim())); return translateText(mn); }
 export async function translateText(text) {
   const t = String(text || '');
   if (!t.trim() || !CYR.test(t)) return t;
