@@ -93,7 +93,7 @@ textarea{min-height:80px;resize:vertical}
 .ibtn:hover:not(:disabled){border-color:#3B82F6}.ibtn:disabled{opacity:.35;cursor:default}.ibtn.del:hover{border-color:#C0504D}
 .qrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .qrow label,.qopts{display:flex;flex-direction:column;gap:5px}.qrow label>span,.qlab{font-size:12px;color:var(--muted)}
-.qopts{gap:8px}.qopt{display:grid;grid-template-columns:18px 1fr 1fr 36px;align-items:center;gap:8px}
+.qopts{gap:8px}.qopt{display:grid;grid-template-columns:18px 1fr 36px;align-items:center;gap:8px}.qrow.one{grid-template-columns:1fr}
 .qopt .dot{width:16px;height:16px;border-radius:50%;border:2px solid #5B5768}.qopt .dot.sq{border-radius:4px}
 .qopt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.chk{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer}
 .chk input{width:18px!important;height:18px;min-height:0!important;margin:0;flex:none}
@@ -146,6 +146,7 @@ textarea{min-height:80px;resize:vertical}
 import { firebaseConfig, ADMIN_EMAILS } from '/js/firebase-config.js';
 import { effectiveForm, PACK_IDS } from '/js/apply.js';
 import { PRIVACY_DEFAULT } from '/js/privacy.js';
+import { seed as seedTr, translateTree } from '/js/translate.js';
 import { initFirebase } from '/js/fb.js';
 
 const $ = (id) => document.getElementById(id);
@@ -225,16 +226,14 @@ function questionEditor(p, job) {
         el('button', { class: 'ibtn del', type: 'button', title: 'Устгах', 'aria-label': 'Асуулт устгах', onclick: () => { if (!confirm('«' + (f.label || 'Энэ асуулт') + '»-ыг устгах уу?')) return; form.splice(i, 1); changed(); draw(); } }, '🗑'));
       card.append(head);
       const inp = (key, ph, area) => { const x = el(area ? 'textarea' : 'input', area ? { rows: 2, placeholder: ph } : { type: 'text', placeholder: ph }); x.value = f[key] || ''; x.oninput = () => { if (x.value) f[key] = x.value; else delete f[key]; changed(); }; return x; };
-      card.append(el('div', { class: 'qrow' }, el('label', {}, el('span', {}, isSec ? 'Гарчиг (монгол)' : 'Асуулт (монгол)'), inp('label', isSec ? 'Жишээ: Ур чадвар' : 'Асуултаа бичнэ үү')),
-        el('label', {}, el('span', {}, isSec ? 'Heading (English)' : 'Question (English)'), inp('label_en', 'English version'))));
+      card.append(el('div', { class: 'qrow one' }, el('label', {}, el('span', {}, isSec ? 'Гарчиг' : 'Асуулт'), inp('label', isSec ? 'Жишээ: Ур чадвар' : 'Асуултаа бичнэ үү'))));
       if (f.type === 'radio' || f.type === 'checkbox') {
         const list = String(f.options || '').split('\n').filter((s) => s.trim()).map((s) => { const [a, b] = s.split('|'); return [String(a || '').trim(), String(b || '').trim()]; });
         const save = () => { f.options = list.map(([a, b]) => a + (b ? ' | ' + b : '')).join('\n'); changed(); };
         const box = el('div', { class: 'qopts' }, el('span', { class: 'qlab' }, f.type === 'radio' ? 'Сонголтууд (хариулагч нэгийг сонгоно)' : 'Сонголтууд (хэдийг ч сонгож болно)'));
         list.forEach((o, k) => {
-          const a = el('input', { type: 'text', placeholder: 'Сонголт (монгол)', value: o[0] }); a.oninput = () => { o[0] = a.value; save(); };
-          const b = el('input', { type: 'text', placeholder: 'English (заавал биш)', value: o[1] }); b.oninput = () => { o[1] = b.value; save(); };
-          box.append(el('div', { class: 'qopt' }, el('span', { class: 'dot' + (f.type === 'checkbox' ? ' sq' : '') }), a, b,
+          const a = el('input', { type: 'text', placeholder: 'Сонголт', value: o[0] }); a.oninput = () => { o[0] = a.value; save(); };
+          box.append(el('div', { class: 'qopt' }, el('span', { class: 'dot' + (f.type === 'checkbox' ? ' sq' : '') }), a,
             el('button', { class: 'ibtn', type: 'button', 'aria-label': 'Сонголт хасах', title: 'Хасах', disabled: list.length < 2 ? '' : null, onclick: () => { list.splice(k, 1); save(); draw(); } }, '✕')));
         });
         const oth = el('input', { type: 'checkbox' }); oth.checked = !!f.other; oth.onchange = () => { if (oth.checked) f.other = true; else delete f.other; changed(); };
@@ -244,7 +243,7 @@ function questionEditor(p, job) {
       }
       if (['text', 'textarea', 'number', 'tel', 'email'].includes(f.type)) {
         card.append(el('details', { class: 'qmore' }, el('summary', {}, 'Нэмэлт тохиргоо'),
-          el('div', { class: 'qrow' }, el('label', {}, el('span', {}, 'Жишээ бичвэр (саарал өнгөөр)'), inp('placeholder', 'Жишээ: 3-5 өгүүлбэр')), el('label', {}, el('span', {}, 'Placeholder (English)'), inp('placeholder_en', 'e.g. 3-5 sentences')))));
+          el('div', { class: 'qrow one' }, el('label', {}, el('span', {}, 'Жишээ бичвэр (саарал өнгөөр)'), inp('placeholder', 'Жишээ: 3-5 өгүүлбэр')))));
       }
       return card;
     }));
@@ -330,7 +329,8 @@ function fieldInput(f, obj, onChange) {
   const set = () => { obj[f.key] = f.type === 'check' ? input.checked : f.type === 'range' ? +input.value : input.value; onChange(); };
   input.addEventListener('input', set); input.addEventListener('change', set);
   const lab = el('label', { class: (f.type === 'check' ? 'check ' : '') + (f.full ? 'full' : '') });
-  if (f.type === 'check') lab.append(input, f.label); else lab.append(f.label, input);
+  const lt = String(f.label).replace(/\s*\(монгол\)/, '').replace('(монгол, ', '(');
+  if (f.type === 'check') lab.append(input, lt); else lab.append(lt, input);
   if (f.hint) lab.append(el('span', { class: 'hint' }, f.hint));
   if (f.size) lab.append(sizeControl(f.size, f.sizeNote));
   return lab;
@@ -352,7 +352,8 @@ function sizeControl(key, note) {
   show();
   return box;
 }
-function objectEditor(schema, obj, onChange) { const g = el('div', { class: 'grid2' }); schema.forEach((f) => g.append(fieldInput(f, obj, onChange))); return g; }
+// English fields are filled automatically when saving, so they are not shown
+function objectEditor(schema, obj, onChange) { const g = el('div', { class: 'grid2' }); schema.filter((f) => !/_en$/.test(f.key)).forEach((f) => g.append(fieldInput(f, obj, onChange))); return g; }
 function listEditor({ items, schema, title, addLabel, blank, onChange, pill, extra }) {
   const box = el('div');
   const draw = () => {
@@ -684,7 +685,12 @@ function csv(name, rows) {
 }
 $('save').onclick = async () => {
   $('save').disabled = true; status('Хадгалж байна…');
+  let trNote = '';
   try {
+    const prog = (i, n) => status(`Англи хэл рүү орчуулж байна… ${Math.round(i / n * 100)}%`);
+    if (dirty.content) { const r = await translateTree(content, prog); if (r.failed) trNote = ` Зарим текстийг англи руу орчуулж чадсангүй (${r.failed}) — дахин «Хадгалах» дарж оролдоно уу.`; }
+    if (dirty.members && members) { const r = await translateTree(members, prog); if (r.failed) trNote = ` Зарим текстийг англи руу орчуулж чадсангүй (${r.failed}) — дахин «Хадгалах» дарж оролдоно уу.`; }
+    status('Хадгалж байна…');
     if (dirty.content) { await FB.saveContent({ devlog: content.devlog || [], privacy: content.privacy || null, social: content.social || {}, press: content.press || {}, analytics: content.analytics || {}, sizes: content.sizes || {}, home: content.home, games: content.games, about: content.about, jobs: content.jobs, support: content.support || null }); dirty.content = false; }
     if (removedSite.size) {
       const used = new Set([...(content.games || []).flatMap((g) => g.screenshots || []), ...(content.devlog || []).flatMap((x) => x.images || [])]);
@@ -695,7 +701,7 @@ $('save').onclick = async () => {
       const used = new Set(members.posts.flatMap((x) => x.images || []));
       for (const id of [...removedImgs]) { if (!used.has(id)) await FB.deleteMemberImage(id).catch(() => {}); removedImgs.delete(id); }
     }
-    status('Хадгаллаа ✓ Сайт дээр шууд харагдана.', 'ok');
+    status('Хадгаллаа ✓ Сайт дээр шууд харагдана. Англи хувилбар автоматаар орчуулагдлаа.' + trNote, trNote ? 'err' : 'ok');
   } catch (e) { status('Хадгалж чадсангүй: ' + (e.code || e.message), 'err'); }
   $('save').disabled = false;
 };
@@ -721,6 +727,7 @@ else {
     }
     members = await FB.getMembers().catch(() => ({ posts: [] }));
     if (!members.posts) members.posts = [];
+    seedTr(content); seedTr(members); seedTr({ privacy: PRIVACY_DEFAULT });
     if (!db) { dirty.content = true; }
     if (!members.updatedAt && !members.posts.length) {
       const seed = await load('/content/members.json'); if (seed && seed.posts) { members.posts = seed.posts; dirty.members = true; }
